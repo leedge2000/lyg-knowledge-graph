@@ -4517,9 +4517,9 @@ platformdirs==4.11.7 \
     #   jupyter-core
     #   pooch
     #   virtualenv
-plotly==7.0.0 \
-    --hash=sha256:08b21f1244a97e7a1a699833c4bb2678475aa108b3f1989886ed0b038ebfd849 \
-    --hash=sha256:78cbf7bd06d1b05bb3b8ec1b709864695229b55151b6f7530fbf55517ead6fdd
+plotly==7.3.0 \
+    --hash=sha256:5e7383be226e870a05d0fded519221073d4c28576fe798cf9b8dd209150924d6 \
+    --hash=sha256:b8f1723ead232c788fd26f1d49d2635d99f0040fc3b4a2544c4d90c490af6e95
     # via
     #   semantica (pyproject.toml)
     #   bertopic
