@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-12-25T11:29:13+08:00",
+  "total_files": 21,
+  "items": [
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-core.ttl",
+      "triples": 120,
+      "classes": 8,
+      "concepts": 0,
+      "bytes": 7737,
+      "sha256": "0221a41139010c6ca551c0dcbda196073bffbd8516727f343f33bc63731ca99f"
+    },
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-econ.ttl",
+      "triples": 137,
+      "classes": 5,
+      "concepts": 0,
+      "bytes": 8027,
+      "sha256": "f8f50e17479c5ae5af0fe848bc54bd01b6ad6d530c21d24dddd834f13e0986c3"
+    },
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-global.ttl",
+      "triples": 136,
+      "classes": 5,
+      "concepts": 0,
+      "bytes": 8279,
+      "sha256": "c1dc5d3a395d03ca5253b6a5873cd0b8c6309b17e48ba81e7560220eb80ef11f"
+    },
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-policy.ttl",
+      "triples": 136,
+      "classes": 5,
+      "concepts": 0,
+      "bytes": 8522,
+      "sha256": "37a3c38e84b279dd4bc6b9605fc9a319eabc66acbd9e2b2a3d4ce841e3f80600"
+    },
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-shapes.ttl",
+      "triples": 175,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 8934,
+      "sha256": "bcd1255f7a43a730e4e5727a10eb9e229bf3df4ed4b8b51241fd2434dbd74ac7"
+    },
+    {
+      "layer": "core",
+      "file": "ontology\\lyg-yearbook.ttl",
+      "triples": 105,
+      "classes": 5,
+      "concepts": 0,
+      "bytes": 6112,
+      "sha256": "2b5ae89579731ea6dd8bb523dd41bf82749205740d4f97d9d371778c8d5c29f1"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab\\commodity.skos.ttl",
+      "triples": 198,
+      "classes": 0,
+      "concepts": 43,
+      "bytes": 8702,
+      "sha256": "3d8e2e2c613e1b1bb1c6c35cbe9c6ecb6f357bd9ad15b02bf538efbd022edada"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab\\indicator.skos.ttl",
+      "triples": 94,
+      "classes": 0,
+      "concepts": 21,
+      "bytes": 5129,
+      "sha256": "39c8871523c466b3f03828146b587cd71810f18ab5dc47393ec8539acf71424b"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab\\policy_instrument.skos.ttl",
+      "triples": 122,
+      "classes": 0,
+      "concepts": 27,
+      "bytes": 5710,
+      "sha256": "215539740b3eb2a271db146e7af2f1b58290288e628242aa393f67adfebc2a96"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab\\region.skos.ttl",
+      "triples": 163,
+      "classes": 0,
+      "concepts": 32,
+      "bytes": 6467,
+      "sha256": "7a9c927fa5fcd2c1f40de948710b75f21445ce0111f6f243d21ae095f93ae32f"
+    },
+    {
+      "layer": "alignment",
+      "file": "ontology/alignments\\agrovoc.ttl",
+      "triples": 25,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 3035,
+      "sha256": "8d910ce27bb03c1edf864d29431b2d7e3f399ff6416335611bc13e49869c5349"
+    },
+    {
+      "layer": "alignment",
+      "file": "ontology/alignments\\apto.ttl",
+      "triples": 17,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 1990,
+      "sha256": "43bdd3e087ace032b6d28fe46f2d7fe67b6e35481f10650fffab05fb0347fd43"
+    },
+    {
+      "layer": "alignment",
+      "file": "ontology/alignments\\foodon.ttl",
+      "triples": 32,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 4020,
+      "sha256": "00caaa29369189b0380b2c911f2508c7adabe12ddd77c94c15e0ea3626fdd4f6"
+    },
+    {
+      "layer": "alignment",
+      "file": "ontology/alignments\\valueflows.ttl",
+      "triples": 6,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 933,
+      "sha256": "6f2638b872fcfaebdacfe3627b6c8d13801adbc43ec2631b96704ce17b790621"
+    },
+    {
+      "layer": "agri",
+      "file": "ontology/lyg-agri.ttl",
+      "triples": 1039,
+      "classes": 49,
+      "concepts": 0,
+      "bytes": 41118,
+      "sha256": "63d186cbb80f8056326e29aae48cba5d222a0ea5e302a7e1af308eb5753ff7f6"
+    },
+    {
+      "layer": "agri",
+      "file": "ontology/lyg-agri-shapes.ttl",
+      "triples": 106,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 3522,
+      "sha256": "d9f5d9161c069f8dccba1f3cf4a77546d64633389311265cf2d9cf83e54f25c2"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab/crop.skos.ttl",
+      "triples": 48,
+      "classes": 0,
+      "concepts": 10,
+      "bytes": 1782,
+      "sha256": "86f664a333306ef17feb73630bfc9af2053241094b69688f9af3f5f01fa8c414"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab/disaster_type.skos.ttl",
+      "triples": 29,
+      "classes": 0,
+      "concepts": 6,
+      "bytes": 1166,
+      "sha256": "e5cfdb1f29104be540b352907cfba0e67ce99cfecb2acccb5a97c9288d595949"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab/moisture_status.skos.ttl",
+      "triples": 18,
+      "classes": 0,
+      "concepts": 4,
+      "bytes": 842,
+      "sha256": "9286798166f7fd9834e3e77f0548406595dde15d3ea1b74155d040b3e7e70658"
+    },
+    {
+      "layer": "vocab",
+      "file": "ontology/vocab/monitor_indicator.skos.ttl",
+      "triples": 41,
+      "classes": 0,
+      "concepts": 11,
+      "bytes": 1672,
+      "sha256": "3854ec5827ed0e0e43da28e4317a11e462423cc7557adb7a87ad32279068aeda"
+    },
+    {
+      "layer": "alignment",
+      "file": "ontology/alignments/agri-agrovoc.ttl",
+      "triples": 9,
+      "classes": 0,
+      "concepts": 0,
+      "bytes": 992,
+      "sha256": "f27761969e4e6f1a3a743d309d01972f81e8e1d5811f3b868a24e4ea96da14e1"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+@prefix lyg-yearbook: <https://w3id.org/lyg/ontology/yearbook#> .
+@prefix lyg-econ:     <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg:          <https://w3id.org/lyg/ontology#> .
+@prefix owl:          <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:         <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:          <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:          <http://purl.org/dc/terms/> .
+
+<https://w3id.org/lyg/ontology/yearbook>
+    a owl:Ontology ;
+    rdfs:label "粮油行业年鉴子本体"@zh , "Grain and Oil Statistical Yearbook Ontology"@en ;
+    rdfs:comment "把年鉴二维表格还原为维度、度量与观测值三元结构，并与经济指标序列对齐。"@zh ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-19"^^xsd:date ;
+    owl:imports <https://w3id.org/lyg/ontology> , <https://w3id.org/lyg/ontology/econ> .
+
+# ── 类 ──────────────────────────────────────────────────────────────────────
+
+lyg-yearbook:Yearbook
+    a owl:Class ;
+    rdfs:label "年鉴"@zh ;
+    rdfs:comment "某年度某出版机构发行的统计年鉴。"@zh ;
+    rdfs:subClassOf lyg:Document .
+
+lyg-yearbook:StatisticalTable
+    a owl:Class ;
+    rdfs:label "统计表"@zh ;
+    rdfs:comment "年鉴中的单张表格，保留表号与页码范围。"@zh .
+
+lyg-yearbook:TableDimension
+    a owl:Class ;
+    rdfs:label "表维度"@zh ;
+    rdfs:comment "表格的行列维度，如地区、品种、指标。"@zh .
+
+lyg-yearbook:Measure
+    a owl:Class ;
+    rdfs:label "度量列"@zh ;
+    rdfs:comment "表格中的数值列，必须携带单位。"@zh .
+
+lyg-yearbook:SeriesDefinition
+    a owl:Class ;
+    rdfs:label "序列定义"@zh ;
+    rdfs:comment "指标口径与统计范围的说明文本，是跨年表结构漂移时的锚点。"@zh .
+
+# ── 属性 ────────────────────────────────────────────────────────────────────
+
+lyg-yearbook:year
+    a owl:DatatypeProperty ;
+    rdfs:label "年鉴年度"@zh ;
+    rdfs:domain lyg-yearbook:Yearbook ;
+    rdfs:range xsd:gYear .
+
+lyg-yearbook:edition
+    a owl:DatatypeProperty ;
+    rdfs:label "版次"@zh ;
+    rdfs:domain lyg-yearbook:Yearbook ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:isbn
+    a owl:DatatypeProperty ;
+    rdfs:label "ISBN"@zh ;
+    rdfs:domain lyg-yearbook:Yearbook ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:table_number
+    a owl:DatatypeProperty ;
+    rdfs:label "表号"@zh ;
+    rdfs:comment "如“12-1”。跨年可能变化，不作主键使用。"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:table_title
+    a owl:DatatypeProperty ;
+    rdfs:label "表名"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:page_range
+    a owl:DatatypeProperty ;
+    rdfs:label "页码范围"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:dimension_name
+    a owl:DatatypeProperty ;
+    rdfs:label "维度名称"@zh ;
+    rdfs:domain lyg-yearbook:TableDimension ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:hierarchy
+    a owl:DatatypeProperty ;
+    rdfs:label "维度层级"@zh ;
+    rdfs:comment "多层表头展开后的层级序列。"@zh ;
+    rdfs:domain lyg-yearbook:TableDimension ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:measure_name
+    a owl:DatatypeProperty ;
+    rdfs:label "度量名称"@zh ;
+    rdfs:domain lyg-yearbook:Measure ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:measure_unit
+    a owl:DatatypeProperty ;
+    rdfs:label "度量单位"@zh ;
+    rdfs:domain lyg-yearbook:Measure ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:series_code
+    a owl:DatatypeProperty ;
+    rdfs:label "序列编码"@zh ;
+    rdfs:domain lyg-yearbook:SeriesDefinition ;
+    rdfs:range xsd:string .
+
+lyg-yearbook:definition_text
+    a owl:DatatypeProperty ;
+    rdfs:label "定义说明"@zh ;
+    rdfs:comment "统计范围、计算方法与口径说明。"@zh ;
+    rdfs:domain lyg-yearbook:SeriesDefinition ;
+    rdfs:range xsd:string .
+
+# ── 关系 ────────────────────────────────────────────────────────────────────
+
+lyg-yearbook:published_by
+    a owl:ObjectProperty ;
+    rdfs:label "出版机构"@zh ;
+    rdfs:domain lyg-yearbook:Yearbook ;
+    rdfs:range lyg:Organization .
+
+lyg-yearbook:contains_table
+    a owl:ObjectProperty ;
+    rdfs:label "包含表格"@zh ;
+    rdfs:domain lyg-yearbook:Yearbook ;
+    rdfs:range lyg-yearbook:StatisticalTable .
+
+lyg-yearbook:has_dimension
+    a owl:ObjectProperty ;
+    rdfs:label "具有维度"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range lyg-yearbook:TableDimension .
+
+lyg-yearbook:has_measure
+    a owl:ObjectProperty ;
+    rdfs:label "具有度量"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range lyg-yearbook:Measure .
+
+lyg-yearbook:yields_observation
+    a owl:ObjectProperty ;
+    rdfs:label "产出观测值"@zh ;
+    rdfs:comment "表格单元格展开后的观测值，与经济子域共用同一实体类型。"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range lyg-econ:Observation .
+
+lyg-yearbook:defined_by_series
+    a owl:ObjectProperty ;
+    rdfs:label "由序列定义"@zh ;
+    rdfs:comment "表结构与指标序列的锚点关系，跨年表号变化不影响该关联。"@zh ;
+    rdfs:domain lyg-yearbook:Measure ;
+    rdfs:range lyg-yearbook:SeriesDefinition .
+
+lyg-yearbook:table_commodity
+    a owl:ObjectProperty ;
+    rdfs:label "表格品种"@zh ;
+    rdfs:domain lyg-yearbook:StatisticalTable ;
+    rdfs:range lyg:Commodity .

@@ -1,0 +1,20 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix crop: <https://w3id.org/lyg/vocab/crop/> .
+@prefix com: <https://w3id.org/lyg/vocab/commodity/> .
+
+crop:scheme a skos:ConceptScheme, owl:Ontology ; skos:prefLabel "重庆粮油作物词表"@zh ;
+    dct:created "2026-12-25"^^xsd:date .
+crop:rice a skos:Concept ; skos:prefLabel "水稻"@zh ; skos:altLabel "稻谷"@zh, "一季中稻"@zh, "中稻-再生稻"@zh ; skos:exactMatch com:rice-paddy ; skos:inScheme crop:scheme .
+crop:maize a skos:Concept ; skos:prefLabel "玉米"@zh ; skos:exactMatch com:maize ; skos:inScheme crop:scheme .
+crop:rapeseed a skos:Concept ; skos:prefLabel "油菜"@zh ; skos:altLabel "油菜籽"@zh ; skos:exactMatch com:rapeseed ; skos:inScheme crop:scheme .
+crop:potato a skos:Concept ; skos:prefLabel "马铃薯"@zh ; skos:exactMatch com:potato ; skos:inScheme crop:scheme .
+crop:soybean a skos:Concept ; skos:prefLabel "大豆"@zh ; skos:exactMatch com:soybean ; skos:inScheme crop:scheme .
+crop:sweet-potato a skos:Concept ; skos:prefLabel "甘薯"@zh ; skos:altLabel "红薯"@zh ; skos:exactMatch com:sweet-potato ; skos:inScheme crop:scheme .
+crop:wheat a skos:Concept ; skos:prefLabel "小麦"@zh ; skos:exactMatch com:wheat ; skos:inScheme crop:scheme .
+crop:vegetable a skos:Concept ; skos:prefLabel "蔬菜"@zh ; skos:inScheme crop:scheme .
+crop:fruit-tree a skos:Concept ; skos:prefLabel "果树"@zh ; skos:altLabel "园林水果"@zh ; skos:inScheme crop:scheme .
+crop:other a skos:Concept ; skos:prefLabel "其他作物"@zh ; skos:altLabel "其他"@zh ; skos:inScheme crop:scheme .

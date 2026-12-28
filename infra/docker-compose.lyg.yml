@@ -1,0 +1,50 @@
+# 重庆市粮油经济本体知识图谱平台 · 独立开发环境
+# 端口避开本机其他项目；PostgreSQL 为权威库，Neo4j 为可重建图副本。
+
+name: lyg-agri
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lyg-agri-postgres
+    environment:
+      POSTGRES_DB: lyg_kg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LYG_PG_PASSWORD:-grain_kg_local_dev}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${LYG_PG_PORT:-5434}:5432"
+    volumes:
+      - lyg_agri_pg_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lyg_kg"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: lyg-agri-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${LYG_NEO4J_PASSWORD:-grain_kg_local_dev}
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${LYG_NEO4J_HTTP_PORT:-7475}:7474"
+      - "127.0.0.1:${LYG_NEO4J_BOLT_PORT:-7688}:7687"
+    volumes:
+      - lyg_agri_neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  lyg_agri_pg_data:
+  lyg_agri_neo4j_data:

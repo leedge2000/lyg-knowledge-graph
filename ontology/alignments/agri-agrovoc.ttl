@@ -1,0 +1,17 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix crop: <https://w3id.org/lyg/vocab/crop/> .
+
+<https://w3id.org/lyg/alignments/agri-agrovoc>
+    a owl:Ontology ; rdfs:label "重庆农情词表 AGROVOC 对齐"@zh ; dct:created "2026-12-25"^^xsd:date .
+
+# 仅复用项目既有 agrovoc.ttl 已登记的标识符，不臆造新的外部编码。
+crop:maize skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_12332> .
+crop:potato skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_13551> .
+crop:soybean skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_14477> .
+crop:rapeseed skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_25499> .
+crop:sweet-potato skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_14729> .
+crop:wheat skos:exactMatch <http://aims.fao.org/aos/agrovoc/c_8373> .

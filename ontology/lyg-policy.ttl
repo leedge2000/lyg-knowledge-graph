@@ -1,0 +1,212 @@
+@prefix lyg-policy: <https://w3id.org/lyg/ontology/policy#> .
+@prefix lyg:        <https://w3id.org/lyg/ontology#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+
+<https://w3id.org/lyg/ontology/policy>
+    a owl:Ontology ;
+    rdfs:label "粮油政策法规子本体"@zh , "Grain and Oil Policy Ontology"@en ;
+    rdfs:comment "以条款为最小知识单元建模政策，支持废止、修订、适用范围与政策工具的精确表达。"@zh ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-19"^^xsd:date ;
+    owl:imports <https://w3id.org/lyg/ontology> .
+
+# ── 类 ──────────────────────────────────────────────────────────────────────
+
+lyg-policy:PolicyDocument
+    a owl:Class ;
+    rdfs:label "政策文件"@zh ;
+    rdfs:comment "一份完整的政策文本，如条例、办法、规定、通知。"@zh ;
+    rdfs:subClassOf lyg:Document .
+
+lyg-policy:PolicyClause
+    a owl:Class ;
+    rdfs:label "政策条款"@zh ;
+    rdfs:comment "可独立引用的条款单元。政策知识的最小粒度，废止与修订均落在此层。"@zh ;
+    rdfs:subClassOf lyg:Document .
+
+lyg-policy:IssuingAuthority
+    a owl:Class ;
+    rdfs:label "发文机关"@zh ;
+    rdfs:comment "发布该政策的机构，作为溯源代理参与 PROV 链。"@zh ;
+    rdfs:subClassOf lyg:Organization .
+
+lyg-policy:PolicyTarget
+    a owl:Class ;
+    rdfs:label "政策作用对象"@zh ;
+    rdfs:comment "条款所针对的品种、地区、主体或行为。"@zh .
+
+lyg-policy:PolicyInstrument
+    a owl:Class ;
+    rdfs:label "政策工具"@zh ;
+    rdfs:comment "达成政策目的的手段：收储、轮换、补贴、关税、配额、许可、禁限、标准。"@zh .
+
+# ── 文件属性 ────────────────────────────────────────────────────────────────
+
+lyg-policy:doc_number
+    a owl:DatatypeProperty ;
+    rdfs:label "文号"@zh ;
+    rdfs:comment "如“国粮发〔2026〕209号”。缺失时该文件不得自动发布。"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:string .
+
+lyg-policy:level
+    a owl:DatatypeProperty ;
+    rdfs:label "层级"@zh ;
+    rdfs:comment "国家级、部委级、地方级。"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:string .
+
+lyg-policy:issued_date
+    a owl:DatatypeProperty ;
+    rdfs:label "发布日期"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:date .
+
+lyg-policy:effective_date
+    a owl:DatatypeProperty ;
+    rdfs:label "生效日期"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:date .
+
+lyg-policy:expiry_date
+    a owl:DatatypeProperty ;
+    rdfs:label "失效日期"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:date .
+
+lyg-policy:status
+    a owl:DatatypeProperty ;
+    rdfs:label "效力状态"@zh ;
+    rdfs:comment "现行、废止、修订、待确认。无法判定时置为“待确认”，不默认有效。"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range xsd:string .
+
+# ── 条款属性 ────────────────────────────────────────────────────────────────
+
+lyg-policy:clause_number
+    a owl:DatatypeProperty ;
+    rdfs:label "条款编号"@zh ;
+    rdfs:comment "如“第七条”。"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range xsd:string .
+
+lyg-policy:clause_text
+    a owl:DatatypeProperty ;
+    rdfs:label "条款正文"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range xsd:string .
+
+lyg-policy:clause_type
+    a owl:DatatypeProperty ;
+    rdfs:label "条款类型"@zh ;
+    rdfs:comment "禁止、要求、鼓励、授权、定义。模型输出必须经白名单校验后入库。"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range xsd:string .
+
+lyg-policy:char_offset
+    a owl:DatatypeProperty ;
+    rdfs:label "字符偏移"@zh ;
+    rdfs:comment "条款在原文中的起止位置，用于回指具体段落。"@zh ;
+    rdfs:range xsd:string .
+
+# ── 关系 ────────────────────────────────────────────────────────────────────
+
+lyg-policy:issued_by
+    a owl:ObjectProperty ;
+    rdfs:label "发文机关"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range lyg-policy:IssuingAuthority .
+
+lyg-policy:has_clause
+    a owl:ObjectProperty ;
+    rdfs:label "包含条款"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range lyg-policy:PolicyClause .
+
+lyg-policy:belongs_to_document
+    a owl:ObjectProperty ;
+    rdfs:label "所属文件"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range lyg-policy:PolicyDocument .
+
+lyg-policy:targets
+    a owl:ObjectProperty ;
+    rdfs:label "作用于"@zh ;
+    rdfs:comment "条款指向的作用对象，再经作用对象关联到具体品种或地区。"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range lyg-policy:PolicyTarget .
+
+lyg-policy:uses_instrument
+    a owl:ObjectProperty ;
+    rdfs:label "采用工具"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range lyg-policy:PolicyInstrument .
+
+lyg-policy:supersedes
+    a owl:ObjectProperty ;
+    rdfs:label "废止替代"@zh ;
+    rdfs:comment "新文件废止旧文件。必须与旧文件的 valid_until 同时写入。"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range lyg-policy:PolicyDocument .
+
+lyg-policy:amends
+    a owl:ObjectProperty ;
+    rdfs:label "修订"@zh ;
+    rdfs:comment "修订必须落到条款粒度，否则一次修订会让整份文件失效，导致历史查询失真。"@zh ;
+    rdfs:domain lyg-policy:PolicyDocument ;
+    rdfs:range lyg-policy:PolicyClause .
+
+lyg-policy:cites
+    a owl:ObjectProperty ;
+    rdfs:label "引用"@zh ;
+    rdfs:comment "条款引用上位文件。"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range lyg-policy:PolicyDocument .
+
+lyg-policy:applies_in
+    a owl:ObjectProperty ;
+    rdfs:label "适用于地域"@zh ;
+    rdfs:domain lyg-policy:PolicyClause ;
+    rdfs:range lyg:Region .
+
+# ── 作用对象与工具属性 ──────────────────────────────────────────────────────
+
+lyg-policy:target_type
+    a owl:DatatypeProperty ;
+    rdfs:label "对象类型"@zh ;
+    rdfs:comment "品种、地区、主体、行为。"@zh ;
+    rdfs:domain lyg-policy:PolicyTarget ;
+    rdfs:range xsd:string .
+
+lyg-policy:refers_to
+    a owl:ObjectProperty ;
+    rdfs:label "指向实体"@zh ;
+    rdfs:comment "作用对象指向具体品种或地区实体。"@zh ;
+    rdfs:domain lyg-policy:PolicyTarget ;
+    rdfs:range lyg:Commodity , lyg:Region , lyg:Organization .
+
+lyg-policy:instrument_type
+    a owl:DatatypeProperty ;
+    rdfs:label "工具类型"@zh ;
+    rdfs:comment "收储、轮换、补贴、关税、配额、许可证、禁限、标准。"@zh ;
+    rdfs:domain lyg-policy:PolicyInstrument ;
+    rdfs:range xsd:string .
+
+lyg-policy:intensity
+    a owl:DatatypeProperty ;
+    rdfs:label "强度"@zh ;
+    rdfs:comment "工具的力度描述，如税率百分比、配额数量。"@zh ;
+    rdfs:domain lyg-policy:PolicyInstrument ;
+    rdfs:range xsd:string .
+
+# ── 词表绑定 ────────────────────────────────────────────────────────────────
+
+lyg-policy:clause_type_concept
+    a owl:ObjectProperty ;
+    rdfs:label "条款类型概念"@zh ;
+    rdfs:comment "绑定到受控词表 lyg-vocab:policy_instrument 或 clause_type 中的概念。"@zh ;
+    rdfs:range skos:Concept .

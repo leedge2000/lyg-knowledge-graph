@@ -1,0 +1,52 @@
+@prefix lyg-agri: <https://w3id.org/lyg/ontology/agri#> .
+@prefix re: <https://w3id.org/lyg/ontology/rice-economy#> .
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/lyg/ontology/agri-alignment> a owl:Ontology ;
+    rdfs:label "农情监测本体到水稻经济产业链骨架的对齐"@zh ;
+    rdfs:comment "将农情记录类声明为产业链骨架类的细化子类；数值属性保持 DatatypeProperty 不升级为类。"@zh ;
+    owl:imports <https://w3id.org/lyg/ontology/agri>,
+        <https://w3id.org/lyg/ontology/rice-economy> ;
+    owl:versionInfo "1.0.0" .
+
+# ---- 类命名声明（原农情本体用匿名 class，此处补命名类） ----
+lyg-agri:DisasterEvent a owl:Class ; rdfs:subClassOf re:ClimateEvent ;
+    rdfs:label "灾害事件"@zh .
+lyg-agri:PestOccurrence a owl:Class ; rdfs:subClassOf re:ClimateEvent ;
+    rdfs:label "病虫害发生"@zh .
+lyg-agri:SoilMoistureRecord a owl:Class ; rdfs:subClassOf re:SoilWater ;
+    rdfs:label "土壤墒情记录"@zh .
+lyg-agri:BigGrower a owl:Class ; rdfs:subClassOf re:Farmer ;
+    rdfs:label "种植大户"@zh .
+lyg-agri:Household a owl:Class ; rdfs:subClassOf re:Farmer ;
+    rdfs:label "农户/家庭"@zh .
+lyg-agri:AgriInputStore a owl:Class ; rdfs:subClassOf re:Enterprise ;
+    rdfs:label "农资经销店"@zh .
+lyg-agri:AgriInputEnterprise a owl:Class ; rdfs:subClassOf re:Enterprise ;
+    rdfs:label "农资生产企业"@zh .
+lyg:Commodity a owl:Class ; rdfs:subClassOf re:Product ;
+    rdfs:label "农产品/品种"@zh .
+lyg:Region a owl:Class ; rdfs:subClassOf re:Region ;
+    rdfs:label "行政区划"@zh .
+
+# ---- 生产行为/观测记录：挂在生产批次与农事活动下 ----
+lyg-agri:GrowerCropRecord a owl:Class ; rdfs:subClassOf re:ProductionBatch ;
+    rdfs:label "种植户作物记录"@zh .
+lyg-agri:HouseholdCropRecord a owl:Class ; rdfs:subClassOf re:ProductionBatch ;
+    rdfs:label "家庭作物记录"@zh .
+lyg-agri:FertilizerUseRecord a owl:Class ; rdfs:subClassOf re:FarmingActivity ;
+    rdfs:label "施肥记录"@zh .
+lyg-agri:DensityRecord a owl:Class ; rdfs:subClassOf re:ProductionBatch ;
+    rdfs:label "种植密度观测"@zh .
+lyg-agri:ReportValueRecord a owl:Class ; rdfs:subClassOf re:Indicator ;
+    rdfs:label "报表数值记录"@zh .
+lyg-agri:SubjectIndicatorRecord a owl:Class ; rdfs:subClassOf re:Indicator ;
+    rdfs:label "主体指标记录"@zh .
+
+# ---- 已有关系语义对齐（不新增边类型，仅标注对齐） ----
+lyg:about_commodity a owl:ObjectProperty ;
+    rdfs:subPropertyOf re:affectedBy ;
+    rdfs:label "关联作物（受灾事件→产品）"@zh .

@@ -1,0 +1,70 @@
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+@prefix lyg-agri: <https://w3id.org/lyg/ontology/agri#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/lyg/ontology/agri/shapes>
+    a owl:Ontology ;
+    rdfs:label "重庆农情监测 SHACL 约束"@zh ;
+    owl:versionInfo "0.2.0" .
+
+lyg-agri:CropSubjectShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:CropSubject ;
+    sh:property [ sh:path lyg:pref_label ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "规模主体必须有可用于展示的名称，缺原名时使用来源文件兜底标签。" ] ;
+    sh:property [ sh:path lyg-agri:derivedFrom ; sh:minCount 1 ; sh:class lyg:Document ;
+        sh:message "规模主体必须回指原始文件。" ] .
+
+lyg-agri:HouseholdShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:Household ;
+    sh:property [ sh:path lyg:pref_label ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "监测户必须有名称或兜底标签。" ] ;
+    sh:property [ sh:path lyg-agri:derivedFrom ; sh:minCount 1 ; sh:class lyg:Document ;
+        sh:message "监测户必须回指原始文件。" ] .
+
+lyg-agri:MonitorStationShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:MonitorStation ;
+    sh:property [ sh:path lyg-agri:stationCode ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:pattern "^CQ[0-9]{3}$" ;
+        sh:message "墒情站编码必须为 CQ 加三位数字。" ] ;
+    sh:property [ sh:path lyg-agri:stationName ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "墒情站必须有名称。" ] .
+
+lyg-agri:SoilMoistureRecordShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:SoilMoistureRecord ;
+    sh:property [ sh:path lyg-agri:period ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "墒情记录必须有统计月份。" ] ;
+    sh:property [ sh:path lyg-agri:monitoredBy ; sh:minCount 1 ; sh:class lyg-agri:MonitorStation ;
+        sh:message "墒情记录必须绑定监测站。" ] ;
+    sh:property [ sh:path lyg-agri:status ; sh:in ( "适宜" "过多" "不足" "干旱" "偏湿" "偏旱" ) ;
+        sh:severity sh:Warning ; sh:message "墒情状态不在词表中时转入复核。" ] .
+
+lyg-agri:DisasterEventShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:DisasterEvent ;
+    sh:property [ sh:path lyg-agri:period ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "灾害期次必须有期间。" ] ;
+    sh:property [ sh:path lyg-agri:disaster ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "灾害期次必须标明灾种。" ] .
+
+lyg-agri:PestOccurrenceShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:PestOccurrence ;
+    sh:property [ sh:path lyg-agri:pest ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "病虫周报必须标明病虫种类。" ] ;
+    sh:property [ sh:path lyg-agri:periodStart ; sh:minCount 1 ; sh:datatype xsd:date ;
+        sh:message "病虫周报必须有开始日期。" ] ;
+    sh:property [ sh:path lyg-agri:periodEnd ; sh:minCount 1 ; sh:datatype xsd:date ;
+        sh:message "病虫周报必须有结束日期。" ] .
+
+lyg-agri:AgriInputStoreShape
+    a sh:NodeShape ;
+    sh:targetClass lyg-agri:AgriInputStore ;
+    sh:property [ sh:path lyg:pref_label ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "农资门店必须有名称。" ] .

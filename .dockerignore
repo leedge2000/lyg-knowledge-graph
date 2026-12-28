@@ -10,8 +10,18 @@
 !semantica/**
 !integrations/
 !integrations/**
+!semantica_mcp/
+!semantica_mcp/**
 !explorer/
 !explorer/**
+
+# 粮油知识图谱业务服务
+!lyg_api/
+!lyg_api/**
+!ontology/
+!ontology/**
+!infra/
+!infra/**
 
 # VCS, local config, and secrets.
 .git

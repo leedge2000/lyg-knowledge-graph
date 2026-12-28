@@ -1,0 +1,132 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-ind:   <https://w3id.org/lyg/vocab/indicator/> .
+
+lyg-vocab:indicator
+    a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "农业经济指标词表"@zh , "Agricultural Economic Indicator Vocabulary"@en ;
+    rdfs:comment "指标概念层。具体指标实体必须再绑定口径与单位，概念本身不携带数值。"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# ── 生产类 ──────────────────────────────────────────────────────────────────
+
+lyg-ind:production
+    a skos:Concept ;
+    skos:prefLabel "产量"@zh , "production"@en ;
+    skos:altLabel "总产量"@zh ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:sown-area
+    a skos:Concept ;
+    skos:prefLabel "播种面积"@zh , "sown area"@en ;
+    skos:altLabel "种植面积"@zh ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:yield-per-hectare
+    a skos:Concept ;
+    skos:prefLabel "单位面积产量"@zh , "yield per hectare"@en ;
+    skos:altLabel "单产"@zh ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:harvested-area
+    a skos:Concept ;
+    skos:prefLabel "收获面积"@zh , "harvested area"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:crushing-volume
+    a skos:Concept ;
+    skos:prefLabel "压榨量"@zh , "crushing volume"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:capacity-utilization
+    a skos:Concept ;
+    skos:prefLabel "开工率"@zh , "capacity utilization"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+# ── 贸易类 ──────────────────────────────────────────────────────────────────
+
+lyg-ind:import-volume
+    a skos:Concept ;
+    skos:prefLabel "进口量"@zh , "import volume"@en ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:export-volume
+    a skos:Concept ;
+    skos:prefLabel "出口量"@zh , "export volume"@en ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:import-value
+    a skos:Concept ;
+    skos:prefLabel "进口额"@zh , "import value"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:export-value
+    a skos:Concept ;
+    skos:prefLabel "出口额"@zh , "export value"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:import-dependence
+    a skos:Concept ;
+    skos:prefLabel "进口依存度"@zh , "import dependence"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+# ── 消费与库存类 ────────────────────────────────────────────────────────────
+
+lyg-ind:consumption
+    a skos:Concept ;
+    skos:prefLabel "消费量"@zh , "consumption"@en ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:ending-stocks
+    a skos:Concept ;
+    skos:prefLabel "期末库存"@zh , "ending stocks"@en ;
+    skos:altLabel "库存"@zh ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:stock-to-use-ratio
+    a skos:Concept ;
+    skos:prefLabel "库存消费比"@zh , "stock-to-use ratio"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+# ── 价格类 ──────────────────────────────────────────────────────────────────
+
+lyg-ind:spot-price
+    a skos:Concept ;
+    skos:prefLabel "现货价格"@zh , "spot price"@en ;
+    skos:topConceptOf lyg-vocab:indicator .
+
+lyg-ind:futures-price
+    a skos:Concept ;
+    skos:prefLabel "期货价格"@zh , "futures price"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:cif-price
+    a skos:Concept ;
+    skos:prefLabel "到岸价"@zh , "CIF price"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:wholesale-price
+    a skos:Concept ;
+    skos:prefLabel "批发价格"@zh , "wholesale price"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:price-index
+    a skos:Concept ;
+    skos:prefLabel "价格指数"@zh , "price index"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+# ── 效益类 ──────────────────────────────────────────────────────────────────
+
+lyg-ind:crushing-margin
+    a skos:Concept ;
+    skos:prefLabel "压榨利润"@zh , "crushing margin"@en ;
+    skos:inScheme lyg-vocab:indicator .
+
+lyg-ind:planting-benefit
+    a skos:Concept ;
+    skos:prefLabel "种植收益"@zh , "planting benefit"@en ;
+    skos:inScheme lyg-vocab:indicator .

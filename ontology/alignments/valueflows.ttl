@@ -1,0 +1,20 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-econ: <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+
+<https://w3id.org/lyg/alignments/valueflows>
+    a owl:Ontology ;
+    rdfs:label "Valueflows 经济关系对齐"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+lyg-econ:MarketPrice skos:relatedMatch <https://w3id.org/valueflows/ont/vf#EconomicEvent> .
+lyg-econ:SupplyDemandBalance skos:relatedMatch <https://w3id.org/valueflows/ont/vf#EconomicResource> .
+lyg:Organization skos:closeMatch <https://w3id.org/valueflows/ont/vf#Agent> .
+
+# 映射依据：
+# - 价格成交属于经济事件，但不等价

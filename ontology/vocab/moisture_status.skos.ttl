@@ -1,0 +1,11 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix moisture: <https://w3id.org/lyg/vocab/moisture-status/> .
+
+moisture:scheme a skos:ConceptScheme, owl:Ontology ; skos:prefLabel "土壤墒情状态词表"@zh ; dct:created "2026-12-25"^^xsd:date .
+moisture:suitable a skos:Concept ; skos:prefLabel "适宜"@zh ; skos:inScheme moisture:scheme .
+moisture:excess a skos:Concept ; skos:prefLabel "过多"@zh ; skos:altLabel "偏湿"@zh ; skos:inScheme moisture:scheme .
+moisture:insufficient a skos:Concept ; skos:prefLabel "不足"@zh ; skos:altLabel "偏旱"@zh ; skos:inScheme moisture:scheme .
+moisture:drought a skos:Concept ; skos:prefLabel "干旱"@zh ; skos:inScheme moisture:scheme .

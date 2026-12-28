@@ -1,0 +1,271 @@
+{
+  "graph_id": "9bd42520-025e-4154-acc8-911def1ad631",
+  "nodes": [
+    {
+      "id": "org_acme",
+      "type": "organization",
+      "properties": {
+        "name": "Acme 医疗集团",
+        "industry": "healthcare",
+        "content": "Acme 医疗集团"
+      }
+    },
+    {
+      "id": "vendor_aws",
+      "type": "vendor",
+      "properties": {
+        "name": "AWS",
+        "service": "cloud",
+        "content": "AWS"
+      }
+    },
+    {
+      "id": "vendor_azure",
+      "type": "vendor",
+      "properties": {
+        "name": "Azure",
+        "service": "cloud",
+        "content": "Azure"
+      }
+    },
+    {
+      "id": "policy_hipaa",
+      "type": "policy",
+      "properties": {
+        "name": "HIPAA 合规要求",
+        "region": "us",
+        "content": "HIPAA 合规要求"
+      }
+    },
+    {
+      "id": "workload_phi",
+      "type": "workload",
+      "properties": {
+        "name": "受保护健康数据平台",
+        "sensitivity": "high",
+        "content": "受保护健康数据平台"
+      }
+    },
+    {
+      "id": "team_platform",
+      "type": "team",
+      "properties": {
+        "name": "平台工程团队",
+        "size": 12,
+        "content": "平台工程团队"
+      }
+    },
+    {
+      "id": "decision_cloud_vendor",
+      "type": "decision",
+      "properties": {
+        "category": "vendor_selection",
+        "outcome": "selected_aws",
+        "confidence": 0.93,
+        "timestamp": 1795050760.929046,
+        "scenario": "为 HIPAA 工作负载选择云服务商",
+        "decision_maker": "platform-team",
+        "reasoning": "AWS 提供 BAA、成熟的 HIPAA 工具链，团队已有相关经验",
+        "recorded_at": "2026-11-19T01:12:40.929046",
+        "region": "us-east-1",
+        "review_cycle": "annual",
+        "content": "为 HIPAA 工作负载选择云服务商"
+      }
+    },
+    {
+      "id": "category_vendor_selection",
+      "type": "category",
+      "properties": {
+        "name": "vendor_selection",
+        "content": "category_vendor_selection"
+      }
+    },
+    {
+      "id": "maker_platform-team",
+      "type": "decision_maker",
+      "properties": {
+        "name": "platform-team",
+        "content": "maker_platform-team"
+      }
+    },
+    {
+      "id": "decision_data_residency",
+      "type": "decision",
+      "properties": {
+        "category": "compliance",
+        "outcome": "approved",
+        "confidence": 0.88,
+        "timestamp": 1795050760.929046,
+        "scenario": "确定受保护健康数据的存储区域",
+        "decision_maker": "compliance-office",
+        "reasoning": "监管要求数据必须留在美国境内，选择 us-east-1 主区域",
+        "recorded_at": "2026-11-19T01:12:40.929046",
+        "content": "确定受保护健康数据的存储区域"
+      }
+    },
+    {
+      "id": "category_compliance",
+      "type": "category",
+      "properties": {
+        "name": "compliance",
+        "content": "category_compliance"
+      }
+    },
+    {
+      "id": "maker_compliance-office",
+      "type": "decision_maker",
+      "properties": {
+        "name": "compliance-office",
+        "content": "maker_compliance-office"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "094cc08c-33a7-5655-9052-06c0132a84d3",
+      "familyId": "094cc08c-33a7-5655-9052-06c0132a84d3",
+      "source_id": "org_acme",
+      "target_id": "workload_phi",
+      "type": "operates",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "c06bc33e-10ef-53ac-bb2a-2b9e25c3d602",
+      "familyId": "c06bc33e-10ef-53ac-bb2a-2b9e25c3d602",
+      "source_id": "workload_phi",
+      "target_id": "policy_hipaa",
+      "type": "governed_by",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "20794b62-58fb-572d-b75d-2aa79c175287",
+      "familyId": "20794b62-58fb-572d-b75d-2aa79c175287",
+      "source_id": "vendor_aws",
+      "target_id": "policy_hipaa",
+      "type": "supports",
+      "weight": 0.9,
+      "properties": {}
+    },
+    {
+      "id": "960f5ee1-9735-54cb-bd05-e3de3fa36b20",
+      "familyId": "960f5ee1-9735-54cb-bd05-e3de3fa36b20",
+      "source_id": "vendor_azure",
+      "target_id": "policy_hipaa",
+      "type": "supports",
+      "weight": 0.8,
+      "properties": {}
+    },
+    {
+      "id": "6c31992b-ffb8-519a-8dfa-73dc4ab11926",
+      "familyId": "6c31992b-ffb8-519a-8dfa-73dc4ab11926",
+      "source_id": "team_platform",
+      "target_id": "vendor_aws",
+      "type": "prefers",
+      "weight": 0.7,
+      "properties": {}
+    },
+    {
+      "id": "0cfa6cd2-b871-5f8d-aa8a-2307dfe9ef29",
+      "familyId": "0cfa6cd2-b871-5f8d-aa8a-2307dfe9ef29",
+      "source_id": "org_acme",
+      "target_id": "team_platform",
+      "type": "owns",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "44505561-2396-5fa7-bfea-d9c2d8e10106",
+      "familyId": "44505561-2396-5fa7-bfea-d9c2d8e10106",
+      "source_id": "decision_cloud_vendor",
+      "target_id": "vendor_aws",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "326ada23-b9d9-52e0-9896-69add0cf6919",
+      "familyId": "326ada23-b9d9-52e0-9896-69add0cf6919",
+      "source_id": "decision_cloud_vendor",
+      "target_id": "vendor_azure",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "ff3b73dc-e983-5b67-a2d5-356987e7b5f1",
+      "familyId": "ff3b73dc-e983-5b67-a2d5-356987e7b5f1",
+      "source_id": "decision_cloud_vendor",
+      "target_id": "policy_hipaa",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "7ef40681-3f14-51c5-b9f7-349b4ed96954",
+      "familyId": "7ef40681-3f14-51c5-b9f7-349b4ed96954",
+      "source_id": "decision_cloud_vendor",
+      "target_id": "category_vendor_selection",
+      "type": "belongs_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "819a3591-2925-5937-8a56-02e54629cb02",
+      "familyId": "819a3591-2925-5937-8a56-02e54629cb02",
+      "source_id": "decision_cloud_vendor",
+      "target_id": "maker_platform-team",
+      "type": "made_by",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "a57f08a8-719a-59a1-8f26-aca34e08fff2",
+      "familyId": "a57f08a8-719a-59a1-8f26-aca34e08fff2",
+      "source_id": "decision_data_residency",
+      "target_id": "policy_hipaa",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "bc9d5c58-9dc5-5b08-a390-cdcd2ad6320f",
+      "familyId": "bc9d5c58-9dc5-5b08-a390-cdcd2ad6320f",
+      "source_id": "decision_data_residency",
+      "target_id": "workload_phi",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "2a9e09eb-2b80-5f5a-9e10-065d492878b2",
+      "familyId": "2a9e09eb-2b80-5f5a-9e10-065d492878b2",
+      "source_id": "decision_data_residency",
+      "target_id": "category_compliance",
+      "type": "belongs_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "15d544f1-af9d-5f0b-94fa-ca96fa21cf3e",
+      "familyId": "15d544f1-af9d-5f0b-94fa-ca96fa21cf3e",
+      "source_id": "decision_data_residency",
+      "target_id": "maker_compliance-office",
+      "type": "made_by",
+      "weight": 1.0,
+      "properties": {}
+    }
+  ],
+  "links": []
+}

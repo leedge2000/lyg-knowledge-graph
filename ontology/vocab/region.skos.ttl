@@ -1,0 +1,210 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-reg:   <https://w3id.org/lyg/vocab/region/> .
+
+lyg-vocab:region
+    a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "地区词表"@zh , "Region Vocabulary"@en ;
+    rdfs:comment "国家与国内产区。编码分别对应 ISO 3166 与 GB/T 2260，实例层必须携带 external_code。"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# ── 一级：全球与中国 ────────────────────────────────────────────────────────
+
+lyg-reg:world
+    a skos:Concept ;
+    skos:prefLabel "全球"@zh , "world"@en ;
+    skos:topConceptOf lyg-vocab:region .
+
+lyg-reg:china
+    a skos:Concept ;
+    skos:prefLabel "中国"@zh , "China"@en ;
+    skos:notation "CN" ;
+    skos:broader lyg-reg:world .
+
+# ── 主要贸易国 ──────────────────────────────────────────────────────────────
+
+lyg-reg:usa
+    a skos:Concept ;
+    skos:prefLabel "美国"@zh , "United States"@en ;
+    skos:notation "US" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:brazil
+    a skos:Concept ;
+    skos:prefLabel "巴西"@zh , "Brazil"@en ;
+    skos:notation "BR" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:argentina
+    a skos:Concept ;
+    skos:prefLabel "阿根廷"@zh , "Argentina"@en ;
+    skos:notation "AR" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:canada
+    a skos:Concept ;
+    skos:prefLabel "加拿大"@zh , "Canada"@en ;
+    skos:notation "CA" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:australia
+    a skos:Concept ;
+    skos:prefLabel "澳大利亚"@zh , "Australia"@en ;
+    skos:notation "AU" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:ukraine
+    a skos:Concept ;
+    skos:prefLabel "乌克兰"@zh , "Ukraine"@en ;
+    skos:notation "UA" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:russia
+    a skos:Concept ;
+    skos:prefLabel "俄罗斯"@zh , "Russia"@en ;
+    skos:notation "RU" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:india
+    a skos:Concept ;
+    skos:prefLabel "印度"@zh , "India"@en ;
+    skos:notation "IN" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:thailand
+    a skos:Concept ;
+    skos:prefLabel "泰国"@zh , "Thailand"@en ;
+    skos:notation "TH" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:vietnam
+    a skos:Concept ;
+    skos:prefLabel "越南"@zh , "Viet Nam"@en ;
+    skos:notation "VN" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:indonesia
+    a skos:Concept ;
+    skos:prefLabel "印度尼西亚"@zh , "Indonesia"@en ;
+    skos:notation "ID" ;
+    skos:broader lyg-reg:world .
+
+lyg-reg:malaysia
+    a skos:Concept ;
+    skos:prefLabel "马来西亚"@zh , "Malaysia"@en ;
+    skos:notation "MY" ;
+    skos:broader lyg-reg:world .
+
+# ── 中国主要产区（省级） ────────────────────────────────────────────────────
+
+lyg-reg:heilongjiang
+    a skos:Concept ;
+    skos:prefLabel "黑龙江"@zh , "Heilongjiang"@en ;
+    skos:notation "230000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:jilin
+    a skos:Concept ;
+    skos:prefLabel "吉林"@zh , "Jilin"@en ;
+    skos:notation "220000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:liaoning
+    a skos:Concept ;
+    skos:prefLabel "辽宁"@zh , "Liaoning"@en ;
+    skos:notation "210000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:inner-mongolia
+    a skos:Concept ;
+    skos:prefLabel "内蒙古"@zh , "Inner Mongolia"@en ;
+    skos:notation "150000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:henan
+    a skos:Concept ;
+    skos:prefLabel "河南"@zh , "Henan"@en ;
+    skos:notation "410000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:shandong
+    a skos:Concept ;
+    skos:prefLabel "山东"@zh , "Shandong"@en ;
+    skos:notation "370000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:jiangsu
+    a skos:Concept ;
+    skos:prefLabel "江苏"@zh , "Jiangsu"@en ;
+    skos:notation "320000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:anhui
+    a skos:Concept ;
+    skos:prefLabel "安徽"@zh , "Anhui"@en ;
+    skos:notation "340000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:hubei
+    a skos:Concept ;
+    skos:prefLabel "湖北"@zh , "Hubei"@en ;
+    skos:notation "420000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:hunan
+    a skos:Concept ;
+    skos:prefLabel "湖南"@zh , "Hunan"@en ;
+    skos:notation "430000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:hebei
+    a skos:Concept ;
+    skos:prefLabel "河北"@zh , "Hebei"@en ;
+    skos:notation "130000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:shanxi
+    a skos:Concept ;
+    skos:prefLabel "山西"@zh , "Shanxi"@en ;
+    skos:notation "140000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:sichuan
+    a skos:Concept ;
+    skos:prefLabel "四川"@zh , "Sichuan"@en ;
+    skos:notation "510000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:xinjiang
+    a skos:Concept ;
+    skos:prefLabel "新疆"@zh , "Xinjiang"@en ;
+    skos:notation "650000" ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:guangxi
+    a skos:Concept ;
+    skos:prefLabel "广西"@zh , "Guangxi"@en ;
+    skos:notation "450000" ;
+    skos:broader lyg-reg:china .
+
+# ── 产区聚合（用于分析与统计口径） ──────────────────────────────────────────
+
+lyg-reg:northeast
+    a skos:Concept ;
+    skos:prefLabel "东北产区"@zh , "Northeast production region"@en ;
+    skos:altLabel "东北三省一区"@zh ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:huanghuaihai
+    a skos:Concept ;
+    skos:prefLabel "黄淮海产区"@zh , "Huang-Huai-Hai production region"@en ;
+    skos:broader lyg-reg:china .
+
+lyg-reg:yangtze-middle
+    a skos:Concept ;
+    skos:prefLabel "长江中游产区"@zh , "Middle Yangtze production region"@en ;
+    skos:broader lyg-reg:china .

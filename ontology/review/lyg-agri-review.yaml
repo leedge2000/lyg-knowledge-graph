@@ -1,0 +1,1314 @@
+ontology:
+  uri: https://w3id.org/lyg/ontology/agri#
+  version: 0.2.0
+  status: approved
+instructions: 将 decision 从 pending 改为 keep/merge/rename/drop；merge 时填写 target。
+classes:
+- name: CropSubject
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 粮油规模种植主体
+  parent: null
+  source_tables:
+  - dim_subject
+  - fact_subject_indicator
+- name: SourceDocument
+  decision: merge
+  suggestion: merge
+  target: lyg:Document
+  label_zh: 原始数据文件
+  parent: null
+  source_tables:
+  - dim_file
+- name: AdministrativeRegion
+  decision: merge
+  suggestion: merge
+  target: lyg:Region
+  label_zh: 行政区域
+  parent: null
+  source_tables:
+  - dim_geo
+- name: Commodity
+  decision: merge
+  suggestion: merge
+  target: lyg:Commodity
+  label_zh: 粮油作物
+  parent: null
+  source_tables:
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_pest_weekly
+- name: Household
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农情监测户
+  parent: null
+  source_tables:
+  - dim_household
+  - fact_household_crop
+- name: BigGrower
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 种粮大户
+  parent: CropSubject
+  source_tables:
+  - dim_big_grower
+  - fact_big_grower_crop
+- name: AgriInputEnterprise
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农资生产企业
+  parent: lyg:Organization
+  source_tables:
+  - dim_pesticide_enterprise
+  - fact_pesticide_monthly
+- name: SoilMoistureRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 土壤墒情记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_soil_moisture
+- name: ReportValueRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农情报表指标记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_report_value
+- name: DisasterEvent
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农业灾害期次
+  parent: null
+  source_tables:
+  - fact_disaster_summary
+- name: PestOccurrence
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 病虫发生周报
+  parent: null
+  source_tables:
+  - fact_pest_weekly
+- name: AgriInputStore
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农资经营门店
+  parent: lyg:Organization
+  source_tables:
+  - fact_pesticide_store
+- name: EnterpriseReport
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 农资企业填报记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_pesticide_monthly
+- name: FertilizerRegistration
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 肥料登记记录
+  parent: null
+  source_tables:
+  - fact_fertilizer_reg
+- name: FertilizerUseRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 施肥监测记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_fertilizer_use
+- name: DensityRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 种植密度记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_density
+- name: YieldProject
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 单产提升项目
+  parent: null
+  source_tables:
+  - fact_yield_project
+- name: SubjectIndicatorRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 规模主体监测指标记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_subject_indicator
+- name: HouseholdCropRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 监测户作物记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_household_crop
+- name: GrowerCropRecord
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 种粮大户作物记录
+  parent: lyg-econ:Observation
+  source_tables:
+  - fact_big_grower_crop
+- name: MonitorStation
+  decision: keep
+  suggestion: keep
+  target: null
+  label_zh: 土壤墒情监测站
+  parent: null
+  source_tables:
+  - fact_soil_moisture
+properties:
+- name: derivedFrom
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: derivedFrom
+  source_tables:
+  - dim_big_grower
+  - dim_household
+  - dim_pesticide_enterprise
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_fertilizer_reg
+  - fact_fertilizer_use
+  - fact_household_crop
+  - fact_pest_weekly
+  - fact_pesticide_monthly
+  - fact_pesticide_store
+  - fact_report_value
+  - fact_soil_moisture
+  - fact_subject_indicator
+  - fact_yield_project
+- name: locatedIn
+  decision: merge
+  suggestion: merge
+  target: lyg:located_in
+  source_field: locatedIn
+  source_tables:
+  - dim_big_grower
+  - dim_geo
+  - dim_household
+  - dim_subject
+  - fact_pesticide_store
+  - fact_soil_moisture
+  - fact_yield_project
+- name: aboutCommodity
+  decision: merge
+  suggestion: merge
+  target: lyg:about_commodity
+  source_field: aboutCommodity
+  source_tables:
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_household_crop
+  - fact_pest_weekly
+- name: observedIn
+  decision: merge
+  suggestion: merge
+  target: lyg-econ:observed_in
+  source_field: observedIn
+  source_tables:
+  - fact_big_grower_crop
+  - fact_household_crop
+  - fact_soil_moisture
+- name: monitoredBy
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: monitoredBy
+  source_tables:
+  - fact_soil_moisture
+- name: belongsTo
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: belongsTo
+  source_tables:
+  - fact_big_grower_crop
+  - fact_household_crop
+  - fact_subject_indicator
+- name: reportedBy
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: reportedBy
+  source_tables:
+  - fact_pesticide_monthly
+- name: name
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: name
+  source_tables:
+  - dim_pesticide_enterprise
+  - fact_pesticide_store
+- name: fileId
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: file_id
+  source_tables:
+  - dim_big_grower
+  - dim_file
+  - dim_household
+  - dim_pesticide_enterprise
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_fertilizer_reg
+  - fact_fertilizer_use
+  - fact_household_crop
+  - fact_pest_weekly
+  - fact_pesticide_monthly
+  - fact_pesticide_store
+  - fact_report_value
+  - fact_soil_moisture
+  - fact_subject_indicator
+  - fact_yield_project
+- name: cropGroup
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: crop_group
+  source_tables:
+  - dim_subject
+  - fact_subject_indicator
+- name: county
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: county
+  source_tables:
+  - dim_big_grower
+  - dim_geo
+  - dim_household
+  - dim_pesticide_enterprise
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_household_crop
+  - fact_pesticide_store
+  - fact_soil_moisture
+  - fact_yield_project
+- name: town
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: town
+  source_tables:
+  - dim_geo
+  - dim_household
+  - dim_subject
+  - fact_household_crop
+  - fact_pesticide_store
+- name: village
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: village
+  source_tables:
+  - dim_geo
+  - dim_household
+  - dim_subject
+  - fact_household_crop
+- name: subjectName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: subject_name
+  source_tables:
+  - dim_subject
+  - fact_subject_indicator
+- name: creditCode
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: credit_code
+  source_tables:
+  - dim_household
+  - dim_subject
+  - fact_pesticide_store
+- name: legalPerson
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: legal_person
+  source_tables:
+  - dim_household
+  - dim_subject
+  - fact_fertilizer_reg
+- name: phone
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: phone
+  source_tables:
+  - dim_big_grower
+  - dim_household
+  - dim_pesticide_enterprise
+  - dim_subject
+  - fact_fertilizer_reg
+  - fact_pesticide_monthly
+  - fact_pesticide_store
+- name: subjectType
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: subject_type
+  source_tables:
+  - dim_household
+  - dim_subject
+- name: cropType
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: crop_type
+  source_tables:
+  - dim_subject
+- name: landTransferArea
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: land_transfer_area
+  source_tables:
+  - dim_subject
+- name: landTransferFee
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: land_transfer_fee
+  source_tables:
+  - dim_subject
+- name: sowArea
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: sow_area
+  source_tables:
+  - dim_subject
+- name: sowDate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: sow_date
+  source_tables:
+  - dim_subject
+- name: plantingMode
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: planting_mode
+  source_tables:
+  - dim_subject
+- name: seedUse
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seed_use
+  source_tables:
+  - dim_subject
+- name: seedPrice
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seed_price
+  source_tables:
+  - dim_subject
+- name: seedlingClass1
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seedling_class1
+  source_tables:
+  - dim_subject
+- name: seedlingClass2
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seedling_class2
+  source_tables:
+  - dim_subject
+- name: seedlingClass3
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seedling_class3
+  source_tables:
+  - dim_subject
+- name: density
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density
+  source_tables:
+  - dim_subject
+- name: soilMoisture
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: soil_moisture
+  source_tables:
+  - dim_subject
+- name: costPerMu
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: cost_per_mu
+  source_tables:
+  - dim_subject
+- name: disasterAffected
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: disaster_affected
+  source_tables:
+  - dim_subject
+- name: disasterDamaged
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: disaster_damaged
+  source_tables:
+  - dim_subject
+- name: disasterLost
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: disaster_lost
+  source_tables:
+  - dim_subject
+- name: pestArea
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: pest_area
+  source_tables:
+  - dim_subject
+- name: harvestDate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: harvest_date
+  source_tables:
+  - dim_subject
+- name: totalYield
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: total_yield
+  source_tables:
+  - dim_household
+  - dim_subject
+- name: reserveGrain
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: reserve_grain
+  source_tables:
+  - dim_subject
+- name: reservePrice
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: reserve_price
+  source_tables:
+  - dim_subject
+- name: otherSales
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: other_sales
+  source_tables:
+  - dim_subject
+- name: otherPrice
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: other_price
+  source_tables:
+  - dim_subject
+- name: regionName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: region_name
+  source_tables:
+  - dim_geo
+- name: householdCnt
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: household_cnt
+  source_tables:
+  - dim_geo
+- name: subjectCnt
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: subject_cnt
+  source_tables:
+  - dim_geo
+- name: commodityName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: commodity_name
+  source_tables:
+  - dim_subject
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_pest_weekly
+- name: householdName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: household_name
+  source_tables:
+  - dim_household
+  - fact_household_crop
+- name: totalArea
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: total_area
+  source_tables:
+  - dim_big_grower
+  - dim_household
+- name: seqNo
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: seq_no
+  source_tables:
+  - dim_big_grower
+  - fact_subject_indicator
+- name: growerType
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: grower_type
+  source_tables:
+  - dim_big_grower
+- name: growerName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: grower_name
+  source_tables:
+  - dim_big_grower
+  - fact_big_grower_crop
+- name: location
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: location
+  source_tables:
+  - dim_big_grower
+- name: idCard
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: id_card
+  source_tables:
+  - dim_big_grower
+- name: entId
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: ent_id
+  source_tables:
+  - dim_pesticide_enterprise
+- name: address
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: address
+  source_tables:
+  - dim_pesticide_enterprise
+  - fact_pesticide_monthly
+  - fact_pesticide_store
+- name: postcode
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: postcode
+  source_tables:
+  - dim_pesticide_enterprise
+- name: fax
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: fax
+  source_tables:
+  - dim_pesticide_enterprise
+- name: contact
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: contact
+  source_tables:
+  - dim_pesticide_enterprise
+  - fact_pesticide_monthly
+  - fact_pesticide_store
+- name: entType
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: ent_type
+  source_tables:
+  - dim_pesticide_enterprise
+- name: website
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: website
+  source_tables:
+  - dim_pesticide_enterprise
+- name: platformId
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: platform_id
+  source_tables:
+  - dim_pesticide_enterprise
+- name: enterpriseName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: enterprise_name
+  source_tables:
+  - fact_pesticide_monthly
+- name: period
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: period
+  source_tables:
+  - fact_disaster_summary
+  - fact_fertilizer_use
+  - fact_soil_moisture
+- name: ecoZone1
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: eco_zone1
+  source_tables:
+  - fact_soil_moisture
+- name: ecoZone2
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: eco_zone2
+  source_tables:
+  - fact_soil_moisture
+- name: stationCode
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: station_code
+  source_tables:
+  - fact_soil_moisture
+- name: stationName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: station_name
+  source_tables:
+  - fact_soil_moisture
+- name: stationAddr
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: station_addr
+  source_tables:
+  - fact_soil_moisture
+- name: depth
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: depth
+  source_tables:
+  - fact_soil_moisture
+- name: metric
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: metric
+  source_tables:
+  - fact_disaster_summary
+  - fact_soil_moisture
+- name: value
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: value
+  source_tables:
+  - fact_disaster_summary
+  - fact_fertilizer_use
+  - fact_soil_moisture
+- name: status
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: status
+  source_tables:
+  - fact_soil_moisture
+- name: trend
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: trend
+  source_tables:
+  - fact_soil_moisture
+- name: categoryCode
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: category_code
+  source_tables:
+  - fact_report_value
+- name: reportNo
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: report_no
+  source_tables:
+  - fact_report_value
+- name: reportName
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: report_name
+  source_tables:
+  - fact_report_value
+- name: statDate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: stat_date
+  source_tables:
+  - fact_report_value
+- name: indicator
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: indicator
+  source_tables:
+  - fact_report_value
+  - fact_subject_indicator
+- name: indentLevel
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: indent_level
+  source_tables:
+  - fact_report_value
+- name: actual
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: actual
+  source_tables:
+  - fact_report_value
+- name: lastYear
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: last_year
+  source_tables:
+  - fact_report_value
+- name: diff
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: diff
+  source_tables:
+  - fact_report_value
+- name: actualText
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: actual_text
+  source_tables:
+  - fact_report_value
+- name: lastYearText
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: last_year_text
+  source_tables:
+  - fact_report_value
+- name: diffText
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: diff_text
+  source_tables:
+  - fact_report_value
+- name: sheetName
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: sheet_name
+  source_tables:
+  - fact_disaster_summary
+  - fact_yield_project
+- name: region
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: region
+  source_tables:
+  - fact_disaster_summary
+  - fact_fertilizer_use
+- name: crop
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: crop
+  source_tables:
+  - fact_big_grower_crop
+  - fact_density
+  - fact_disaster_summary
+  - fact_fertilizer_use
+  - fact_household_crop
+  - fact_pest_weekly
+- name: disaster
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: disaster
+  source_tables:
+  - fact_disaster_summary
+- name: periodStart
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: period_start
+  source_tables:
+  - fact_pest_weekly
+- name: periodEnd
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: period_end
+  source_tables:
+  - fact_pest_weekly
+- name: pest
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: pest
+  source_tables:
+  - fact_pest_weekly
+- name: levelThisWeek
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: level_this_week
+  source_tables:
+  - fact_pest_weekly
+- name: levelNextWeek
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: level_next_week
+  source_tables:
+  - fact_pest_weekly
+- name: areaCurrent
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_current
+  source_tables:
+  - fact_pest_weekly
+- name: areaCurrentYoy
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_current_yoy
+  source_tables:
+  - fact_pest_weekly
+- name: areaNew
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_new
+  source_tables:
+  - fact_pest_weekly
+- name: areaCum
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_cum
+  source_tables:
+  - fact_pest_weekly
+- name: areaCumYoy
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_cum_yoy
+  source_tables:
+  - fact_pest_weekly
+- name: areaNeedControl
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_need_control
+  source_tables:
+  - fact_pest_weekly
+- name: areaNeedControlYoy
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_need_control_yoy
+  source_tables:
+  - fact_pest_weekly
+- name: areaControlledWeek
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_controlled_week
+  source_tables:
+  - fact_pest_weekly
+- name: areaControlledCum
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_controlled_cum
+  source_tables:
+  - fact_pest_weekly
+- name: controlEffect
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: control_effect
+  source_tables:
+  - fact_pest_weekly
+- name: areaStillNeed
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area_still_need
+  source_tables:
+  - fact_pest_weekly
+- name: densityIndex
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density_index
+  source_tables:
+  - fact_pest_weekly
+- name: densityAvg
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density_avg
+  source_tables:
+  - fact_pest_weekly
+- name: densityMax
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density_max
+  source_tables:
+  - fact_pest_weekly
+- name: mainRegion
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: main_region
+  source_tables:
+  - fact_pest_weekly
+- name: licenseNo
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: license_no
+  source_tables:
+  - fact_pesticide_store
+- name: extraJson
+  decision: drop
+  suggestion: drop
+  target: null
+  source_field: extra_json
+  source_tables:
+  - fact_pesticide_store
+- name: year
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: year
+  source_tables:
+  - fact_fertilizer_use
+  - fact_pesticide_monthly
+- name: enterprise
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: enterprise
+  source_tables:
+  - fact_pesticide_monthly
+- name: entNature
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: ent_nature
+  source_tables:
+  - fact_pesticide_monthly
+- name: produceType
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: produce_type
+  source_tables:
+  - fact_pesticide_monthly
+- name: regCapital
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: reg_capital
+  source_tables:
+  - fact_pesticide_monthly
+- name: inputAmount
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: input_amount
+  source_tables:
+  - fact_pesticide_monthly
+- name: staffCount
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: staff_count
+  source_tables:
+  - fact_pesticide_monthly
+- name: pesticideStaff
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: pesticide_staff
+  source_tables:
+  - fact_pesticide_monthly
+- name: reportDate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: report_date
+  source_tables:
+  - fact_pesticide_monthly
+- name: handleStatus
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: handle_status
+  source_tables:
+  - fact_fertilizer_reg
+- name: certNo
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: cert_no
+  source_tables:
+  - fact_fertilizer_reg
+- name: issueDate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: issue_date
+  source_tables:
+  - fact_fertilizer_reg
+- name: validUntil
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: valid_until
+  source_tables:
+  - fact_fertilizer_reg
+- name: composition
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: composition
+  source_tables:
+  - fact_fertilizer_reg
+- name: stdCode
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: std_code
+  source_tables:
+  - fact_fertilizer_reg
+- name: company
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: company
+  source_tables:
+  - fact_fertilizer_reg
+- name: prodAddress
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: prod_address
+  source_tables:
+  - fact_fertilizer_reg
+- name: nutrient
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: nutrient
+  source_tables:
+  - fact_fertilizer_use
+- name: density2025
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density_2025
+  source_tables:
+  - fact_density
+- name: density2026
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: density_2026
+  source_tables:
+  - fact_density
+- name: changeValue
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: change_value
+  source_tables:
+  - fact_density
+- name: changeRate
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: change_rate
+  source_tables:
+  - fact_density
+- name: remark
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: remark
+  source_tables:
+  - fact_density
+  - fact_subject_indicator
+- name: task
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: task
+  source_tables:
+  - fact_yield_project
+- name: amount
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: amount
+  source_tables:
+  - fact_yield_project
+- name: subjectId
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: subject_id
+  source_tables:
+  - fact_subject_indicator
+- name: item
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: item
+  source_tables:
+  - fact_subject_indicator
+- name: unit
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: unit
+  source_tables:
+  - fact_subject_indicator
+- name: valueText
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: value_text
+  source_tables:
+  - fact_subject_indicator
+- name: valueNum
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: value_num
+  source_tables:
+  - fact_subject_indicator
+- name: isChecked
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: is_checked
+  source_tables:
+  - fact_subject_indicator
+- name: householdId
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: household_id
+  source_tables:
+  - fact_household_crop
+- name: area
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: area
+  source_tables:
+  - fact_big_grower_crop
+  - fact_household_crop
+- name: yield
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: yield
+  source_tables:
+  - fact_household_crop
+- name: growerId
+  decision: keep
+  suggestion: keep
+  target: null
+  source_field: grower_id
+  source_tables:
+  - fact_big_grower_crop
+reviewed_by: 用户确认（按 AI 建议定稿）
+reviewed_at: '2026-12-25T11:26:33+08:00'

@@ -1,0 +1,13 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix disaster: <https://w3id.org/lyg/vocab/disaster-type/> .
+
+disaster:scheme a skos:ConceptScheme, owl:Ontology ; skos:prefLabel "农业灾害类型词表"@zh ; dct:created "2026-12-25"^^xsd:date .
+disaster:flood a skos:Concept ; skos:prefLabel "洪涝"@zh ; skos:altLabel "暴雨洪涝"@zh ; skos:inScheme disaster:scheme .
+disaster:drought a skos:Concept ; skos:prefLabel "干旱"@zh ; skos:altLabel "旱灾"@zh ; skos:inScheme disaster:scheme .
+disaster:wind-hail a skos:Concept ; skos:prefLabel "风雹"@zh ; skos:altLabel "风灾"@zh, "冰雹"@zh ; skos:inScheme disaster:scheme .
+disaster:freeze a skos:Concept ; skos:prefLabel "冻害"@zh ; skos:altLabel "低温冻害"@zh, "霜冻"@zh ; skos:inScheme disaster:scheme .
+disaster:major a skos:Concept ; skos:prefLabel "重大自然灾害"@zh ; skos:inScheme disaster:scheme .
+disaster:total a skos:Concept ; skos:prefLabel "全部灾害合计"@zh ; skos:altLabel "合计"@zh ; skos:inScheme disaster:scheme .

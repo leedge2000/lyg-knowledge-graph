@@ -1,0 +1,216 @@
+@prefix lyg-global: <https://w3id.org/lyg/ontology/global#> .
+@prefix lyg-econ:   <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg:        <https://w3id.org/lyg/ontology#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+
+<https://w3id.org/lyg/ontology/global>
+    a owl:Ontology ;
+    rdfs:label "全球农业情报子本体"@zh , "Global Agricultural Intelligence Ontology"@en ;
+    rdfs:comment "对海外产量估计、贸易流与突发事件建模，并以来源权威度区分可信等级。"@zh ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-19"^^xsd:date ;
+    owl:imports <https://w3id.org/lyg/ontology> , <https://w3id.org/lyg/ontology/econ> .
+
+# ── 类 ──────────────────────────────────────────────────────────────────────
+
+lyg-global:IntelligenceSource
+    a owl:Class ;
+    rdfs:label "情报来源"@zh ;
+    rdfs:comment "官方机构、国际组织、研究机构、媒体。权威等级直接映射到检索时的可信度加权。"@zh ;
+    rdfs:subClassOf lyg:Organization .
+
+lyg-global:CountryProfile
+    a owl:Class ;
+    rdfs:label "国别画像"@zh ;
+    rdfs:comment "某国在特定品种上的产量占比、出口能力等汇总特征。"@zh .
+
+lyg-global:ProductionEstimate
+    a owl:Class ;
+    rdfs:label "产量估计"@zh ;
+    rdfs:comment "必须区分预测、初估、终估，否则估计值会与实测值混为一谈。"@zh .
+
+lyg-global:TradeFlow
+    a owl:Class ;
+    rdfs:label "贸易流"@zh ;
+    rdfs:comment "出口国到进口国的品种流向，含数量、金额与期间。"@zh .
+
+lyg-global:MarketEvent
+    a owl:Class ;
+    rdfs:label "市场事件"@zh ;
+    rdfs:comment "干旱、洪涝、霜冻、出口禁令、关税调整、物流中断、罢工等。"@zh .
+
+# ── 来源属性 ────────────────────────────────────────────────────────────────
+
+lyg-global:source_name
+    a owl:DatatypeProperty ;
+    rdfs:label "来源名称"@zh ;
+    rdfs:domain lyg-global:IntelligenceSource ;
+    rdfs:range xsd:string .
+
+lyg-global:authority_level
+    a owl:DatatypeProperty ;
+    rdfs:label "权威等级"@zh ;
+    rdfs:comment "official、international、research、media。决定冲突时的采信优先级。"@zh ;
+    rdfs:domain lyg-global:IntelligenceSource ;
+    rdfs:range xsd:string .
+
+lyg-global:update_frequency
+    a owl:DatatypeProperty ;
+    rdfs:label "更新频率"@zh ;
+    rdfs:domain lyg-global:IntelligenceSource ;
+    rdfs:range xsd:string .
+
+lyg-global:publisher_country
+    a owl:ObjectProperty ;
+    rdfs:label "所属国家"@zh ;
+    rdfs:domain lyg-global:IntelligenceSource ;
+    rdfs:range lyg:Region .
+
+# ── 国别画像 ────────────────────────────────────────────────────────────────
+
+lyg-global:production_share
+    a owl:DatatypeProperty ;
+    rdfs:label "产量占比"@zh ;
+    rdfs:domain lyg-global:CountryProfile ;
+    rdfs:range xsd:decimal .
+
+lyg-global:export_capacity
+    a owl:DatatypeProperty ;
+    rdfs:label "出口能力"@zh ;
+    rdfs:domain lyg-global:CountryProfile ;
+    rdfs:range lyg:Quantity .
+
+# ── 产量估计 ────────────────────────────────────────────────────────────────
+
+lyg-global:estimate_value
+    a owl:DatatypeProperty ;
+    rdfs:label "估计值"@zh ;
+    rdfs:domain lyg-global:ProductionEstimate ;
+    rdfs:range xsd:decimal .
+
+lyg-global:estimate_type
+    a owl:DatatypeProperty ;
+    rdfs:label "估计类型"@zh ;
+    rdfs:comment "forecast 预测、preliminary 初估、final 终估。"@zh ;
+    rdfs:domain lyg-global:ProductionEstimate ;
+    rdfs:range xsd:string .
+
+lyg-global:estimate_period
+    a owl:DatatypeProperty ;
+    rdfs:label "估计期间"@zh ;
+    rdfs:domain lyg-global:ProductionEstimate ;
+    rdfs:range xsd:string .
+
+# ── 贸易流属性 ──────────────────────────────────────────────────────────────
+
+lyg-global:volume
+    a owl:DatatypeProperty ;
+    rdfs:label "数量"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range xsd:decimal .
+
+lyg-global:trade_value
+    a owl:DatatypeProperty ;
+    rdfs:label "金额"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range lyg:Quantity .
+
+lyg-global:trade_period
+    a owl:DatatypeProperty ;
+    rdfs:label "贸易期间"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range xsd:string .
+
+lyg-global:flow_type
+    a owl:DatatypeProperty ;
+    rdfs:label "流向类型"@zh ;
+    rdfs:comment "export 出口、import 进口、re-export 转口。"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range xsd:string .
+
+# ── 事件属性 ────────────────────────────────────────────────────────────────
+
+lyg-global:event_type
+    a owl:DatatypeProperty ;
+    rdfs:label "事件类型"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range xsd:string .
+
+lyg-global:start_date
+    a owl:DatatypeProperty ;
+    rdfs:label "开始日期"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range xsd:date .
+
+lyg-global:end_date
+    a owl:DatatypeProperty ;
+    rdfs:label "结束日期"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range xsd:date .
+
+lyg-global:severity
+    a owl:DatatypeProperty ;
+    rdfs:label "严重程度"@zh ;
+    rdfs:comment "低、中、高，或按业务方定义的分级。"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range xsd:string .
+
+# ── 关系 ────────────────────────────────────────────────────────────────────
+
+lyg-global:reports_on
+    a owl:ObjectProperty ;
+    rdfs:label "报道对象"@zh ;
+    rdfs:domain lyg-global:IntelligenceSource ;
+    rdfs:range lyg-econ:Observation , lyg-global:MarketEvent .
+
+lyg-global:estimates
+    a owl:ObjectProperty ;
+    rdfs:label "估计品种"@zh ;
+    rdfs:domain lyg-global:ProductionEstimate ;
+    rdfs:range lyg:Commodity .
+
+lyg-global:estimates_region
+    a owl:ObjectProperty ;
+    rdfs:label "估计地区"@zh ;
+    rdfs:domain lyg-global:ProductionEstimate ;
+    rdfs:range lyg:Region .
+
+lyg-global:exports_from
+    a owl:ObjectProperty ;
+    rdfs:label "出口国"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range lyg:Region .
+
+lyg-global:imports_to
+    a owl:ObjectProperty ;
+    rdfs:label "进口国"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range lyg:Region .
+
+lyg-global:trade_commodity
+    a owl:ObjectProperty ;
+    rdfs:label "贸易品种"@zh ;
+    rdfs:domain lyg-global:TradeFlow ;
+    rdfs:range lyg:Commodity .
+
+lyg-global:affects
+    a owl:ObjectProperty ;
+    rdfs:label "影响"@zh ;
+    rdfs:comment "事件对品种、价格或贸易流的影响方向与范围。"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range lyg:Commodity , lyg-econ:MarketPrice , lyg-global:TradeFlow .
+
+lyg-global:corroborated_by
+    a owl:ObjectProperty ;
+    rdfs:label "相互印证"@zh ;
+    rdfs:comment "同一事实的第二个来源。多源印证可提升信任等级。"@zh ;
+    rdfs:range lyg-global:IntelligenceSource .
+
+lyg-global:event_region
+    a owl:ObjectProperty ;
+    rdfs:label "事件地区"@zh ;
+    rdfs:domain lyg-global:MarketEvent ;
+    rdfs:range lyg:Region .

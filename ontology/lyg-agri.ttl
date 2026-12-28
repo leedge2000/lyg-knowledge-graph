@@ -1,0 +1,954 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+@prefix lyg-agri: <https://w3id.org/lyg/ontology/agri#> .
+@prefix lyg-econ: <https://w3id.org/lyg/ontology/econ#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/lyg/ontology/agri> a owl:Ontology ;
+    rdfs:label "Chongqing Grain and Oil Agri-monitoring Ontology"@en,
+        "重庆市粮油农情监测子本体"@zh ;
+    dct:created "2026-12-25"^^xsd:date ;
+    rdfs:comment "由 Semantica DBIngestor 与 OntologyGenerator 从粮油处13项数据生成，经人工审核发布。"@zh ;
+    owl:imports <https://w3id.org/lyg/ontology>,
+        <https://w3id.org/lyg/ontology/econ> ;
+    owl:versionInfo "0.2.0" .
+
+lyg-agri:actual a owl:DatatypeProperty ;
+    rdfs:label "actual"@en ;
+    rdfs:comment "来源字段：actual；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:address a owl:DatatypeProperty ;
+    rdfs:label "address"@en ;
+    rdfs:comment "来源字段：address；来源表：dim_pesticide_enterprise, fact_pesticide_monthly, fact_pesticide_store。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:AgriInputEnterprise lyg-agri:AgriInputStore lyg-agri:EnterpriseReport ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:amount a owl:DatatypeProperty ;
+    rdfs:label "amount"@en ;
+    rdfs:comment "来源字段：amount；来源表：fact_yield_project。"@zh ;
+    rdfs:domain lyg-agri:YieldProject ;
+    rdfs:range xsd:double .
+
+lyg-agri:area a owl:DatatypeProperty ;
+    rdfs:label "area"@en ;
+    rdfs:comment "来源字段：area；来源表：fact_big_grower_crop, fact_household_crop。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:HouseholdCropRecord lyg-agri:GrowerCropRecord ) ] ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaControlledCum a owl:DatatypeProperty ;
+    rdfs:label "areaControlledCum"@en ;
+    rdfs:comment "来源字段：area_controlled_cum；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaControlledWeek a owl:DatatypeProperty ;
+    rdfs:label "areaControlledWeek"@en ;
+    rdfs:comment "来源字段：area_controlled_week；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaCum a owl:DatatypeProperty ;
+    rdfs:label "areaCum"@en ;
+    rdfs:comment "来源字段：area_cum；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaCumYoy a owl:DatatypeProperty ;
+    rdfs:label "areaCumYoy"@en ;
+    rdfs:comment "来源字段：area_cum_yoy；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaCurrent a owl:DatatypeProperty ;
+    rdfs:label "areaCurrent"@en ;
+    rdfs:comment "来源字段：area_current；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaCurrentYoy a owl:DatatypeProperty ;
+    rdfs:label "areaCurrentYoy"@en ;
+    rdfs:comment "来源字段：area_current_yoy；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaNeedControl a owl:DatatypeProperty ;
+    rdfs:label "areaNeedControl"@en ;
+    rdfs:comment "来源字段：area_need_control；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaNeedControlYoy a owl:DatatypeProperty ;
+    rdfs:label "areaNeedControlYoy"@en ;
+    rdfs:comment "来源字段：area_need_control_yoy；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:areaNew a owl:DatatypeProperty ;
+    rdfs:label "areaNew"@en ;
+    rdfs:comment "来源字段：area_new；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:areaStillNeed a owl:DatatypeProperty ;
+    rdfs:label "areaStillNeed"@en ;
+    rdfs:comment "来源字段：area_still_need；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:double .
+
+lyg-agri:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongsTo"@en ;
+    rdfs:comment "来源字段：belongsTo；来源表：fact_big_grower_crop, fact_household_crop, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:HouseholdCropRecord lyg-agri:SubjectIndicatorRecord lyg-agri:GrowerCropRecord ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( lyg-agri:BigGrower lyg-agri:CropSubject lyg-agri:Household ) ] .
+
+lyg-agri:certNo a owl:DatatypeProperty ;
+    rdfs:label "certNo"@en ;
+    rdfs:comment "来源字段：cert_no；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:changeRate a owl:DatatypeProperty ;
+    rdfs:label "changeRate"@en ;
+    rdfs:comment "来源字段：change_rate；来源表：fact_density。"@zh ;
+    rdfs:domain lyg-agri:DensityRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:changeValue a owl:DatatypeProperty ;
+    rdfs:label "changeValue"@en ;
+    rdfs:comment "来源字段：change_value；来源表：fact_density。"@zh ;
+    rdfs:domain lyg-agri:DensityRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:commodityName a owl:DatatypeProperty ;
+    rdfs:label "commodityName"@en ;
+    rdfs:comment "来源字段：commodity_name；来源表：dim_subject, fact_big_grower_crop, fact_density, fact_disaster_summary, fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:Commodity ;
+    rdfs:range xsd:string .
+
+lyg-agri:company a owl:DatatypeProperty ;
+    rdfs:label "company"@en ;
+    rdfs:comment "来源字段：company；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:composition a owl:DatatypeProperty ;
+    rdfs:label "composition"@en ;
+    rdfs:comment "来源字段：composition；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:contact a owl:DatatypeProperty ;
+    rdfs:label "contact"@en ;
+    rdfs:comment "来源字段：contact；来源表：dim_pesticide_enterprise, fact_pesticide_monthly, fact_pesticide_store。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:AgriInputEnterprise lyg-agri:AgriInputStore lyg-agri:EnterpriseReport ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:controlEffect a owl:DatatypeProperty ;
+    rdfs:label "controlEffect"@en ;
+    rdfs:comment "来源字段：control_effect；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:costPerMu a owl:DatatypeProperty ;
+    rdfs:label "costPerMu"@en ;
+    rdfs:comment "来源字段：cost_per_mu；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:county a owl:DatatypeProperty ;
+    rdfs:label "county"@en ;
+    rdfs:comment "来源字段：county；来源表：dim_big_grower, dim_geo, dim_household, dim_pesticide_enterprise, dim_subject, fact_big_grower_crop, fact_household_crop, fact_pesticide_store, fact_soil_moisture, fact_yield_project。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:AdministrativeRegion lyg-agri:Household lyg-agri:BigGrower lyg-agri:AgriInputEnterprise lyg-agri:SoilMoistureRecord lyg-agri:AgriInputStore lyg-agri:YieldProject lyg-agri:HouseholdCropRecord lyg-agri:GrowerCropRecord lyg-agri:MonitorStation ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:creditCode a owl:DatatypeProperty ;
+    rdfs:label "creditCode"@en ;
+    rdfs:comment "来源字段：credit_code；来源表：dim_household, dim_subject, fact_pesticide_store。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:Household lyg-agri:AgriInputStore ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:crop a owl:DatatypeProperty ;
+    rdfs:label "crop"@en ;
+    rdfs:comment "来源字段：crop；来源表：fact_big_grower_crop, fact_density, fact_disaster_summary, fact_fertilizer_use, fact_household_crop, fact_pest_weekly。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:DisasterEvent lyg-agri:PestOccurrence lyg-agri:FertilizerUseRecord lyg-agri:DensityRecord lyg-agri:HouseholdCropRecord lyg-agri:GrowerCropRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:cropGroup a owl:DatatypeProperty ;
+    rdfs:label "cropGroup"@en ;
+    rdfs:comment "来源字段：crop_group；来源表：dim_subject, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:SubjectIndicatorRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:cropType a owl:DatatypeProperty ;
+    rdfs:label "cropType"@en ;
+    rdfs:comment "来源字段：crop_type；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:density a owl:DatatypeProperty ;
+    rdfs:label "density"@en ;
+    rdfs:comment "来源字段：density；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:density2025 a owl:DatatypeProperty ;
+    rdfs:label "density2025"@en ;
+    rdfs:comment "来源字段：density_2025；来源表：fact_density。"@zh ;
+    rdfs:domain lyg-agri:DensityRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:density2026 a owl:DatatypeProperty ;
+    rdfs:label "density2026"@en ;
+    rdfs:comment "来源字段：density_2026；来源表：fact_density。"@zh ;
+    rdfs:domain lyg-agri:DensityRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:densityAvg a owl:DatatypeProperty ;
+    rdfs:label "densityAvg"@en ;
+    rdfs:comment "来源字段：density_avg；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:densityIndex a owl:DatatypeProperty ;
+    rdfs:label "densityIndex"@en ;
+    rdfs:comment "来源字段：density_index；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:densityMax a owl:DatatypeProperty ;
+    rdfs:label "densityMax"@en ;
+    rdfs:comment "来源字段：density_max；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:depth a owl:DatatypeProperty ;
+    rdfs:label "depth"@en ;
+    rdfs:comment "来源字段：depth；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derivedFrom"@en ;
+    rdfs:comment "来源字段：derivedFrom；来源表：dim_big_grower, dim_household, dim_pesticide_enterprise, dim_subject, fact_big_grower_crop, fact_density, fact_disaster_summary, fact_fertilizer_reg, fact_fertilizer_use, fact_household_crop, fact_pest_weekly, fact_pesticide_monthly, fact_pesticide_store, fact_report_value, fact_soil_moisture, fact_subject_indicator, fact_yield_project。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:BigGrower lyg-agri:HouseholdCropRecord lyg-agri:CropSubject lyg-agri:GrowerCropRecord lyg-agri:SoilMoistureRecord lyg-agri:FertilizerUseRecord lyg-agri:FertilizerRegistration lyg-agri:AgriInputEnterprise lyg-agri:DensityRecord lyg-agri:Household lyg-agri:DisasterEvent lyg-agri:AgriInputStore lyg-agri:YieldProject lyg-agri:SubjectIndicatorRecord lyg-agri:PestOccurrence lyg-agri:EnterpriseReport lyg-agri:ReportValueRecord ) ] ;
+    rdfs:range lyg-agri:SourceDocument .
+
+lyg-agri:diff a owl:DatatypeProperty ;
+    rdfs:label "diff"@en ;
+    rdfs:comment "来源字段：diff；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:disaster a owl:DatatypeProperty ;
+    rdfs:label "disaster"@en ;
+    rdfs:comment "来源字段：disaster；来源表：fact_disaster_summary。"@zh ;
+    rdfs:domain lyg-agri:DisasterEvent ;
+    rdfs:range xsd:string .
+
+lyg-agri:disasterAffected a owl:DatatypeProperty ;
+    rdfs:label "disasterAffected"@en ;
+    rdfs:comment "来源字段：disaster_affected；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:disasterDamaged a owl:DatatypeProperty ;
+    rdfs:label "disasterDamaged"@en ;
+    rdfs:comment "来源字段：disaster_damaged；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:disasterLost a owl:DatatypeProperty ;
+    rdfs:label "disasterLost"@en ;
+    rdfs:comment "来源字段：disaster_lost；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:ecoZone1 a owl:DatatypeProperty ;
+    rdfs:label "ecoZone1"@en ;
+    rdfs:comment "来源字段：eco_zone1；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:ecoZone2 a owl:DatatypeProperty ;
+    rdfs:label "ecoZone2"@en ;
+    rdfs:comment "来源字段：eco_zone2；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:entId a owl:DatatypeProperty ;
+    rdfs:label "entId"@en ;
+    rdfs:comment "来源字段：ent_id；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:entNature a owl:DatatypeProperty ;
+    rdfs:label "entNature"@en ;
+    rdfs:comment "来源字段：ent_nature；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:string .
+
+lyg-agri:entType a owl:DatatypeProperty ;
+    rdfs:label "entType"@en ;
+    rdfs:comment "来源字段：ent_type；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:enterprise a owl:DatatypeProperty ;
+    rdfs:label "enterprise"@en ;
+    rdfs:comment "来源字段：enterprise；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:string .
+
+lyg-agri:enterpriseName a owl:DatatypeProperty ;
+    rdfs:label "enterpriseName"@en ;
+    rdfs:comment "来源字段：enterprise_name；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:fax a owl:DatatypeProperty ;
+    rdfs:label "fax"@en ;
+    rdfs:comment "来源字段：fax；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:growerId a owl:DatatypeProperty ;
+    rdfs:label "growerId"@en ;
+    rdfs:comment "来源字段：grower_id；来源表：fact_big_grower_crop。"@zh ;
+    rdfs:domain lyg-agri:GrowerCropRecord ;
+    rdfs:range xsd:integer .
+
+lyg-agri:growerName a owl:DatatypeProperty ;
+    rdfs:label "growerName"@en ;
+    rdfs:comment "来源字段：grower_name；来源表：dim_big_grower, fact_big_grower_crop。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:BigGrower lyg-agri:GrowerCropRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:growerType a owl:DatatypeProperty ;
+    rdfs:label "growerType"@en ;
+    rdfs:comment "来源字段：grower_type；来源表：dim_big_grower。"@zh ;
+    rdfs:domain lyg-agri:BigGrower ;
+    rdfs:range xsd:string .
+
+lyg-agri:handleStatus a owl:DatatypeProperty ;
+    rdfs:label "handleStatus"@en ;
+    rdfs:comment "来源字段：handle_status；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:harvestDate a owl:DatatypeProperty ;
+    rdfs:label "harvestDate"@en ;
+    rdfs:comment "来源字段：harvest_date；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:householdCnt a owl:DatatypeProperty ;
+    rdfs:label "householdCnt"@en ;
+    rdfs:comment "来源字段：household_cnt；来源表：dim_geo。"@zh ;
+    rdfs:domain lyg-agri:AdministrativeRegion ;
+    rdfs:range xsd:integer .
+
+lyg-agri:householdId a owl:DatatypeProperty ;
+    rdfs:label "householdId"@en ;
+    rdfs:comment "来源字段：household_id；来源表：fact_household_crop。"@zh ;
+    rdfs:domain lyg-agri:HouseholdCropRecord ;
+    rdfs:range xsd:integer .
+
+lyg-agri:householdName a owl:DatatypeProperty ;
+    rdfs:label "householdName"@en ;
+    rdfs:comment "来源字段：household_name；来源表：dim_household, fact_household_crop。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:Household lyg-agri:HouseholdCropRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:idCard a owl:DatatypeProperty ;
+    rdfs:label "idCard"@en ;
+    rdfs:comment "来源字段：id_card；来源表：dim_big_grower。"@zh ;
+    rdfs:domain lyg-agri:BigGrower ;
+    rdfs:range xsd:string .
+
+lyg-agri:indicator a owl:DatatypeProperty ;
+    rdfs:label "indicator"@en ;
+    rdfs:comment "来源字段：indicator；来源表：fact_report_value, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:ReportValueRecord lyg-agri:SubjectIndicatorRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:inputAmount a owl:DatatypeProperty ;
+    rdfs:label "inputAmount"@en ;
+    rdfs:comment "来源字段：input_amount；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:double .
+
+lyg-agri:isChecked a owl:DatatypeProperty ;
+    rdfs:label "isChecked"@en ;
+    rdfs:comment "来源字段：is_checked；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:integer .
+
+lyg-agri:issueDate a owl:DatatypeProperty ;
+    rdfs:label "issueDate"@en ;
+    rdfs:comment "来源字段：issue_date；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:date .
+
+lyg-agri:item a owl:DatatypeProperty ;
+    rdfs:label "item"@en ;
+    rdfs:comment "来源字段：item；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:landTransferArea a owl:DatatypeProperty ;
+    rdfs:label "landTransferArea"@en ;
+    rdfs:comment "来源字段：land_transfer_area；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:landTransferFee a owl:DatatypeProperty ;
+    rdfs:label "landTransferFee"@en ;
+    rdfs:comment "来源字段：land_transfer_fee；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:lastYear a owl:DatatypeProperty ;
+    rdfs:label "lastYear"@en ;
+    rdfs:comment "来源字段：last_year；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:legalPerson a owl:DatatypeProperty ;
+    rdfs:label "legalPerson"@en ;
+    rdfs:comment "来源字段：legal_person；来源表：dim_household, dim_subject, fact_fertilizer_reg。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:Household lyg-agri:FertilizerRegistration ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:levelNextWeek a owl:DatatypeProperty ;
+    rdfs:label "levelNextWeek"@en ;
+    rdfs:comment "来源字段：level_next_week；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:levelThisWeek a owl:DatatypeProperty ;
+    rdfs:label "levelThisWeek"@en ;
+    rdfs:comment "来源字段：level_this_week；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:licenseNo a owl:DatatypeProperty ;
+    rdfs:label "licenseNo"@en ;
+    rdfs:comment "来源字段：license_no；来源表：fact_pesticide_store。"@zh ;
+    rdfs:domain lyg-agri:AgriInputStore ;
+    rdfs:range xsd:string .
+
+lyg-agri:location a owl:DatatypeProperty ;
+    rdfs:label "location"@en ;
+    rdfs:comment "来源字段：location；来源表：dim_big_grower。"@zh ;
+    rdfs:domain lyg-agri:BigGrower ;
+    rdfs:range xsd:string .
+
+lyg-agri:mainRegion a owl:DatatypeProperty ;
+    rdfs:label "mainRegion"@en ;
+    rdfs:comment "来源字段：main_region；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:metric a owl:DatatypeProperty ;
+    rdfs:label "metric"@en ;
+    rdfs:comment "来源字段：metric；来源表：fact_disaster_summary, fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:DisasterEvent ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:monitoredBy a owl:ObjectProperty ;
+    rdfs:label "monitoredBy"@en ;
+    rdfs:comment "来源字段：monitoredBy；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range lyg-agri:MonitorStation .
+
+lyg-agri:nutrient a owl:DatatypeProperty ;
+    rdfs:label "nutrient"@en ;
+    rdfs:comment "来源字段：nutrient；来源表：fact_fertilizer_use。"@zh ;
+    rdfs:domain lyg-agri:FertilizerUseRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:otherPrice a owl:DatatypeProperty ;
+    rdfs:label "otherPrice"@en ;
+    rdfs:comment "来源字段：other_price；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:otherSales a owl:DatatypeProperty ;
+    rdfs:label "otherSales"@en ;
+    rdfs:comment "来源字段：other_sales；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:period a owl:DatatypeProperty ;
+    rdfs:label "period"@en ;
+    rdfs:comment "来源字段：period；来源表：fact_disaster_summary, fact_fertilizer_use, fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:DisasterEvent lyg-agri:FertilizerUseRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:periodEnd a owl:DatatypeProperty ;
+    rdfs:label "periodEnd"@en ;
+    rdfs:comment "来源字段：period_end；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:date .
+
+lyg-agri:periodStart a owl:DatatypeProperty ;
+    rdfs:label "periodStart"@en ;
+    rdfs:comment "来源字段：period_start；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:date .
+
+lyg-agri:pest a owl:DatatypeProperty ;
+    rdfs:label "pest"@en ;
+    rdfs:comment "来源字段：pest；来源表：fact_pest_weekly。"@zh ;
+    rdfs:domain lyg-agri:PestOccurrence ;
+    rdfs:range xsd:string .
+
+lyg-agri:pestArea a owl:DatatypeProperty ;
+    rdfs:label "pestArea"@en ;
+    rdfs:comment "来源字段：pest_area；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:pesticideStaff a owl:DatatypeProperty ;
+    rdfs:label "pesticideStaff"@en ;
+    rdfs:comment "来源字段：pesticide_staff；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:double .
+
+lyg-agri:phone a owl:DatatypeProperty ;
+    rdfs:label "phone"@en ;
+    rdfs:comment "来源字段：phone；来源表：dim_big_grower, dim_household, dim_pesticide_enterprise, dim_subject, fact_fertilizer_reg, fact_pesticide_monthly, fact_pesticide_store。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:Household lyg-agri:BigGrower lyg-agri:AgriInputEnterprise lyg-agri:AgriInputStore lyg-agri:EnterpriseReport lyg-agri:FertilizerRegistration ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:plantingMode a owl:DatatypeProperty ;
+    rdfs:label "plantingMode"@en ;
+    rdfs:comment "来源字段：planting_mode；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:platformId a owl:DatatypeProperty ;
+    rdfs:label "platformId"@en ;
+    rdfs:comment "来源字段：platform_id；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:postcode a owl:DatatypeProperty ;
+    rdfs:label "postcode"@en ;
+    rdfs:comment "来源字段：postcode；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:prodAddress a owl:DatatypeProperty ;
+    rdfs:label "prodAddress"@en ;
+    rdfs:comment "来源字段：prod_address；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:produceType a owl:DatatypeProperty ;
+    rdfs:label "produceType"@en ;
+    rdfs:comment "来源字段：produce_type；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:string .
+
+lyg-agri:regCapital a owl:DatatypeProperty ;
+    rdfs:label "regCapital"@en ;
+    rdfs:comment "来源字段：reg_capital；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:date .
+
+lyg-agri:region a owl:DatatypeProperty ;
+    rdfs:label "region"@en ;
+    rdfs:comment "来源字段：region；来源表：fact_disaster_summary, fact_fertilizer_use。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:DisasterEvent lyg-agri:FertilizerUseRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:regionName a owl:DatatypeProperty ;
+    rdfs:label "regionName"@en ;
+    rdfs:comment "来源字段：region_name；来源表：dim_geo。"@zh ;
+    rdfs:domain lyg-agri:AdministrativeRegion ;
+    rdfs:range xsd:string .
+
+lyg-agri:remark a owl:DatatypeProperty ;
+    rdfs:label "remark"@en ;
+    rdfs:comment "来源字段：remark；来源表：fact_density, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:DensityRecord lyg-agri:SubjectIndicatorRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:reportDate a owl:DatatypeProperty ;
+    rdfs:label "reportDate"@en ;
+    rdfs:comment "来源字段：report_date；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:date .
+
+lyg-agri:reportName a owl:DatatypeProperty ;
+    rdfs:label "reportName"@en ;
+    rdfs:comment "来源字段：report_name；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:reportNo a owl:DatatypeProperty ;
+    rdfs:label "reportNo"@en ;
+    rdfs:comment "来源字段：report_no；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:reportedBy a owl:ObjectProperty ;
+    rdfs:label "reportedBy"@en ;
+    rdfs:comment "来源字段：reportedBy；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range lyg-agri:AgriInputEnterprise .
+
+lyg-agri:reserveGrain a owl:DatatypeProperty ;
+    rdfs:label "reserveGrain"@en ;
+    rdfs:comment "来源字段：reserve_grain；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:reservePrice a owl:DatatypeProperty ;
+    rdfs:label "reservePrice"@en ;
+    rdfs:comment "来源字段：reserve_price；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:seedPrice a owl:DatatypeProperty ;
+    rdfs:label "seedPrice"@en ;
+    rdfs:comment "来源字段：seed_price；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:seedUse a owl:DatatypeProperty ;
+    rdfs:label "seedUse"@en ;
+    rdfs:comment "来源字段：seed_use；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:seedlingClass1 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass1"@en ;
+    rdfs:comment "来源字段：seedling_class1；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:double .
+
+lyg-agri:seedlingClass2 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass2"@en ;
+    rdfs:comment "来源字段：seedling_class2；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:double .
+
+lyg-agri:seedlingClass3 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass3"@en ;
+    rdfs:comment "来源字段：seedling_class3；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:double .
+
+lyg-agri:seqNo a owl:DatatypeProperty ;
+    rdfs:label "seqNo"@en ;
+    rdfs:comment "来源字段：seq_no；来源表：dim_big_grower, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:BigGrower lyg-agri:SubjectIndicatorRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:soilMoisture a owl:DatatypeProperty ;
+    rdfs:label "soilMoisture"@en ;
+    rdfs:comment "来源字段：soil_moisture；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:sowArea a owl:DatatypeProperty ;
+    rdfs:label "sowArea"@en ;
+    rdfs:comment "来源字段：sow_area；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:double .
+
+lyg-agri:sowDate a owl:DatatypeProperty ;
+    rdfs:label "sowDate"@en ;
+    rdfs:comment "来源字段：sow_date；来源表：dim_subject。"@zh ;
+    rdfs:domain lyg-agri:CropSubject ;
+    rdfs:range xsd:string .
+
+lyg-agri:staffCount a owl:DatatypeProperty ;
+    rdfs:label "staffCount"@en ;
+    rdfs:comment "来源字段：staff_count；来源表：fact_pesticide_monthly。"@zh ;
+    rdfs:domain lyg-agri:EnterpriseReport ;
+    rdfs:range xsd:double .
+
+lyg-agri:statDate a owl:DatatypeProperty ;
+    rdfs:label "statDate"@en ;
+    rdfs:comment "来源字段：stat_date；来源表：fact_report_value。"@zh ;
+    rdfs:domain lyg-agri:ReportValueRecord ;
+    rdfs:range xsd:date .
+
+lyg-agri:stationAddr a owl:DatatypeProperty ;
+    rdfs:label "stationAddr"@en ;
+    rdfs:comment "来源字段：station_addr；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:MonitorStation ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:stationCode a owl:DatatypeProperty ;
+    rdfs:label "stationCode"@en ;
+    rdfs:comment "来源字段：station_code；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:MonitorStation ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:stationName a owl:DatatypeProperty ;
+    rdfs:label "stationName"@en ;
+    rdfs:comment "来源字段：station_name；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:MonitorStation ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "来源字段：status；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:stdCode a owl:DatatypeProperty ;
+    rdfs:label "stdCode"@en ;
+    rdfs:comment "来源字段：std_code；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:subjectCnt a owl:DatatypeProperty ;
+    rdfs:label "subjectCnt"@en ;
+    rdfs:comment "来源字段：subject_cnt；来源表：dim_geo。"@zh ;
+    rdfs:domain lyg-agri:AdministrativeRegion ;
+    rdfs:range xsd:integer .
+
+lyg-agri:subjectId a owl:DatatypeProperty ;
+    rdfs:label "subjectId"@en ;
+    rdfs:comment "来源字段：subject_id；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:integer .
+
+lyg-agri:subjectName a owl:DatatypeProperty ;
+    rdfs:label "subjectName"@en ;
+    rdfs:comment "来源字段：subject_name；来源表：dim_subject, fact_subject_indicator。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:SubjectIndicatorRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:subjectType a owl:DatatypeProperty ;
+    rdfs:label "subjectType"@en ;
+    rdfs:comment "来源字段：subject_type；来源表：dim_household, dim_subject。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:Household ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:task a owl:DatatypeProperty ;
+    rdfs:label "task"@en ;
+    rdfs:comment "来源字段：task；来源表：fact_yield_project。"@zh ;
+    rdfs:domain lyg-agri:YieldProject ;
+    rdfs:range xsd:string .
+
+lyg-agri:totalArea a owl:DatatypeProperty ;
+    rdfs:label "totalArea"@en ;
+    rdfs:comment "来源字段：total_area；来源表：dim_big_grower, dim_household。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:Household lyg-agri:BigGrower ) ] ;
+    rdfs:range xsd:double .
+
+lyg-agri:totalYield a owl:DatatypeProperty ;
+    rdfs:label "totalYield"@en ;
+    rdfs:comment "来源字段：total_yield；来源表：dim_household, dim_subject。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:Household ) ] ;
+    rdfs:range xsd:double .
+
+lyg-agri:town a owl:DatatypeProperty ;
+    rdfs:label "town"@en ;
+    rdfs:comment "来源字段：town；来源表：dim_geo, dim_household, dim_subject, fact_household_crop, fact_pesticide_store。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:AdministrativeRegion lyg-agri:Household lyg-agri:AgriInputStore lyg-agri:HouseholdCropRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:trend a owl:DatatypeProperty ;
+    rdfs:label "trend"@en ;
+    rdfs:comment "来源字段：trend；来源表：fact_soil_moisture。"@zh ;
+    rdfs:domain lyg-agri:SoilMoistureRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "来源字段：unit；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:validUntil a owl:DatatypeProperty ;
+    rdfs:label "validUntil"@en ;
+    rdfs:comment "来源字段：valid_until；来源表：fact_fertilizer_reg。"@zh ;
+    rdfs:domain lyg-agri:FertilizerRegistration ;
+    rdfs:range xsd:string .
+
+lyg-agri:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "来源字段：value；来源表：fact_disaster_summary, fact_fertilizer_use, fact_soil_moisture。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:SoilMoistureRecord lyg-agri:DisasterEvent lyg-agri:FertilizerUseRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:valueNum a owl:DatatypeProperty ;
+    rdfs:label "valueNum"@en ;
+    rdfs:comment "来源字段：value_num；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:valueText a owl:DatatypeProperty ;
+    rdfs:label "valueText"@en ;
+    rdfs:comment "来源字段：value_text；来源表：fact_subject_indicator。"@zh ;
+    rdfs:domain lyg-agri:SubjectIndicatorRecord ;
+    rdfs:range xsd:string .
+
+lyg-agri:village a owl:DatatypeProperty ;
+    rdfs:label "village"@en ;
+    rdfs:comment "来源字段：village；来源表：dim_geo, dim_household, dim_subject, fact_household_crop。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:CropSubject lyg-agri:AdministrativeRegion lyg-agri:Household lyg-agri:HouseholdCropRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:website a owl:DatatypeProperty ;
+    rdfs:label "website"@en ;
+    rdfs:comment "来源字段：website；来源表：dim_pesticide_enterprise。"@zh ;
+    rdfs:domain lyg-agri:AgriInputEnterprise ;
+    rdfs:range xsd:string .
+
+lyg-agri:year a owl:DatatypeProperty ;
+    rdfs:label "year"@en ;
+    rdfs:comment "来源字段：year；来源表：fact_fertilizer_use, fact_pesticide_monthly。"@zh ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( lyg-agri:EnterpriseReport lyg-agri:FertilizerUseRecord ) ] ;
+    rdfs:range xsd:string .
+
+lyg-agri:yield a owl:DatatypeProperty ;
+    rdfs:label "yield"@en ;
+    rdfs:comment "来源字段：yield；来源表：fact_household_crop。"@zh ;
+    rdfs:domain lyg-agri:HouseholdCropRecord ;
+    rdfs:range xsd:double .
+
+lyg-agri:YieldProject a owl:Class ;
+    rdfs:label "YieldProject"@en,
+        "单产提升项目"@zh ;
+    rdfs:comment "来源表：fact_yield_project；生成置信度 0.98。"@zh .
+
+lyg-agri:MonitorStation a owl:Class ;
+    rdfs:label "MonitorStation"@en,
+        "土壤墒情监测站"@zh ;
+    rdfs:comment "来源表：fact_soil_moisture；生成置信度 0.96。"@zh .
+
+lyg-agri:DensityRecord a owl:Class ;
+    rdfs:label "DensityRecord"@en,
+        "种植密度记录"@zh ;
+    rdfs:comment "来源表：fact_density；生成置信度 0.94。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:DisasterEvent a owl:Class ;
+    rdfs:label "DisasterEvent"@en,
+        "农业灾害期次"@zh ;
+    rdfs:comment "来源表：fact_disaster_summary；生成置信度 0.88。"@zh .
+
+lyg-agri:FertilizerUseRecord a owl:Class ;
+    rdfs:label "FertilizerUseRecord"@en,
+        "施肥监测记录"@zh ;
+    rdfs:comment "来源表：fact_fertilizer_use；生成置信度 0.91。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:GrowerCropRecord a owl:Class ;
+    rdfs:label "GrowerCropRecord"@en,
+        "种粮大户作物记录"@zh ;
+    rdfs:comment "来源表：fact_big_grower_crop；生成置信度 0.95。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:AgriInputStore a owl:Class ;
+    rdfs:label "AgriInputStore"@en,
+        "农资经营门店"@zh ;
+    rdfs:comment "来源表：fact_pesticide_store；生成置信度 0.98。"@zh ;
+    rdfs:subClassOf lyg:Organization .
+
+lyg-agri:ReportValueRecord a owl:Class ;
+    rdfs:label "ReportValueRecord"@en,
+        "农情报表指标记录"@zh ;
+    rdfs:comment "来源表：fact_report_value；生成置信度 0.94。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:BigGrower a owl:Class ;
+    rdfs:label "BigGrower"@en,
+        "种粮大户"@zh ;
+    rdfs:comment "来源表：dim_big_grower, fact_big_grower_crop；生成置信度 0.98。"@zh ;
+    rdfs:subClassOf lyg-agri:CropSubject .
+
+lyg-agri:HouseholdCropRecord a owl:Class ;
+    rdfs:label "HouseholdCropRecord"@en,
+        "监测户作物记录"@zh ;
+    rdfs:comment "来源表：fact_household_crop；生成置信度 0.95。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:FertilizerRegistration a owl:Class ;
+    rdfs:label "FertilizerRegistration"@en,
+        "肥料登记记录"@zh ;
+    rdfs:comment "来源表：fact_fertilizer_reg；生成置信度 0.97。"@zh .
+
+lyg-agri:Household a owl:Class ;
+    rdfs:label "Household"@en,
+        "农情监测户"@zh ;
+    rdfs:comment "来源表：dim_household, fact_household_crop；生成置信度 0.98。"@zh .
+
+lyg-agri:AgriInputEnterprise a owl:Class ;
+    rdfs:label "AgriInputEnterprise"@en,
+        "农资生产企业"@zh ;
+    rdfs:comment "来源表：dim_pesticide_enterprise, fact_pesticide_monthly；生成置信度 0.97。"@zh ;
+    rdfs:subClassOf lyg:Organization .
+
+lyg-agri:SubjectIndicatorRecord a owl:Class ;
+    rdfs:label "SubjectIndicatorRecord"@en,
+        "规模主体监测指标记录"@zh ;
+    rdfs:comment "来源表：fact_subject_indicator；生成置信度 0.94。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:EnterpriseReport a owl:Class ;
+    rdfs:label "EnterpriseReport"@en,
+        "农资企业填报记录"@zh ;
+    rdfs:comment "来源表：fact_pesticide_monthly；生成置信度 0.91。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:SoilMoistureRecord a owl:Class ;
+    rdfs:label "SoilMoistureRecord"@en,
+        "土壤墒情记录"@zh ;
+    rdfs:comment "来源表：fact_soil_moisture；生成置信度 0.95。"@zh ;
+    rdfs:subClassOf lyg-econ:Observation .
+
+lyg-agri:PestOccurrence a owl:Class ;
+    rdfs:label "PestOccurrence"@en,
+        "病虫发生周报"@zh ;
+    rdfs:comment "来源表：fact_pest_weekly；生成置信度 0.95。"@zh .
+
+lyg-agri:CropSubject a owl:Class ;
+    rdfs:label "CropSubject"@en,
+        "粮油规模种植主体"@zh ;
+    rdfs:comment "来源表：dim_subject, fact_subject_indicator；生成置信度 0.98。"@zh .
+

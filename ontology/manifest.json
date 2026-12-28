@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-11-19T10:31:31+08:00",
+  "items": [
+    {
+      "name": "foodon",
+      "title": "FoodOn 粮油食品本体",
+      "source": "https://github.com/FoodOntology/foodon",
+      "file": "C:/Semantica/ontology/external/foodon/foodon.owl",
+      "format": "xml",
+      "bytes": 40779019,
+      "sha256": "b897bf64c1b265c422db9ee01e1235c10c0b809e7f02326ef810a52068347edf",
+      "triples": 404333,
+      "classes": 45594,
+      "note": "OWL 全量，覆盖加工链路与溯源；实测无中文标签，中文层需由 AGROVOC 提供"
+    },
+    {
+      "name": "apto",
+      "title": "APTO 农产品商品类型本体",
+      "source": "https://w3id.org/APTO",
+      "file": "C:/Semantica/ontology/external/apto/apto.ttl",
+      "format": "turtle",
+      "bytes": 236622,
+      "sha256": "6889a5e97d93546747b5b43a7d33d85258de0b6c38b0b8725bd807819d53a80f",
+      "triples": 3987,
+      "classes": 592,
+      "note": "区分原粮/油料/加工品/副产品，适配价格与商品分类建模"
+    },
+    {
+      "name": "valueflows",
+      "title": "Valueflows 价值流本体",
+      "source": "https://github.com/valueflows/valueflows",
+      "file": "C:/Semantica/ontology/external/valueflows/major-release-doc/VF-Release-1-0-0/all_vf.TTL",
+      "format": "turtle",
+      "bytes": 87877,
+      "sha256": "47cada8122561100520702e2998c2949f6f4f42ba550c36797791882cbc48ece",
+      "triples": 1756,
+      "classes": 67,
+      "note": "供应链交易、库存与价值流转，补齐购销调拨经济层"
+    },
+    {
+      "name": "agrovoc",
+      "title": "AGROVOC 粮油术语子集",
+      "source": "https://agrovoc.fao.org/sparql",
+      "file": "C:/Semantica/ontology/external/agrovoc/agrovoc_grain_oil_subset.ttl",
+      "format": "turtle",
+      "bytes": 157377,
+      "sha256": "7b10e4094094004f5d4d89c9751d8283b2344c0c21c79dc85e1d5f13cb032290",
+      "triples": 1783,
+      "classes": 0,
+      "note": "按粮油术语清单从 SPARQL 端点抽取，中英文标签齐全"
+    },
+    {
+      "name": "kgap",
+      "title": "KGAP 农产品价格知识图谱",
+      "source": "https://github.com/AlmesCore/KGAP",
+      "status": "excluded",
+      "reason": "经确认仓库不可用，本轮及后续均不采用；价格实例层改为基于 APTO 分类与自有抓取数据构建"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix re: <https://w3id.org/lyg/ontology/rice-economy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/lyg/ontology/rice-economy> a owl:Ontology ;
+    rdfs:label "Rice Economy Industry Chain Ontology"@en,
+        "水稻经济产业链本体"@zh ;
+    dct:created "2026-12-26"^^xsd:date ;
+    dct:source "水稻产业链文本提取核心词库.docx" ;
+    rdfs:comment "以水稻产业链为骨架的顶层本体：主体/生产/流通/加工/市场政策与环境/指标溯源六层。已合并标准词库（80核心词独立类+293同义词）。"@zh ;
+    owl:versionInfo "1.1.0" .
+
+#############################
+# 主体层 agent
+#############################
+re:Agent a owl:Class ;
+    rdfs:label "经营主体"@zh .
+re:Farmer a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "农户"@zh ;
+    skos:altLabel "稻农","种稻户","种粮大户"@zh ;
+    rdfs:comment "关键属性：农户数、种植面积、种稻收入"@zh .
+re:FamilyFarm a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "家庭农场"@zh ;
+    skos:altLabel "种粮农场","家庭农场主","经营大户"@zh ;
+    rdfs:comment "关键属性：经营面积、流转面积、年收入"@zh .
+re:Cooperative a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "合作社"@zh ;
+    skos:altLabel "农民专业合作社","农机合作社"@zh ;
+    rdfs:comment "关键属性：合作社名称、社员人数、服务面积"@zh .
+re:AgriServiceOrg a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "农业服务组织"@zh ;
+    skos:altLabel "农机服务队","育秧中心","托管组织"@zh ;
+    rdfs:comment "关键属性：服务项目、服务面积、作业单价"@zh .
+re:Enterprise a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "企业"@zh .
+re:GovernmentAgency a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "政府机构"@zh ;
+    skos:altLabel "农业农村局","粮食局","统计局"@zh ;
+    rdfs:comment "关键属性：机构名称、所属地区、发布文件"@zh .
+re:ResearchInstitute a owl:Class ; rdfs:subClassOf re:Agent ; rdfs:label "科研机构"@zh ;
+    skos:altLabel "农科院","水稻研究所","大学"@zh ;
+    rdfs:comment "关键属性：单位名称、选育品种、试验地点"@zh .
+re:StorageEnterprise a owl:Class ; rdfs:subClassOf re:Enterprise ; rdfs:label "收储企业"@zh ;
+    skos:altLabel "粮库","收购站","承储企业"@zh ;
+    rdfs:comment "关键属性：收购地点、收购量、仓容"@zh .
+re:Processor a owl:Class ; rdfs:subClassOf re:Enterprise ; rdfs:label "加工企业"@zh ;
+    skos:altLabel "米厂","碾米厂","米业公司"@zh ;
+    rdfs:comment "关键属性：企业名称、加工能力、开机率"@zh .
+re:Trader a owl:Class ; rdfs:subClassOf re:Enterprise ; rdfs:label "贸易商"@zh ;
+    skos:altLabel "粮商","经销商","批发商","粮食经纪人"@zh ;
+    rdfs:comment "关键属性：采购量、销售量、销售地区"@zh .
+
+#############################
+# 生产层 prod
+#############################
+re:Region a owl:Class ; rdfs:label "行政区划"@zh .
+re:Variety a owl:Class ; rdfs:label "水稻品种"@zh ;
+    skos:altLabel "籼稻","粳稻","糯稻","杂交稻","常规稻"@zh ;
+    rdfs:comment "关键属性：品种名称、生育期、适宜地区"@zh .
+re:RiceSeason a owl:Class ; rdfs:label "稻季"@zh ;
+    skos:altLabel "早稻","中稻","晚稻","双季稻","再生稻"@zh ;
+    rdfs:comment "关键属性：种植年度、播种日期、收获日期"@zh .
+re:Plot a owl:Class ; rdfs:label "种植地块"@zh ;
+    skos:altLabel "稻田","水田","种植基地"@zh ;
+    rdfs:comment "关键属性：所在地区、地块面积"@zh .
+re:PlantingScale a owl:Class ; rdfs:label "种植规模"@zh ;
+    skos:altLabel "种植面积","播种面积","收获面积"@zh ;
+    rdfs:comment "关键属性：地区、年度、稻季、面积"@zh .
+re:ProductionBatch a owl:Class ; rdfs:label "生产批次"@zh .
+re:FarmingActivity a owl:Class ; rdfs:label "农事活动"@zh ;
+    skos:altLabel "育秧","插秧","施肥","灌溉","收割"@zh ;
+    rdfs:comment "关键属性：作业时间、作业面积、完成进度"@zh .
+re:GrowthStage a owl:Class ; rdfs:label "生育进程"@zh ;
+    skos:altLabel "分蘖","拔节","抽穗","灌浆","成熟"@zh ;
+    rdfs:comment "关键属性：生育阶段、开始日期、持续天数"@zh .
+re:InputMaterial a owl:Class ; rdfs:label "农资投入品"@zh ;
+    skos:altLabel "稻种","秧苗","化肥","农药"@zh ;
+    rdfs:comment "关键属性：用量、亩均用量、单价、投入费用"@zh .
+re:MechanizedOp a owl:Class ; rdfs:label "机械化作业"@zh ;
+    skos:altLabel "机耕","机插","机收","机械化率"@zh ;
+    rdfs:comment "关键属性：机插面积、机收面积、机收率"@zh .
+re:HarvestProgress a owl:Class ; rdfs:label "收获进度"@zh ;
+    skos:altLabel "开镰","已收","收割进度","秋收"@zh ;
+    rdfs:comment "关键属性：应收面积、已收面积、收获进度"@zh .
+re:RiceYield a owl:Class ; rdfs:label "水稻产量"@zh ;
+    skos:altLabel "测产","实收","增产","减产"@zh ;
+    rdfs:comment "关键属性：亩产、单产、实收量、总产量"@zh .
+re:YieldComponent a owl:Class ; rdfs:label "产量构成"@zh ;
+    skos:altLabel "亩有效穗数","每穗粒数","千粒重"@zh ;
+    rdfs:comment "关键属性：有效穗数、穗粒数、结实率、千粒重"@zh .
+re:ProductionCost a owl:Class ; rdfs:label "生产成本"@zh ;
+    skos:altLabel "种子费","化肥费","农药费","地租"@zh ;
+    rdfs:comment "关键属性：亩均农资费、人工费、机械作业费"@zh .
+re:CostBenefit a owl:Class ; rdfs:label "成本收益"@zh ;
+    skos:altLabel "种植成本","人工费","地租","农机费"@zh ;
+    rdfs:comment "关键属性：亩均成本、亩均产值、净收益"@zh .
+
+#############################
+# 流通层 circ
+#############################
+re:TradeContract a owl:Class ; rdfs:label "合同与订单"@zh ;
+    skos:altLabel "收购合同","采购订单","签约","成交"@zh ;
+    rdfs:comment "关键属性：交易双方、签约量、成交量"@zh .
+re:PurchaseSale a owl:Class ; rdfs:label "收购与交售"@zh ;
+    skos:altLabel "收粮","售粮","交粮","结算"@zh ;
+    rdfs:comment "关键属性：收购量、交售量、结算金额"@zh .
+re:PurchaseProgress a owl:Class ; rdfs:label "收购进度"@zh ;
+    skos:altLabel "开秤收购","累计收购","收购计划"@zh ;
+    rdfs:comment "关键属性：计划收购量、累计收购量、完成率"@zh .
+re:PaymentSettlement a owl:Class ; rdfs:label "粮款结算"@zh ;
+    skos:altLabel "过磅","净重","扣水扣杂","售粮款"@zh ;
+    rdfs:comment "关键属性：结算重量、结算单价、实付金额"@zh .
+re:Drying a owl:Class ; rdfs:label "稻谷烘干"@zh ;
+    skos:altLabel "湿谷","干谷","烘干","晾晒"@zh ;
+    rdfs:comment "关键属性：烘干量、烘前水分、烘后水分"@zh .
+re:StorageBatch a owl:Class ; rdfs:label "仓储"@zh ;
+    skos:altLabel "入库","出库","储备","轮换"@zh ;
+    rdfs:comment "关键属性：入库量、出库量、库存量"@zh .
+re:ReserveRotation a owl:Class ; rdfs:label "储备轮换"@zh ;
+    skos:altLabel "储备粮","轮入","轮出","竞价销售"@zh ;
+    rdfs:comment "关键属性：计划轮换量、轮入量、轮出量"@zh .
+re:TransportBatch a owl:Class ; rdfs:label "运输"@zh ;
+    skos:altLabel "发运","调入","调出","到货"@zh ;
+    rdfs:comment "关键属性：起运地、目的地、运输量、运费"@zh .
+re:RegionalTransfer a owl:Class ; rdfs:label "区域调运"@zh ;
+    skos:altLabel "跨省调运","外调","调入","调出"@zh ;
+    rdfs:comment "关键属性：调入量、调出量、净调入量"@zh .
+re:TradeBatch a owl:Class ; rdfs:label "进出口"@zh ;
+    skos:altLabel "进口","出口","报关","到港"@zh ;
+    rdfs:comment "关键属性：贸易伙伴、进口量、出口量"@zh .
+re:TradeValue a owl:Class ; rdfs:label "进出口金额"@zh ;
+    skos:altLabel "进口额","出口额","贸易额","货值"@zh ;
+    rdfs:comment "关键属性：进口金额、出口金额、币种"@zh .
+
+#############################
+# 加工层 proc
+#############################
+re:ProcessingBatch a owl:Class ; rdfs:label "加工批次"@zh .
+re:Product a owl:Class ; rdfs:label "产品"@zh .
+re:Paddy a owl:Class ; rdfs:subClassOf re:Product ; rdfs:label "稻谷"@zh ;
+    skos:altLabel "原粮","籼稻谷","粳稻谷","新稻"@zh ;
+    rdfs:comment "关键属性：等级、水分、杂质、出糙率"@zh .
+re:MillingProcess a owl:Class ; rdfs:label "稻谷加工"@zh ;
+    skos:altLabel "脱壳","碾米","抛光","色选","包装"@zh ;
+    rdfs:comment "关键属性：加工量、出米率、加工损耗"@zh .
+re:ProcessingCapacity a owl:Class ; rdfs:label "加工产能"@zh ;
+    skos:altLabel "日处理能力","年加工能力","开工"@zh ;
+    rdfs:comment "关键属性：设计产能、实际加工量、产能利用率"@zh .
+re:InputOutput a owl:Class ; rdfs:label "加工投入产出"@zh ;
+    skos:altLabel "原粮投入","投料","成品产出","损耗"@zh ;
+    rdfs:comment "关键属性：投料量、成品米产量、损耗率"@zh .
+re:BrownRice a owl:Class ; rdfs:subClassOf re:Product ; rdfs:label "糙米"@zh ;
+    skos:altLabel "籼糙米","粳糙米","糯糙米"@zh ;
+    rdfs:comment "关键属性：类别、产量、质量等级"@zh .
+re:WhiteRice a owl:Class ; rdfs:subClassOf re:Product ; rdfs:label "大米"@zh ;
+    skos:altLabel "成品米","籼米","粳米","糯米"@zh ;
+    rdfs:comment "关键属性：品牌、等级、规格、产量"@zh .
+re:ByProduct a owl:Class ; rdfs:subClassOf re:Product ; rdfs:label "副产品"@zh ;
+    skos:altLabel "稻壳","米糠","碎米"@zh ;
+    rdfs:comment "关键属性：产量、用途、销售价格"@zh .
+re:DeepProcessing a owl:Class ; rdfs:subClassOf re:Product ; rdfs:label "深加工产品"@zh ;
+    skos:altLabel "米粉","米糠油","米淀粉","米制品"@zh ;
+    rdfs:comment "关键属性：产品名称、原料用量、产品产量"@zh .
+re:ProcessingQuality a owl:Class ; rdfs:label "加工质量"@zh ;
+    skos:altLabel "出糙","整精米","碎米","碾白"@zh ;
+    rdfs:comment "关键属性：出糙率、整精米率、碎米率"@zh .
+re:RiceQuality a owl:Class ; rdfs:label "稻米品质"@zh ;
+    skos:altLabel "外观品质","蒸煮品质","食味品质"@zh ;
+    rdfs:comment "关键属性：垩白度、直链淀粉含量、食味值"@zh .
+
+#############################
+# 市场政策与环境层 market
+#############################
+re:MarketQuote a owl:Class ; rdfs:label "市场行情"@zh .
+re:PurchasePrice a owl:Class ; rdfs:label "收购价"@zh ;
+    skos:altLabel "稻谷收购价","开秤价","挂牌收购价"@zh ;
+    rdfs:comment "关键属性：收购地区、稻谷等级、收购单价"@zh .
+re:DeliveredPrice a owl:Class ; rdfs:label "到厂价"@zh ;
+    skos:altLabel "送到价","米厂到货价","到厂报价"@zh ;
+    rdfs:comment "关键属性：到货地点、稻谷品种、到厂单价"@zh .
+re:DealPrice a owl:Class ; rdfs:label "成交价"@zh ;
+    skos:altLabel "成交单价","成交均价","竞价成交"@zh ;
+    rdfs:comment "关键属性：交易日期、成交价格、成交金额"@zh .
+re:RicePrice a owl:Class ; rdfs:label "大米价格"@zh ;
+    skos:altLabel "出厂价","批发价","零售价"@zh ;
+    rdfs:comment "关键属性：市场、品种、价格、涨跌幅"@zh .
+re:WholesaleRetailSpread a owl:Class ; rdfs:label "批零价差"@zh ;
+    skos:altLabel "批发均价","零售均价","批零差价"@zh ;
+    rdfs:comment "关键属性：批发价、零售价、批零价差"@zh .
+re:IntlRicePrice a owl:Class ; rdfs:label "国际米价"@zh ;
+    skos:altLabel "出口报价","离岸价","到岸价"@zh ;
+    rdfs:comment "关键属性：报价国、碎米含量、币种、报价"@zh .
+re:PriceTrend a owl:Class ; rdfs:label "价格走势"@zh ;
+    skos:altLabel "上涨","下跌","持稳","回升","回落"@zh ;
+    rdfs:comment "关键属性：本期价格、上期价格、涨跌幅"@zh .
+re:MarketTransaction a owl:Class ; rdfs:label "市场成交"@zh ;
+    skos:altLabel "挂牌","竞价","成交","流拍"@zh ;
+    rdfs:comment "关键属性：投放量、成交量、成交率"@zh .
+re:TotalSupply a owl:Class ; rdfs:label "供应总量"@zh ;
+    skos:altLabel "总供给","可供量","本地生产","调入"@zh ;
+    rdfs:comment "关键属性：本地产量、调入量、进口量、供应量"@zh .
+re:InventoryLevel a owl:Class ; rdfs:label "库存水平"@zh ;
+    skos:altLabel "期初结转","期末结存","库存变化"@zh ;
+    rdfs:comment "关键属性：期初库存、期末库存、库存增减量"@zh .
+re:StockConsumptionRatio a owl:Class ; rdfs:label "库存消费比"@zh ;
+    skos:altLabel "库消比","库存与消费量之比"@zh ;
+    rdfs:comment "关键属性：期末库存、年度消费量、库存消费比"@zh .
+re:ConsumptionUse a owl:Class ; rdfs:label "消费用途"@zh ;
+    skos:altLabel "口粮","饲料用粮","工业用粮","种用粮"@zh ;
+    rdfs:comment "关键属性：消费总量、分项消费量、占比"@zh .
+re:FoodConsumption a owl:Class ; rdfs:label "口粮消费"@zh ;
+    skos:altLabel "居民口粮","食用消费","口粮需求"@zh ;
+    rdfs:comment "关键属性：口粮消费量、人均口粮消费量"@zh .
+re:FeedConsumption a owl:Class ; rdfs:label "饲用消费"@zh ;
+    skos:altLabel "饲料用粮","饲用稻谷","饲料用米"@zh ;
+    rdfs:comment "关键属性：饲用量、饲用占比、饲用增减量"@zh .
+re:IndustrialConsumption a owl:Class ; rdfs:label "工业消费"@zh ;
+    skos:altLabel "工业用粮","酿造用粮","工业加工"@zh ;
+    rdfs:comment "关键属性：工业用量、工业用粮占比"@zh .
+re:SeedConsumption a owl:Class ; rdfs:label "种用消费"@zh ;
+    skos:altLabel "种用粮","用种","留种","种子需求"@zh ;
+    rdfs:comment "关键属性：播种面积、亩用种量、用种总量"@zh .
+re:GrainLoss a owl:Class ; rdfs:label "粮食损耗"@zh ;
+    skos:altLabel "产后损失","储存损耗","运输损耗"@zh ;
+    rdfs:comment "关键属性：损耗环节、损耗量、损耗率"@zh .
+re:SupplyDemandRecord a owl:Class ; rdfs:label "供需平衡"@zh ;
+    skos:altLabel "稻米供需","供不应求","供大于求"@zh ;
+    rdfs:comment "关键属性：供应量、需求量、供需缺口、结余量"@zh .
+re:PolicyStandard a owl:Class ; rdfs:label "政策标准"@zh ;
+    skos:altLabel "最低收购价","种粮补贴","质量标准"@zh ;
+    rdfs:comment "关键属性：适用地区、执行时间、补贴标准"@zh .
+re:MinimumPurchasePrice a owl:Class ; rdfs:label "最低收购价"@zh ;
+    skos:altLabel "托市价","最低收购价格","托市收购"@zh ;
+    rdfs:comment "关键属性：执行年度、稻谷类别、价格标准"@zh .
+re:GrainSubsidy a owl:Class ; rdfs:label "种粮补贴"@zh ;
+    skos:altLabel "稻谷补贴","耕地地力保护补贴"@zh ;
+    rdfs:comment "关键属性：补贴对象、每亩补贴、补贴总额"@zh .
+re:AgriInsurance a owl:Class ; rdfs:label "农业保险"@zh ;
+    skos:altLabel "水稻保险","承保","受灾理赔"@zh ;
+    rdfs:comment "关键属性：承保面积、每亩保额、赔付金额"@zh .
+re:QualityStandard a owl:Class ; rdfs:label "质量标准"@zh ;
+    skos:altLabel "国家标准","稻谷标准","大米标准"@zh ;
+    rdfs:comment "关键属性：标准名称、质量等级、限量值"@zh .
+re:MeteorologicalCondition a owl:Class ; rdfs:label "气象条件"@zh ;
+    skos:altLabel "气温","降水","日照","积温"@zh ;
+    rdfs:comment "关键属性：平均气温、降水量、日照时数"@zh .
+re:ClimateEvent a owl:Class ; rdfs:label "气象灾害"@zh ;
+    skos:altLabel "高温","低温","干旱","洪涝","台风"@zh ;
+    rdfs:comment "关键属性：发生时间、受灾面积、减产量"@zh .
+re:DisasterLoss a owl:Class ; rdfs:label "灾情损失"@zh ;
+    skos:altLabel "受灾","成灾","绝收","因灾减产"@zh ;
+    rdfs:comment "关键属性：受灾面积、成灾面积、绝收面积"@zh .
+re:PestOccurrence a owl:Class ; rdfs:label "病虫害"@zh ;
+    skos:altLabel "稻瘟病","纹枯病","稻飞虱","二化螟"@zh ;
+    rdfs:comment "关键属性：发生面积、防治面积、病株率"@zh .
+re:SoilWater a owl:Class ; rdfs:label "土壤与水源"@zh ;
+    skos:altLabel "土壤肥力","墒情","灌溉水源"@zh ;
+    rdfs:comment "关键属性：土壤类型、灌溉面积、用水量"@zh .
+
+#############################
+# 指标与溯源层 meta
+#############################
+re:Indicator a owl:Class ; rdfs:label "指标口径(M7)"@zh .
+re:StatScope a owl:Class ; rdfs:label "统计范围"@zh ;
+    skos:altLabel "全国","全省","全县","主产区","主销区"@zh ;
+    rdfs:comment "关键属性：统计地区、统计对象、统计期"@zh .
+re:StatPeriod a owl:Class ; rdfs:label "统计时期"@zh ;
+    skos:altLabel "本月","本季","年度","截至","累计"@zh ;
+    rdfs:comment "关键属性：起始日期、截止日期、统计年度"@zh .
+re:StatCaliber a owl:Class ; rdfs:label "统计口径"@zh ;
+    skos:altLabel "当期","累计","按原粮计","折合大米"@zh ;
+    rdfs:comment "关键属性：起止日期、产品形态、折算系数"@zh .
+re:Unit a owl:Class ; rdfs:label "计量单位"@zh ;
+    skos:altLabel "亩","吨","万吨","公斤/亩","元/吨"@zh ;
+    rdfs:comment "关键属性：面积、重量、单产、单价"@zh .
+re:ChangeMagnitude a owl:Class ; rdfs:label "变化幅度"@zh ;
+    skos:altLabel "同比","环比","增长","下降","持平"@zh ;
+    rdfs:comment "关键属性：增减量、增减幅度、百分点"@zh .
+re:ComparisonBase a owl:Class ; rdfs:label "比较基期"@zh ;
+    skos:altLabel "上年同期","上月","上周","常年同期"@zh ;
+    rdfs:comment "关键属性：对比时期、本期值、基期值"@zh .
+re:DataStatus a owl:Class ; rdfs:label "数据状态"@zh ;
+    skos:altLabel "实际","预计","初步统计","修订"@zh ;
+    rdfs:comment "关键属性：实际值、预测值、修订值"@zh .
+re:ForecastAdjustment a owl:Class ; rdfs:label "预测调整"@zh ;
+    skos:altLabel "上调","下调","维持不变","较上次预测"@zh ;
+    rdfs:comment "关键属性：预测年度、上次预测值、本次预测值"@zh .
+re:DataSource a owl:Class ; rdfs:label "数据来源"@zh ;
+    skos:altLabel "据统计","据监测","据调查","据测算"@zh ;
+    rdfs:comment "关键属性：发布机构、发布日期、原文出处"@zh .
+re:ProvenanceEnvelope a owl:Class ; rdfs:label "溯源信封"@zh .
+re:AnalysisResult a owl:Class ; rdfs:label "分析结果"@zh .
+
+#############################
+# ObjectProperty（21）
+#############################
+re:locatedIn a owl:ObjectProperty ; rdfs:domain re:Agent ; rdfs:range re:Region ; rdfs:label "位于"@zh .
+re:plants a owl:ObjectProperty ; rdfs:domain re:Agent ; rdfs:range re:Plot ; rdfs:label "种植"@zh .
+re:usesVariety a owl:ObjectProperty ; rdfs:domain re:Plot ; rdfs:range re:Variety ; rdfs:label "栽种品种"@zh .
+re:produces a owl:ObjectProperty ; rdfs:domain re:Plot ; rdfs:range re:ProductionBatch ; rdfs:label "形成生产批次"@zh .
+re:carriesActivity a owl:ObjectProperty ; rdfs:domain re:ProductionBatch ; rdfs:range re:FarmingActivity ; rdfs:label "包含农事活动"@zh .
+re:consumesInput a owl:ObjectProperty ; rdfs:domain re:FarmingActivity ; rdfs:range re:InputMaterial ; rdfs:label "投入农资"@zh .
+re:deliversTo a owl:ObjectProperty ; rdfs:domain re:ProductionBatch ; rdfs:range re:StorageEnterprise ; rdfs:label "交售给"@zh .
+re:storedAs a owl:ObjectProperty ; rdfs:domain re:StorageEnterprise ; rdfs:range re:StorageBatch ; rdfs:label "入库为"@zh .
+re:tradedThrough a owl:ObjectProperty ; rdfs:domain re:StorageBatch ; rdfs:range re:TradeContract ; rdfs:label "签订合同"@zh .
+re:shippedVia a owl:ObjectProperty ; rdfs:domain re:TradeContract ; rdfs:range re:TransportBatch ; rdfs:label "经运输"@zh .
+re:exportedImportedAs a owl:ObjectProperty ; rdfs:domain re:TradeContract ; rdfs:range re:TradeBatch ; rdfs:label "进出口批次"@zh .
+re:feedsProcessing a owl:ObjectProperty ; rdfs:domain re:StorageBatch ; rdfs:range re:ProcessingBatch ; rdfs:label "投料加工"@zh .
+re:yieldsProduct a owl:ObjectProperty ; rdfs:domain re:ProcessingBatch ; rdfs:range re:Product ; rdfs:label "产出产品"@zh .
+re:refersToVariety a owl:ObjectProperty ; rdfs:domain re:MarketQuote ; rdfs:range re:Variety ; rdfs:label "对应品种"@zh .
+re:refersToRegion a owl:ObjectProperty ; rdfs:domain re:MarketQuote ; rdfs:range re:Region ; rdfs:label "对应地区"@zh .
+re:referencesPolicy a owl:ObjectProperty ; rdfs:domain re:MarketQuote ; rdfs:range re:PolicyStandard ; rdfs:label "参照政策价"@zh .
+re:affectedBy a owl:ObjectProperty ; rdfs:domain re:ProductionBatch ; rdfs:range re:ClimateEvent ; rdfs:label "受影响"@zh .
+re:inputPriceAffects a owl:ObjectProperty ; rdfs:domain re:InputMaterial ; rdfs:range re:ProductionBatch ; rdfs:label "农资价格影响成本"@zh .
+re:measuredBy a owl:ObjectProperty ; rdfs:domain re:ProductionBatch ; rdfs:range re:Indicator ; rdfs:label "由指标度量"@zh .
+re:tracedBy a owl:ObjectProperty ; rdfs:domain re:Indicator ; rdfs:range re:ProvenanceEnvelope ; rdfs:label "由溯源信封记录"@zh .
+re:analyzedInto a owl:ObjectProperty ; rdfs:domain re:Indicator ; rdfs:range re:AnalysisResult ; rdfs:label "生成分析结果"@zh .
+
+#############################
+# DatatypeProperty（16）
+#############################
+re:name a owl:DatatypeProperty ; rdfs:domain re:Agent ; rdfs:range xsd:string ; rdfs:label "名称"@zh .
+re:areaMu a owl:DatatypeProperty ; rdfs:domain re:Plot ; rdfs:range xsd:decimal ; rdfs:label "面积(亩)"@zh .
+re:yieldPerMu a owl:DatatypeProperty ; rdfs:domain re:ProductionBatch ; rdfs:range xsd:decimal ; rdfs:label "亩产"@zh .
+re:totalOutput a owl:DatatypeProperty ; rdfs:domain re:ProductionBatch ; rdfs:range xsd:decimal ; rdfs:label "总产量"@zh .
+re:plantDate a owl:DatatypeProperty ; rdfs:domain re:ProductionBatch ; rdfs:range xsd:date ; rdfs:label "播种/栽插日期"@zh .
+re:harvestDate a owl:DatatypeProperty ; rdfs:domain re:ProductionBatch ; rdfs:range xsd:date ; rdfs:label "收获日期"@zh .
+re:quantity a owl:DatatypeProperty ; rdfs:domain re:Product ; rdfs:range xsd:decimal ; rdfs:label "数量"@zh .
+re:grade a owl:DatatypeProperty ; rdfs:domain re:Product ; rdfs:range xsd:string ; rdfs:label "等级"@zh .
+re:price a owl:DatatypeProperty ; rdfs:domain re:MarketQuote ; rdfs:range xsd:decimal ; rdfs:label "价格"@zh .
+re:priceType a owl:DatatypeProperty ; rdfs:domain re:MarketQuote ; rdfs:range xsd:string ; rdfs:label "价格类型"@zh .
+re:quoteDate a owl:DatatypeProperty ; rdfs:domain re:MarketQuote ; rdfs:range xsd:date ; rdfs:label "报价日期"@zh .
+re:millingRate a owl:DatatypeProperty ; rdfs:domain re:ProcessingBatch ; rdfs:range xsd:decimal ; rdfs:label "出米率"@zh .
+re:src a owl:DatatypeProperty ; rdfs:domain re:ProvenanceEnvelope ; rdfs:range xsd:string ; rdfs:label "来源"@zh .
+re:caliber a owl:DatatypeProperty ; rdfs:domain re:ProvenanceEnvelope ; rdfs:range xsd:string ; rdfs:label "口径"@zh .
+re:version a owl:DatatypeProperty ; rdfs:domain re:ProvenanceEnvelope ; rdfs:range xsd:string ; rdfs:label "版本"@zh .
+re:confidence a owl:DatatypeProperty ; rdfs:domain re:ProvenanceEnvelope ; rdfs:range xsd:decimal ; rdfs:label "置信度"@zh .

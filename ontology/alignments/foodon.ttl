@@ -1,0 +1,46 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-econ: <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+
+<https://w3id.org/lyg/alignments/foodon>
+    a owl:Ontology ;
+    rdfs:label "FoodOn 食品本体对齐"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+<https://w3id.org/lyg/vocab/commodity/wheat> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001141> .
+<https://w3id.org/lyg/vocab/commodity/barley> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001191> .
+<https://w3id.org/lyg/vocab/commodity/sorghum> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001187> .
+<https://w3id.org/lyg/vocab/commodity/buckwheat> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03305367> .
+<https://w3id.org/lyg/vocab/commodity/millet> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00002038> .
+<https://w3id.org/lyg/vocab/commodity/soybean> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00002266> .
+<https://w3id.org/lyg/vocab/commodity/soybean> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03301415> .
+<https://w3id.org/lyg/vocab/commodity/rapeseed> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00002187> .
+<https://w3id.org/lyg/vocab/commodity/rapeseed> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00003407> .
+<https://w3id.org/lyg/vocab/commodity/cottonseed> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03301762> .
+<https://w3id.org/lyg/vocab/commodity/sesame> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00002232> .
+<https://w3id.org/lyg/vocab/commodity/potato> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03315354> .
+<https://w3id.org/lyg/vocab/commodity/potato> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001148> .
+<https://w3id.org/lyg/vocab/commodity/sweet-potato> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00002297> .
+<https://w3id.org/lyg/vocab/commodity/sweet-potato> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00003445> .
+<https://w3id.org/lyg/vocab/commodity/vegetable-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03305263> .
+<https://w3id.org/lyg/vocab/commodity/vegetable-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001087> .
+<https://w3id.org/lyg/vocab/commodity/soybean-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03302776> .
+<https://w3id.org/lyg/vocab/commodity/rapeseed-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03310482> .
+<https://w3id.org/lyg/vocab/commodity/palm-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03310232> .
+<https://w3id.org/lyg/vocab/commodity/cottonseed-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03301581> .
+<https://w3id.org/lyg/vocab/commodity/sesame-oil> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03304152> .
+<https://w3id.org/lyg/vocab/commodity/flour> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00004510> .
+<https://w3id.org/lyg/vocab/commodity/flour> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_00001056> .
+<https://w3id.org/lyg/vocab/commodity/starch> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03301000> .
+<https://w3id.org/lyg/vocab/commodity/soybean-meal> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03302757> .
+<https://w3id.org/lyg/vocab/commodity/rapeseed-meal> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03310043> .
+<https://w3id.org/lyg/vocab/commodity/cottonseed-meal> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03301766> .
+<https://w3id.org/lyg/vocab/commodity/sunflower-meal> skos:closeMatch <http://purl.obolibrary.org/obo/FOODON_03309765> .
+
+# 映射依据：
+# - 英文标签匹配

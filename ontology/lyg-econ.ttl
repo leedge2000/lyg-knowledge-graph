@@ -1,0 +1,217 @@
+@prefix lyg-econ: <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg:      <https://w3id.org/lyg/ontology#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+
+<https://w3id.org/lyg/ontology/econ>
+    a owl:Ontology ;
+    rdfs:label "粮油农业经济子本体"@zh , "Grain and Oil Agricultural Economics Ontology"@en ;
+    rdfs:comment "以指标口径为核心组织观测值时间序列，支持修订追溯与供需平衡建模。"@zh ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-19"^^xsd:date ;
+    owl:imports <https://w3id.org/lyg/ontology> .
+
+# ── 类 ──────────────────────────────────────────────────────────────────────
+
+lyg-econ:EconomicIndicator
+    a owl:Class ;
+    rdfs:label "经济指标"@zh ;
+    rdfs:comment "指标定义。同一名称但口径不同的指标是两个不同实体。"@zh .
+
+lyg-econ:Observation
+    a owl:Class ;
+    rdfs:label "指标观测值"@zh ;
+    rdfs:comment "某一指标在特定地区、特定期间的取值。修订时保留旧值并标记取代时间。"@zh .
+
+lyg-econ:SupplyDemandBalance
+    a owl:Class ;
+    rdfs:label "供需平衡表"@zh ;
+    rdfs:comment "按市场年度组织的产量、消费、期末库存等平衡关系。"@zh .
+
+lyg-econ:MarketPrice
+    a owl:Class ;
+    rdfs:label "市场价格"@zh ;
+    rdfs:comment "现货价、期货价、到岸价等价格记录。"@zh .
+
+lyg-econ:EconomicPolicyLink
+    a owl:Class ;
+    rdfs:label "政策经济关联"@zh ;
+    rdfs:comment "描述性节点，连接政策工具与经济结果，承载传导机制的说明。"@zh .
+
+# ── 指标属性 ────────────────────────────────────────────────────────────────
+
+lyg-econ:indicator_code
+    a owl:DatatypeProperty ;
+    rdfs:label "指标编码"@zh ;
+    rdfs:domain lyg-econ:EconomicIndicator ;
+    rdfs:range xsd:string .
+
+lyg-econ:indicator_name
+    a owl:DatatypeProperty ;
+    rdfs:label "指标名称"@zh ;
+    rdfs:domain lyg-econ:EconomicIndicator ;
+    rdfs:range xsd:string .
+
+lyg-econ:caliber
+    a owl:DatatypeProperty ;
+    rdfs:label "统计口径"@zh ;
+    rdfs:comment "口径是经济子域的核心字段。统计局口径与 USDA 口径不可直接合并为同一序列。"@zh ;
+    rdfs:domain lyg-econ:EconomicIndicator ;
+    rdfs:range xsd:string .
+
+lyg-econ:frequency
+    a owl:DatatypeProperty ;
+    rdfs:label "统计频率"@zh ;
+    rdfs:comment "年、季、月、日。"@zh ;
+    rdfs:domain lyg-econ:EconomicIndicator ;
+    rdfs:range xsd:string .
+
+lyg-econ:indicator_unit
+    a owl:DatatypeProperty ;
+    rdfs:label "指标单位"@zh ;
+    rdfs:comment "万吨、元每吨、公顷、百分比。"@zh ;
+    rdfs:domain lyg-econ:EconomicIndicator ;
+    rdfs:range xsd:string .
+
+# ── 观测值属性 ──────────────────────────────────────────────────────────────
+
+lyg-econ:period
+    a owl:DatatypeProperty ;
+    rdfs:label "统计期间"@zh ;
+    rdfs:comment "采用 xsd:gYear 或 xsd:gYearMonth，与指标频率一致。"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range xsd:string .
+
+lyg-econ:value
+    a owl:DatatypeProperty ;
+    rdfs:label "观测数值"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range xsd:decimal .
+
+lyg-econ:is_preliminary
+    a owl:DatatypeProperty ;
+    rdfs:label "是否初值"@zh ;
+    rdfs:comment "初值与终值必须可区分，否则跨年比较会引入偏差。"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range xsd:boolean .
+
+lyg-econ:is_revised
+    a owl:DatatypeProperty ;
+    rdfs:label "是否修订"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range xsd:boolean .
+
+# ── 价格与平衡表属性 ────────────────────────────────────────────────────────
+
+lyg-econ:price_type
+    a owl:DatatypeProperty ;
+    rdfs:label "价格类型"@zh ;
+    rdfs:comment "现货价、期货价、到岸价、批发价、零售价。"@zh ;
+    rdfs:domain lyg-econ:MarketPrice ;
+    rdfs:range xsd:string .
+
+lyg-econ:price_quote
+    a owl:DatatypeProperty ;
+    rdfs:label "报价"@zh ;
+    rdfs:domain lyg-econ:MarketPrice ;
+    rdfs:range xsd:decimal .
+
+lyg-econ:trading_venue
+    a owl:DatatypeProperty ;
+    rdfs:label "交易场所"@zh ;
+    rdfs:comment "交易所、批发市场、港口等。"@zh ;
+    rdfs:domain lyg-econ:MarketPrice ;
+    rdfs:range xsd:string .
+
+lyg-econ:marketing_year
+    a owl:DatatypeProperty ;
+    rdfs:label "市场年度"@zh ;
+    rdfs:comment "粮油市场年度与自然年度不同，必须显式标注。"@zh ;
+    rdfs:domain lyg-econ:SupplyDemandBalance ;
+    rdfs:range xsd:string .
+
+lyg-econ:production
+    a owl:DatatypeProperty ;
+    rdfs:label "产量"@zh ;
+    rdfs:domain lyg-econ:SupplyDemandBalance ;
+    rdfs:range xsd:decimal .
+
+lyg-econ:consumption
+    a owl:DatatypeProperty ;
+    rdfs:label "消费量"@zh ;
+    rdfs:domain lyg-econ:SupplyDemandBalance ;
+    rdfs:range xsd:decimal .
+
+lyg-econ:ending_stocks
+    a owl:DatatypeProperty ;
+    rdfs:label "期末库存"@zh ;
+    rdfs:domain lyg-econ:SupplyDemandBalance ;
+    rdfs:range xsd:decimal .
+
+# ── 关系 ────────────────────────────────────────────────────────────────────
+
+lyg-econ:observes
+    a owl:ObjectProperty ;
+    rdfs:label "观测指标"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range lyg-econ:EconomicIndicator .
+
+lyg-econ:observed_in
+    a owl:ObjectProperty ;
+    rdfs:label "观测地区"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range lyg:Region .
+
+lyg-econ:observed_commodity
+    a owl:ObjectProperty ;
+    rdfs:label "观测品种"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range lyg:Commodity .
+
+lyg-econ:derived_from
+    a owl:ObjectProperty ;
+    rdfs:label "源自"@zh ;
+    rdfs:comment "修订值指向原值，构成修订链。"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range lyg-econ:Observation .
+
+lyg-econ:comparable_with
+    a owl:ObjectProperty ;
+    rdfs:label "可比"@zh ;
+    rdfs:comment "口径不同但可换算比较的观测值之间建立此关系，禁止直接合并。"@zh ;
+    rdfs:domain lyg-econ:Observation ;
+    rdfs:range lyg-econ:Observation .
+
+lyg-econ:priced_at
+    a owl:ObjectProperty ;
+    rdfs:label "定价品种"@zh ;
+    rdfs:domain lyg-econ:MarketPrice ;
+    rdfs:range lyg:Commodity .
+
+lyg-econ:quoted_in
+    a owl:ObjectProperty ;
+    rdfs:label "报价地区"@zh ;
+    rdfs:domain lyg-econ:MarketPrice ;
+    rdfs:range lyg:Region .
+
+lyg-econ:balances
+    a owl:ObjectProperty ;
+    rdfs:label "平衡品种"@zh ;
+    rdfs:domain lyg-econ:SupplyDemandBalance ;
+    rdfs:range lyg:Commodity .
+
+lyg-econ:links_policy
+    a owl:ObjectProperty ;
+    rdfs:label "关联政策"@zh ;
+    rdfs:comment "从经济结果反指政策工具，用于传导分析。"@zh ;
+    rdfs:domain lyg-econ:EconomicPolicyLink ;
+    rdfs:range skos:Concept .
+
+lyg-econ:indicator_concept
+    a owl:ObjectProperty ;
+    rdfs:label "指标概念"@zh ;
+    rdfs:comment "绑定到受控词表 lyg-vocab:indicator。"@zh ;
+    rdfs:range skos:Concept .

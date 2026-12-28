@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-11-19T09:52:19+08:00",
+  "total_items": 18,
+  "by_category": {
+    "policy": 12,
+    "econ": 2,
+    "yearbook": 2,
+    "global": 2
+  },
+  "items": [
+    {
+      "id": "policy_01",
+      "category": "policy",
+      "title": "国家粮食和物资储备局关于印发12325全国粮食和物资储备监管热线举报处理规定的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-11/11/content_296115.shtml",
+      "file": "policy/policy_01.json",
+      "sha256": "e999050434afc2241bdcb48c9e92fd7aefdd16cb3a3d0e3fecca65e70387ecbc",
+      "char_count": 3622
+    },
+    {
+      "id": "policy_02",
+      "category": "policy",
+      "title": "国家粮食和物资储备局关于印发行政执法证管理办法的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-11/10/content_296078.shtml",
+      "file": "policy/policy_02.json",
+      "sha256": "75c88de25f02a79258b9b40931bb77d67214719454033e6870086f435e6b7266",
+      "char_count": 2750
+    },
+    {
+      "id": "policy_03",
+      "category": "policy",
+      "title": "国家粮食和物资储备局关于印发粮食企业信用监管办法的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-03/13/content_292711.shtml",
+      "file": "policy/policy_03.json",
+      "sha256": "6d753a43eab6e1c83f408ba660ec32fc2d5eaa443b7e85be2d768d471e05c8f0",
+      "char_count": 3812
+    },
+    {
+      "id": "policy_04",
+      "category": "policy",
+      "title": "国家粮食和物资储备局关于印发粮食经营台账管理办法的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-01/01/content_291703.shtml",
+      "file": "policy/policy_04.json",
+      "sha256": "3a3f85d053b3ecd336d94ee0b9494528a5ed1485b7674adf39cb182c5dd8638d",
+      "char_count": 2276
+    },
+    {
+      "id": "policy_05",
+      "category": "policy",
+      "title": "国家粮食和物资储备局浙江局粮食流通行政处罚自由裁量权制度（暂行）",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2025-12/18/content_291926.shtml",
+      "file": "policy/policy_05.json",
+      "sha256": "5b45005b0853a8ad1b1cfd641beb1c90fdba65e5cb6e466f1127bd2c8e1397a1",
+      "char_count": 3891
+    },
+    {
+      "id": "policy_06",
+      "category": "policy",
+      "title": "国家粮食和物资储备局权责清单",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-09/30/content_295549.shtml",
+      "file": "policy/policy_06.json",
+      "sha256": "a6551547c9d68658390e5e320e4e103566d580cae31e8c294aec075d6a3e96cd",
+      "char_count": 0
+    },
+    {
+      "id": "policy_07",
+      "category": "policy",
+      "title": "关于开展2026年世界粮食日和全国粮食安全宣传周活动的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-07/23/content_294434.shtml",
+      "file": "policy/policy_07.json",
+      "sha256": "c7a8ae91e17e222ed27964bcde04b9527273bbc97e156325545c48eff4bf346c",
+      "char_count": 2196
+    },
+    {
+      "id": "policy_08",
+      "category": "policy",
+      "title": "关于做好2026年粮食收购工作有关事项的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-05/14/content_293371.shtml",
+      "file": "policy/policy_08.json",
+      "sha256": "fb9c62072265f2278214f65529ee36fc795f2e576cc4ab430a3acf92f4a0e1c7",
+      "char_count": 2888
+    },
+    {
+      "id": "policy_09",
+      "category": "policy",
+      "title": "关于开展2025年世界粮食日和全国粮食安全宣传周活动的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2025-07/10/content_289169.shtml",
+      "file": "policy/policy_09.json",
+      "sha256": "8447df6c82eddc33bcb8f839d81d9a42405ef72e7179fed3caf4ec1da61823c0",
+      "char_count": 1716
+    },
+    {
+      "id": "policy_10",
+      "category": "policy",
+      "title": "关于切实做好2025年粮食收购工作的通知",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2025-05/20/content_288173.shtml",
+      "file": "policy/policy_10.json",
+      "sha256": "39a9374e0cdf7edaea61270e511a4280d692e33e1368dac1c1f8b09fc28b87e2",
+      "char_count": 2414
+    },
+    {
+      "id": "policy_11",
+      "category": "policy",
+      "title": "粮食流通管理条例",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2026-11/06/content_296063.shtml",
+      "file": "policy/policy_11.json",
+      "sha256": "dc61d649d0432623dcc3530bf6583c410089d18ae93d2a586bb947be3a32c6b7",
+      "char_count": 7136
+    },
+    {
+      "id": "policy_12",
+      "category": "policy",
+      "title": "中央储备糖管理办法",
+      "source_url": "https://www.lswz.gov.cn/html/zcfb/2024-01/15/content_279468.shtml",
+      "file": "policy/policy_12.json",
+      "sha256": "a6c76f50985bd05c261494fefe93fa03bc5fe6b53d8ccca1f54bfc8396fa964b",
+      "char_count": 4394
+    },
+    {
+      "id": "gb2023",
+      "category": "econ",
+      "title": "中华人民共和国2023年国民经济和社会发展统计公报",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html",
+      "file": "econ/gb2023.json",
+      "sha256": "ef613339e709bc089254c051cfe167ca8f12713aa1f719dbdc34dc09a7c26d12",
+      "char_count": 63062
+    },
+    {
+      "id": "gb2022",
+      "category": "econ",
+      "title": "中华人民共和国2022年国民经济和社会发展统计公报",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230228_1919011.html",
+      "file": "econ/gb2022.json",
+      "sha256": "b67b49c18acceda271c2ebb04d2fd46d151288a75225e566220f8597457ad61f",
+      "char_count": 60190
+    },
+    {
+      "id": "ndsj2023_agri_note",
+      "category": "yearbook",
+      "title": "中国统计年鉴2023 农业章 简要说明",
+      "source_url": "https://www.stats.gov.cn/sj/ndsj/2023/html/sm12.htm",
+      "file": "yearbook/ndsj2023_agri_note.json",
+      "sha256": "876d24fecf470ab42823a60d9f8c5f8be971dd07733d25029ab862913b063ab6",
+      "char_count": 1098
+    },
+    {
+      "id": "ndsj2023_catalog",
+      "category": "yearbook",
+      "title": "中国统计年鉴2023 目录",
+      "source_url": "https://www.stats.gov.cn/sj/ndsj/2023/left.htm",
+      "file": "yearbook/ndsj2023_catalog.json",
+      "sha256": "bde8516b33a3be0c5be145dbf74ee812f6fa05cccec0d145f4d35e6526881d29",
+      "char_count": 17830
+    },
+    {
+      "id": "fao_wfs",
+      "category": "global",
+      "title": "FAO World Food Situation - Cereal Supply and Demand Brief",
+      "source_url": "https://www.fao.org/worldfoodsituation/csdb/en/",
+      "file": "global/fao_wfs.json",
+      "sha256": "7953d1100167de9b2c19dd800c26124f226d21f5538461cd5940ddd612c2a7f0",
+      "char_count": 4624
+    },
+    {
+      "id": "worldbank_chn_cereal",
+      "category": "global",
+      "title": "World Bank: Cereal production index, China",
+      "source_url": "https://api.worldbank.org/v2/country/CHN/indicator/AG.PRD.FOOD.XD?format=json&per_page=20",
+      "file": "global/worldbank_chn_cereal.json",
+      "sha256": "eeaf6eb855f3eca8eef68b6d51d36b2e477799f465ec11cbde16648faba03e13",
+      "char_count": 4871
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水稻经济本体 · rice-economy.owl</title>
+<style>
+:root{
+  --ink:#1f2430; --muted:#5b6272; --faint:#8b93a3;
+  --bg:#f4f6f9; --panel:#ffffff; --line:#e6e8ee;
+  --rail:#f7f8fa;
+  --agent:#3b6ef5; --prod:#169c6b; --circ:#d98a1f;
+  --proc:#9b59d0; --market:#e2576b; --meta:#2f9db0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); display:flex; overflow:hidden;
+  font-size:13px; -webkit-font-smoothing:antialiased;
+}
+/* ---------- 左侧窄图标栏 ---------- */
+.rail{
+  width:84px; flex:0 0 84px; background:var(--rail); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; padding:16px 8px; gap:6px;
+}
+.rail-logo{
+  width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#169c6b,#3b6ef5);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;
+  margin-bottom:14px; box-shadow:0 4px 10px rgba(22,156,107,.25);
+}
+.rail-btn{
+  width:68px; padding:9px 4px; border-radius:12px; border:none; background:transparent;
+  color:#5b6272; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px;
+  font-size:11px; font-family:inherit; transition:.18s;
+}
+.rail-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rail-btn:hover{color:#30374a;background:#eef0f4}
+.rail-btn.active{background:#e7eaf0;color:#1f2430;font-weight:600}
+.rail-spacer{flex:1}
+.rail-grid{
+  width:34px;height:34px;border-radius:50%;border:1px solid #d8dce5;background:#fff;color:#5b6272;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.rail-grid svg{width:16px;height:16px}
+/* ---------- 主区 ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  height:64px;flex:0 0 64px;background:var(--panel);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;padding:0 22px;gap:16px;
+}
+.topbar h1{font-size:17px;font-weight:700;letter-spacing:.5px}
+.topbar .sub{color:var(--faint);font-size:12px;padding-top:3px}
+.badges{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.badge{
+  font-size:11.5px;padding:4px 10px;border-radius:999px;background:#f1f3f7;color:#4a5264;border:1px solid #e6e8ee;
+  white-space:nowrap;
+}
+.badge b{color:#1f2430}
+.view{flex:1;min-height:0;display:none}
+.view.active{display:flex}
+/* ---------- 图谱视图 ---------- */
+#view-graph{flex-direction:row}
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 8px 14px 16px;gap:10px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.searchbox{
+  display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:9px;
+  padding:0 10px;height:34px;width:220px;
+}
+.searchbox svg{width:15px;height:15px;color:var(--faint);flex:none}
+.searchbox input{border:none;outline:none;font:inherit;width:100%;background:transparent;color:var(--ink)}
+.chip{
+  height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#4a5264;
+  font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.chip:hover{border-color:#cfd5e0}
+.chip.on{background:#1f2430;color:#fff;border-color:#1f2430}
+.chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tool-sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.zoombox{margin-left:auto;display:flex;gap:6px}
+.iconbtn{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:15px;
+}
+.iconbtn:hover{background:#f4f6f9}
+.canvas-wrap{
+  flex:1;min-height:0;background:#fff;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;
+  box-shadow:0 2px 10px rgba(31,36,48,.04);
+}
+#graph{width:100%;height:100%;display:block;cursor:grab;user-select:none;background:
+  radial-gradient(circle at 1px 1px,#e9ecf2 1px,transparent 0) 0 0/22px 22px, #fff;}
+#graph.dragging{cursor:grabbing}
+.legend{
+  position:absolute;left:14px;bottom:12px;display:flex;gap:12px;background:rgba(255,255,255,.92);
+  border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:11px;color:var(--muted);
+  backdrop-filter:blur(4px);
+}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid #9aa3b5}
+.legend i.dash{border-top:2px dashed #b3bac8}
+.hint{
+  position:absolute;right:14px;bottom:12px;font-size:11px;color:var(--faint);background:rgba(255,255,255,.9);
+  padding:5px 9px;border-radius:8px;border:1px solid #eef0f4;
+}
+/* SVG 样式 */
+.band{stroke-width:1;fill-opacity:.045;stroke-opacity:.35;stroke-dasharray:5 5}
+.band-label{font-size:12px;font-weight:700;letter-spacing:1px}
+.node{cursor:pointer;transition:opacity .18s}
+.node rect.body{fill:#fff;stroke:#dfe3ec;stroke-width:1.2;filter:drop-shadow(0 1px 2px rgba(31,36,48,.06));transition:stroke .15s}
+.node:hover rect.body{stroke:#1f2430}
+.node .zh{font-size:13px;font-weight:600;fill:#1f2430}
+.node .en{font-size:9.5px;fill:#8b93a3;font-family:Consolas,"SF Mono",monospace}
+.node .attrpill{font-size:9px;fill:#6b7385}
+.edge{fill:none;stroke:#9aa3b5;stroke-width:1.5;transition:opacity .18s,stroke .18s}
+.edge-hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}
+.subedge{fill:none;stroke:#c2c8d4;stroke-width:1.2;stroke-dasharray:4 3}
+.elabel{font-size:10.5px;font-weight:600;fill:#3d4557;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.elabel-en{font-size:8.5px;fill:#8b93a3;font-family:Consolas,monospace;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.dim{opacity:.14}
+.dimedge{opacity:.06}
+.hot-edge{stroke:#1f2430 !important;stroke-width:2.4 !important;opacity:1 !important}
+.hot-sub{stroke:#5b6272 !important;stroke-width:1.8 !important;opacity:1 !important;stroke-dasharray:none}
+/* ---------- 右侧详情 ---------- */
+.detail{
+  width:330px;flex:0 0 330px;overflow-y:auto;padding:14px 16px 14px 8px;display:flex;flex-direction:column;gap:12px;
+}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(31,36,48,.04)}
+.card h2{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:9px;height:9px;border-radius:50%}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #eef0f4;font-size:12px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--faint)}
+.kv .v{text-align:right;color:#2b3242;font-weight:500}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:11px;padding:3px 8px;border-radius:6px;background:#f2f4f8;color:#444c60;border:1px solid #e9ecf2}
+.tag.zh{background:#1f2430;color:#fff;border-color:#1f2430}
+.tag.mono{font-family:Consolas,monospace;font-size:10.5px}
+.sec-title{font-size:11px;color:var(--faint);letter-spacing:.6px;margin:12px 0 6px;font-weight:600}
+.rel{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;font-size:11.5px;background:#f8f9fb;margin-bottom:5px;flex-wrap:wrap}
+.rel b{font-weight:600;color:#2b3242}
+.rel .arrow{color:#9aa3b5}
+.rel .mono{font-family:Consolas,monospace;font-size:10px;color:#8b93a3}
+.attr-row{display:flex;justify-content:space-between;padding:4px 2px;font-size:12px;border-bottom:1px dashed #eef0f4}
+.attr-row:last-child{border-bottom:none}
+.attr-row .t{font-family:Consolas,monospace;font-size:11px;color:#3d4557}
+.attr-row .ty{color:var(--faint);font-size:10.5px}
+.ax{border-left:3px solid var(--prod);background:#f8f9fb;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;margin-bottom:6px;line-height:1.5}
+.muted{color:var(--faint);font-size:12px;line-height:1.6}
+.layer-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+/* ---------- 树视图 ---------- */
+#view-tree,#view-dict{overflow:auto;padding:20px 26px;flex-direction:column;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(31,36,48,.04);max-width:1180px;width:100%}
+.panel h2{font-size:15px;margin-bottom:14px}
+.tree-root{margin-bottom:14px}
+.tree-root-title{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+ul.tree{list-style:none;margin-left:12px;padding-left:16px;border-left:1px dashed #cfd5e0}
+ul.tree > li{position:relative;padding:4px 0 4px 14px}
+ul.tree > li::before{content:"";position:absolute;left:-17px;top:16px;width:16px;border-top:1px dashed #cfd5e0}
+.tnode{
+  display:inline-flex;align-items:center;gap:7px;background:#f8f9fb;border:1px solid #e9ecf2;border-radius:8px;
+  padding:5px 10px;cursor:pointer;font-size:12.5px;transition:.15s;
+}
+.tnode:hover{border-color:#1f2430;background:#fff}
+.tnode .id{font-family:Consolas,monospace;font-size:10px;color:#8b93a3}
+.tnode .cnt{font-size:10px;color:#8b93a3;background:#eef0f4;border-radius:5px;padding:1px 5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-weight:600;color:#5b6272;font-size:11.5px;padding:8px 10px;border-bottom:1px solid var(--line);letter-spacing:.4px}
+td{padding:8px 10px;border-bottom:1px solid #f0f2f6;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.mono{font-family:Consolas,monospace;font-size:11.5px;color:#2b3242}
+td .dom{display:inline-flex;align-items:center;gap:5px;background:#f4f6f9;border-radius:6px;padding:2px 7px;margin:1px 3px 1px 0;font-size:11px}
+.mini{font-size:11px;color:#8b93a3}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:#f8f9fb;border:1px solid #eef0f4;border-radius:10px;padding:12px 14px}
+.stat .num{font-size:22px;font-weight:700}
+.stat .lab{font-size:11px;color:var(--faint);margin-top:2px}
+.axcard{display:grid;grid-template-columns:160px 1fr;gap:8px;background:#f8f9fb;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:12.5px;align-items:center}
+.axcard .cls{font-weight:700}
+.axcard code{font-family:Consolas,monospace;font-size:11.5px;color:#2b6b4f;background:#e8f5ee;padding:2px 6px;border-radius:5px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#d5dae4;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="rail-logo">稻</div>
+  <button class="rail-btn active" data-view="graph">
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7 7.2l3.3 8.2M17 7.2l-3.3 8.2M7.6 6h8.8"/></svg>
+    本体图谱
+  </button>
+  <button class="rail-btn" data-view="tree">
+    <svg viewBox="0 0 24 24"><path d="M4 6h6M4 12h16M4 18h11"/><circle cx="2.5" cy="6" r="1"/><circle cx="2.5" cy="12" r="1"/><circle cx="2.5" cy="18" r="1"/></svg>
+    类层次
+  </button>
+  <button class="rail-btn" data-view="dict">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5A2.5 2.5 0 014 20.5z"/><path d="M9 8h7M9 11.5h5"/></svg>
+    属性公理
+  </button>
+  <div class="rail-spacer"></div>
+  <button class="rail-grid" id="btnResetView" title="重置视图">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  </button>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <div>
+      <h1>水稻经济本体</h1>
+      <div class="sub">rice-economy.owl · 覆盖主体、生产、流通、加工、市场政策、外部环境与指标溯源</div>
+    </div>
+    <div class="badges">
+      <span class="badge">版本 <b>0.1.0</b></span>
+      <span class="badge">类 <b>33</b></span>
+      <span class="badge">对象属性 <b>21</b></span>
+      <span class="badge">数据属性 <b>16</b></span>
+      <span class="badge">公理 <b>4</b></span>
+    </div>
+  </header>
+  <!-- 图谱视图 -->
+  <section id="view-graph" class="view active">
+    <div class="stage">
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search" type="text" placeholder="搜索类名 / 中文名 / 属性…" autocomplete="off">
+        </div>
+        <div id="layerChips"></div>
+        <span class="tool-sep"></span>
+        <button class="chip" id="btnLabels">显示关系标签</button>
+        <button class="chip on" id="btnSub">子类连线</button>
+        <div class="zoombox">
+          <button class="iconbtn" id="zoomOut">−</button>
+          <button class="iconbtn" id="zoomIn">+</button>
+          <button class="iconbtn" id="fitBtn" title="适应画布">⤢</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="legend">
+          <span><i></i> 对象属性</span>
+          <span><i class="dash"></i> 子类继承</span>
+          <span id="legendCount"></span>
+        </div>
+        <div class="hint">滚轮缩放 · 拖拽平移 · 点击节点查看详情</div>
+      </div>
+    </div>
+    <aside class="detail" id="detail"></aside>
+  </section>
+  <!-- 类层次视图 -->
+  <section id="view-tree" class="view"></section>
+  <!-- 属性与公理视图 -->
+  <section id="view-dict" class="view"></section>
+</div>
+<script>
+const LAYERS = {
+  agent: {zh:'主体层', color:'#3b6ef5', band:[16,28,1528,270]},
+  prod:  {zh:'生产层', color:'#169c6b', band:[16,338,1528,164]},
+  circ:  {zh:'流通层', color:'#d98a1f', band:[16,558,1528,146]},
+  proc:  {zh:'加工层', color:'#9b59d0', band:[16,748,1528,208]},
+  market:{zh:'市场政策与环境层', color:'#e2576b', band:[16,1002,920,120]},
+  meta:  {zh:'指标与溯源层', color:'#2f9db0', band:[955,1002,585,120]}
+};
+const CLASSES = [
+  {id:'Agent', zh:'经营主体', layer:'agent', x:640, y:82, parent:null, attrs:['name']},
+  {id:'Farmer', zh:'农户', layer:'agent', x:100, y:176, parent:'Agent'},
+  {id:'Cooperative', zh:'合作社', layer:'agent', x:264, y:176, parent:'Agent'},
+  {id:'Enterprise', zh:'企业', layer:'agent', x:428, y:176, parent:'Agent'},
+  {id:'GovernmentAgency', zh:'政府机构', layer:'agent', x:1060, y:176, parent:'Agent'},
+  {id:'ResearchInstitute', zh:'科研机构', layer:'agent', x:1224, y:176, parent:'Agent'},
+  {id:'StorageEnterprise', zh:'收储企业', layer:'agent', x:540, y:254, parent:'Enterprise'},
+  {id:'Processor', zh:'加工企业', layer:'agent', x:700, y:254, parent:'Enterprise'},
+  {id:'Trader', zh:'贸易商', layer:'agent', x:860, y:254, parent:'Enterprise'},
+  {id:'Region', zh:'行政区划', layer:'prod', x:100, y:420, parent:null},
+  {id:'Variety', zh:'水稻品种', layer:'prod', x:264, y:420, parent:null},
+  {id:'Plot', zh:'种植地块', layer:'prod', x:436, y:420, parent:null, attrs:['areaMu']},
+  {id:'ProductionBatch', zh:'生产批次', layer:'prod', x:644, y:420, parent:null, attrs:['yieldPerMu','totalOutput','plantDate','harvestDate']},
+  {id:'FarmingActivity', zh:'农事活动', layer:'prod', x:820, y:420, parent:null},
+  {id:'InputMaterial', zh:'农资投入品', layer:'prod', x:990, y:420, parent:null},
+  {id:'StorageBatch', zh:'仓储批次', layer:'circ', x:540, y:630, parent:null},
+  {id:'TradeContract', zh:'贸易合同/订单', layer:'circ', x:730, y:630, parent:null},
+  {id:'TransportBatch', zh:'运输批次', layer:'circ', x:920, y:630, parent:null},
+  {id:'TradeBatch', zh:'进出口批次', layer:'circ', x:1100, y:630, parent:null},
+  {id:'ProcessingBatch', zh:'加工批次', layer:'proc', x:540, y:820, parent:null, attrs:['millingRate']},
+  {id:'Product', zh:'产品', layer:'proc', x:770, y:820, parent:null, attrs:['quantity','grade']},
+  {id:'Paddy', zh:'稻谷', layer:'proc', x:650, y:902, parent:'Product'},
+  {id:'BrownRice', zh:'糙米', layer:'proc', x:795, y:902, parent:'Product'},
+  {id:'WhiteRice', zh:'大米', layer:'proc', x:940, y:902, parent:'Product'},
+  {id:'ByProduct', zh:'副产品', layer:'proc', x:1085, y:902, parent:'Product'},
+  {id:'MarketQuote', zh:'市场行情', layer:'market', x:285, y:1058, parent:null, attrs:['price','priceType','quoteDate']},
+  {id:'PolicyStandard', zh:'政策标准', layer:'market', x:100, y:1058, parent:null},
+  {id:'SupplyDemandRecord', zh:'供需记录', layer:'market', x:655, y:1058, parent:null},
+  {id:'ClimateEvent', zh:'气候/灾害', layer:'market', x:470, y:1058, parent:null},
+  {id:'SoilWater', zh:'土壤/水资源', layer:'market', x:840, y:1058, parent:null},
+  {id:'Indicator', zh:'指标口径(M7)', layer:'meta', x:1060, y:1058, parent:null},
+  {id:'ProvenanceEnvelope', zh:'溯源信封', layer:'meta', x:1240, y:1058, parent:null, attrs:['source','caliber','version','confidence']},
+  {id:'AnalysisResult', zh:'分析结果', layer:'meta', x:1420, y:1058, parent:null}
+];
+const PROPS = [
+  {id:'locatedIn', zh:'位于', from:'Agent', to:'Region'},
+  {id:'plants', zh:'种植', from:'Agent', to:'Plot'},
+  {id:'usesVariety', zh:'栽种品种', from:'Plot', to:'Variety'},
+  {id:'produces', zh:'形成生产批次', from:'Plot', to:'ProductionBatch'},
+  {id:'carriesActivity', zh:'包含农事活动', from:'ProductionBatch', to:'FarmingActivity'},
+  {id:'consumesInput', zh:'投入农资', from:'FarmingActivity', to:'InputMaterial'},
+  {id:'deliversTo', zh:'交售给', from:'ProductionBatch', to:'StorageEnterprise'},
+  {id:'storedAs', zh:'入库为', from:'StorageEnterprise', to:'StorageBatch'},
+  {id:'tradedThrough', zh:'签订合同', from:'StorageBatch', to:'TradeContract'},
+  {id:'shippedVia', zh:'经运输', from:'TradeContract', to:'TransportBatch'},
+  {id:'exportedImportedAs', zh:'进出口批次', from:'TradeContract', to:'TradeBatch'},
+  {id:'feedsProcessing', zh:'投料加工', from:'StorageBatch', to:'ProcessingBatch'},
+  {id:'yieldsProduct', zh:'产出产品', from:'ProcessingBatch', to:'Product'},
+  {id:'refersToVariety', zh:'对应品种', from:'MarketQuote', to:'Variety'},
+  {id:'refersToRegion', zh:'对应地区', from:'MarketQuote', to:'Region'},
+  {id:'referencesPolicy', zh:'参照政策价', from:'MarketQuote', to:'PolicyStandard'},
+  {id:'affectedBy', zh:'受影响', from:'ProductionBatch', to:'ClimateEvent'},
+  {id:'inputPriceAffects', zh:'农资价格影响成本', from:'InputMaterial', to:'ProductionBatch'},
+  {id:'measuredBy', zh:'由指标度量', from:'ProductionBatch', to:'Indicator'},
+  {id:'tracedBy', zh:'由溯源信封记录', from:'Indicator', to:'ProvenanceEnvelope'},
+  {id:'analyzedInto', zh:'生成分析结果', from:'Indicator', to:'AnalysisResult'}
+];
+const DATA_PROPS = [
+  {id:'name', zh:'名称', domain:'Agent', range:'string'},
+  {id:'areaMu', zh:'面积(亩)', domain:'Plot', range:'decimal'},
+  {id:'yieldPerMu', zh:'亩产', domain:'ProductionBatch', range:'decimal'},
+  {id:'totalOutput', zh:'总产量', domain:'ProductionBatch', range:'decimal'},
+  {id:'plantDate', zh:'播种/栽插日期', domain:'ProductionBatch', range:'date'},
+  {id:'harvestDate', zh:'收获日期', domain:'ProductionBatch', range:'date'},
+  {id:'quantity', zh:'数量', domain:'Product', range:'decimal'},
+  {id:'grade', zh:'等级', domain:'Product', range:'string'},
+  {id:'price', zh:'价格', domain:'MarketQuote', range:'decimal'},
+  {id:'priceType', zh:'价格类型', domain:'MarketQuote', range:'string', comment:'取值：收购价/出库价/批发价/零售价/期货价'},
+  {id:'quoteDate', zh:'报价日期', domain:'MarketQuote', range:'date'},
+  {id:'millingRate', zh:'出米率', domain:'ProcessingBatch', range:'decimal'},
+  {id:'source', zh:'来源', domain:'ProvenanceEnvelope', range:'string'},
+  {id:'caliber', zh:'口径', domain:'ProvenanceEnvelope', range:'string'},
+  {id:'version', zh:'版本', domain:'ProvenanceEnvelope', range:'string'},
+  {id:'confidence', zh:'置信度', domain:'ProvenanceEnvelope', range:'decimal'}
+];
+const AXIOMS = [
+  {cls:'Plot', prop:'usesVariety', kind:'exactly', n:1, op:'usesVariety'},
+  {cls:'ProcessingBatch', prop:'yieldsProduct', kind:'min', n:1, op:'yieldsProduct'},
+  {cls:'MarketQuote', prop:'priceType', kind:'exactly', n:1, op:'priceType'},
+  {cls:'Indicator', prop:'tracedBy', kind:'exactly', n:1, op:'tracedBy'}
+];
+const byId = Object.fromEntries(CLASSES.map(c=>[c.id,c]));
+const PROP_BY = Object.fromEntries(PROPS.map(p=>[p.id,p]));
+const DP_BY = Object.fromEntries(DATA_PROPS.map(p=>[p.id,p]));
+const NS='http://www.w3.org/2000/svg';
+function E(tag, attrs, parent){
+  const n=document.createElementNS(NS,tag);
+  if(attrs) for(const k in attrs) n.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+const childrenOf = id => CLASSES.filter(c=>c.parent===id);
+const state = {
+  hiddenLayers:new Set(), showSub:true, showLabels:false,
+  selected:null, hover:null, match:null
+};
+/* ---------- 左侧视图切换 ---------- */
+document.querySelectorAll('.rail-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.rail-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+btn.dataset.view));
+    if(btn.dataset.view==='graph') requestAnimationFrame(resetZoom);
+  });
+});
+/* ---------- 图层筛选 ---------- */
+const chipBox = document.getElementById('layerChips');
+Object.entries(LAYERS).forEach(([key,L])=>{
+  const b=document.createElement('button');
+  b.className='chip on'; b.dataset.layer=key;
+  b.innerHTML=`<span class="dot" style="background:${L.color}"></span>${L.zh}`;
+  b.addEventListener('click',()=>{
+    if(state.hiddenLayers.has(key)) state.hiddenLayers.delete(key);
+    else state.hiddenLayers.add(key);
+    b.classList.toggle('on',!state.hiddenLayers.has(key));
+    applyVisibility(); applyFocus();
+  });
+  chipBox.appendChild(b);
+});
+const btnLabels=document.getElementById('btnLabels');
+const btnSub=document.getElementById('btnSub');
+btnLabels.addEventListener('click',()=>{
+  state.showLabels=!state.showLabels;
+  btnLabels.classList.toggle('on',state.showLabels);
+  applyFocus();
+});
+btnSub.addEventListener('click',()=>{
+  state.showSub=!state.showSub;
+  btnSub.classList.toggle('on',state.showSub);
+  applyVisibility(); applyFocus();
+});
+/* ---------- 详情面板 ---------- */
+const detailBox=document.getElementById('detail');
+function layerDot(layer){ return `<span class="layer-dot" style="background:${LAYERS[layer].color}"></span>`; }
+function renderDetail(id){
+  if(!id){
+    const rows=Object.entries(LAYERS).map(([k,L])=>{
+      const n=CLASSES.filter(c=>c.layer===k).length;
+      return `<div class="kv"><span class="k">${layerDot(k)} ${L.zh}</span><span class="v">${n} 类</span></div>`;
+    }).join('');
+    detailBox.innerHTML=`
+      <div class="card">
+        <h2>本体概览</h2>
+        <p class="muted">覆盖主体、生产、流通、加工、市场政策、外部环境与指标溯源的水稻经济领域本体。</p>
+        <div class="tagline" style="margin-top:10px">
+          <span class="tag mono">rice-economy.owl</span><span class="tag">v0.1.0</span>
+          <span class="tag">OWL / RDF</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>分层结构</h2>
+        ${rows}
+      </div>
+      <div class="card">
+        <h2>使用提示</h2>
+        <p class="muted">· 悬停节点可高亮其全部关联关系<br>· 点击节点锁定选中并查看属性与约束<br>· 滚轮缩放、拖拽平移画布<br>· 顶部可搜索类名或按图层筛选</p>
+      </div>`;
+    return;
+  }
+  const c=byId[id], L=LAYERS[c.layer];
+  const parents=[]; let p=c.parent; while(p){parents.push(byId[p]); p=byId[p].parent;}
+  const kids=childrenOf(id);
+  const out=PROPS.filter(p=>p.from===id);
+  const inc=PROPS.filter(p=>p.to===id);
+  const attrs=(c.attrs||[]).map(a=>DP_BY[a]).filter(Boolean);
+  const ax=AXIOMS.filter(a=>a.cls===id);
+  const relHtml=(arr,dir)=>arr.map(p=>{
+    const other = dir==='out'? byId[p.to] : byId[p.from];
+    const otherL = LAYERS[other.layer];
+    return `<div class="rel" data-goto="${other.id}" style="cursor:pointer">
+      <b>${p.zh}</b><span class="mono">${p.id}</span>
+      <span class="arrow">${dir==='out'?'→':'←'}</span>
+      <span class="layer-dot" style="background:${otherL.color}"></span><b>${other.zh}</b>
+    </div>`;
+  }).join('') || `<p class="muted">无</p>`;
+  detailBox.innerHTML=`
+    <div class="card">
+      <h2><span class="dot" style="background:${L.color}"></span>${c.zh}</h2>
+      <div class="tagline">
+        <span class="tag mono">${c.id}</span>
+        <span class="tag">${layerDot(c.layer)} ${L.zh}</span>
+        ${parents.map(x=>`<span class="tag">⊑ ${x.zh}</span>`).join('')}
+      </div>
+      ${c.parent?`<div class="sec-title">父类链</div><div class="tagline">${parents.map(x=>`<span class="tag" data-goto="${x.id}" style="cursor:pointer">${x.zh} · ${x.id}</span>`).join('<span class="muted">›</span>')}</div>`:''}
+      ${kids.length?`<div class="sec-title">直接子类（${kids.length}）</div><div class="tagline">${kids.map(k=>`<span class="tag" data-goto="${k.id}" style="cursor:pointer;border-color:${LAYERS[k.layer].color}55">${k.zh}</span>`).join('')}</div>`:''}
+    </div>
+    <div class="card">
+      <h2>对象属性关系</h2>
+      <div class="sec-title">出边 Outgoing（${out.length}）</div>
+      ${relHtml(out,'out')}
+      <div class="sec-title">入边 Incoming（${inc.length}）</div>
+      ${relHtml(inc,'in')}
+    </div>
+    <div class="card">
+      <h2>数据属性（${attrs.length}）</h2>
+      ${attrs.length?attrs.map(a=>`<div class="attr-row"><span class="t">${a.id} <span class="mini" style="font-family:inherit">${a.zh}</span></span><span class="ty">${a.range}</span></div>`).join(''):'<p class="muted">该类未直接定义数据属性</p>'}
+      ${ax.length?`<div class="sec-title">公理约束</div>${ax.map(a=>`<div class="ax">${a.cls} ⊑ ${a.kind==='exactly'?'=':'≥'}${a.n} <b>${a.prop}</b> <span class="mini">(${PROP_BY[a.prop]?PROP_BY[a.prop].zh:'数据属性'})</span></div>`).join('')}`:''}
+    </div>`;
+  detailBox.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click',()=>selectClass(el.dataset.goto,true));
+  });
+}
+function selectClass(id, scroll){
+  state.selected=id;
+  renderDetail(id);
+  applyFocus();
+  if(scroll) focusNodeInView(id);
+}
+function focusNodeInView(id){
+  const c=byId[id]; if(!c) return;
+  const w=wrap.clientWidth,h=wrap.clientHeight;
+  const k=Math.min(Math.max(state.scale, .7), 1.4);
+  state.scale=k;
+  const cw=1560,ch=1160;
+  state.tx=(w-cw*k)/2 - (c.x-cw/2)*k;
+  state.ty=(h-ch*k)/2 - (c.y-ch/2)*k;
+  applyTransform();
+}
+/* ---------- 图谱渲染 ---------- */
+const svg=document.getElementById('graph');
+const wrap=svg.parentElement;
+const W=148, H=48;
+state.scale=1; state.tx=0; state.ty=0;
+const defs=E('defs',null,svg);
+function makeMarker(id,color){
+  const m=E('marker',{id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'5.5',markerHeight:'5.5',orient:'auto-start-reverse'},defs);
+  E('path',{d:'M0,1 L9,5 L0,9 z',fill:color},m);
+}
+makeMarker('arr','#8f98aa');
+makeMarker('arrHot','#1f2430');
+const viewport=E('g',{id:'viewport'},svg);
+
+function anchor(c,tx,ty){
+  const dx=tx-c.x, dy=ty-c.y;
+  if(!dx&&!dy) return {x:c.x,y:c.y};
+  const hw=W/2+3, hh=H/2+3;
+  const t=Math.min(dx?hw/Math.abs(dx):1e9, dy?hh/Math.abs(dy):1e9);
+  return {x:c.x+dx*t, y:c.y+dy*t};
+}
+function quadMid(p0,cp,p1){
+  return {x:.25*p0.x+.5*cp.x+.25*p1.x, y:.25*p0.y+.5*cp.y+.25*p1.y};
+}
+const CUSTOM_CTRL={
+  locatedIn:[300,20], plants:[560,150], inputPriceAffects:[820,545],
+  consumesInput:[905,372], affectedBy:[360,700], measuredBy:[1340,660],
+  analyzedInto:[1240,1150], deliveredTo:null
+};
+
+/* 图层背景带 */
+const bandLayer=E('g',{id:'bands'},viewport);
+Object.entries(LAYERS).forEach(([key,L])=>{
+  const [bx,by,bw,bh]=L.band;
+  E('rect',{x:bx,y:by,width:bw,height:bh,rx:16,fill:L.color,class:'band',stroke:L.color},bandLayer);
+  E('text',{x:bx+18,y:by+24,fill:L.color,class:'band-label'},bandLayer).textContent=L.zh;
+});
+const subLayer=E('g',{id:'subedges'},viewport);
+const edgeLayer=E('g',{id:'edges'},viewport);
+const labelLayer=E('g',{id:'labels'},viewport);
+const nodeLayer=E('g',{id:'nodes'},viewport);
+
+/* 子类继承边 */
+const subEdges=[];
+CLASSES.filter(c=>c.parent).forEach(c=>{
+  const p=byId[c.parent];
+  const sx=c.x, sy=c.y-H/2-3, ex=p.x, ey=p.y+H/2+3;
+  const d=`M${sx},${sy} C${sx},${(sy+ey)/2} ${ex},${(sy+ey)/2} ${ex},${ey}`;
+  const path=E('path',{d,class:'subedge'},subLayer);
+  subEdges.push({from:c.id,to:p.id,path});
+});
+
+/* 对象属性边 */
+const objEdges=[];
+PROPS.forEach(p=>{
+  const a=byId[p.from], b=byId[p.to];
+  let cp;
+  if(CUSTOM_CTRL[p.id]) cp={x:CUSTOM_CTRL[p.id][0], y:CUSTOM_CTRL[p.id][1]};
+  else cp={x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+  const s=anchor(a,cp.x,cp.y), e=anchor(b,cp.x,cp.y);
+  const d=`M${s.x.toFixed(1)},${s.y.toFixed(1)} Q${cp.x},${cp.y} ${e.x.toFixed(1)},${e.y.toFixed(1)}`;
+  const hit=E('path',{d,class:'edge-hit'},edgeLayer);
+  const path=E('path',{d,class:'edge','marker-end':'url(#arr)'},edgeLayer);
+  const mid=quadMid(s,cp,e);
+  const lg=E('g',{style:'display:none'},labelLayer);
+  const t1=E('text',{x:mid.x,y:mid.y-2,'text-anchor':'middle',class:'elabel'},lg);
+  t1.textContent=p.zh;
+  const t2=E('text',{x:mid.x,y:mid.y+9,'text-anchor':'middle',class:'elabel-en'},lg);
+  t2.textContent=p.id;
+  const rec={p,path,hit,lg};
+  hit.addEventListener('mouseenter',()=>{ state.hoverEdge=p.id; applyFocus(); });
+  hit.addEventListener('mouseleave',()=>{ state.hoverEdge=null; applyFocus(); });
+  objEdges.push(rec);
+});
+
+/* 节点 */
+const nodeEls={};
+CLASSES.forEach(c=>{
+  const L=LAYERS[c.layer];
+  const g=E('g',{class:'node','data-id':c.id},nodeLayer);
+  E('rect',{x:c.x-W/2,y:c.y-H/2,width:W,height:H,rx:11,class:'body'},g);
+  E('circle',{cx:c.x-58,cy:c.y-3,r:4,fill:L.color},g);
+  const zh=E('text',{x:c.x,y:c.y-2,'text-anchor':'middle',class:'zh'},g);
+  zh.textContent=c.zh;
+  const en=E('text',{x:c.x,y:c.y+13,'text-anchor':'middle',class:'en'},g);
+  en.textContent=c.id;
+  const n=(c.attrs||[]).length;
+  if(n){
+    E('circle',{cx:c.x+59,cy:c.y-17,r:8,fill:L.color,opacity:.9},g);
+    const nt=E('text',{x:c.x+59,y:c.y-14,'text-anchor':'middle',fill:'#fff','font-size':9,'font-weight':700},g);
+    nt.textContent=n;
+    E('title',null,g).textContent=`${c.zh}（${c.id}）含 ${n} 个数据属性`;
+  }
+  g.addEventListener('mouseenter',()=>{ state.hover=c.id; applyFocus(); });
+  g.addEventListener('mouseleave',()=>{ state.hover=null; applyFocus(); });
+  g.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    if(state.selected===c.id){ state.selected=null; renderDetail(null); applyFocus(); }
+    else selectClass(c.id,false);
+  });
+  nodeEls[c.id]=g;
+});
+
+function calcFit(){
+  const w=wrap.clientWidth, h=wrap.clientHeight;
+  state.scale=Math.min(w/1620, h/1190);
+  state.tx=(w-1560*state.scale)/2;
+  state.ty=(h-1160*state.scale)/2 + 4;
+  applyTransform();
+}
+function resetZoom(){ calcFit(); }
+function applyTransform(){
+  viewport.setAttribute('transform',`translate(${state.tx.toFixed(1)},${state.ty.toFixed(1)}) scale(${state.scale.toFixed(3)})`);
+}
+function applyVisibility(){
+  CLASSES.forEach(c=>{
+    const hide=state.hiddenLayers.has(c.layer);
+    nodeEls[c.id].style.display=hide?'none':'';
+  });
+  objEdges.forEach(({p,path,hit})=>{
+    const hide=state.hiddenLayers.has(byId[p.from].layer)||state.hiddenLayers.has(byId[p.to].layer);
+    path.style.display=hide?'none':''; hit.style.display=hide?'none':'';
+  });
+  subEdges.forEach(({from,to,path})=>{
+    const hide=!state.showSub||state.hiddenLayers.has(byId[from].layer)||state.hiddenLayers.has(byId[to].layer);
+    path.style.display=hide?'none':'';
+  });
+}
+function applyFocus(){
+  const focus=state.hover||state.selected;
+  const matches=state.match;
+  let keep=null;
+  if(focus){
+    keep=new Set([focus]);
+    PROPS.forEach(p=>{ if(p.from===focus) keep.add(p.to); if(p.to===focus) keep.add(p.from); });
+    CLASSES.forEach(c=>{ if(c.parent===focus||c.id===byId[focus].parent) keep.add(c.id); });
+  } else if(matches && matches.length){
+    keep=new Set(matches);
+  }
+  CLASSES.forEach(c=>{
+    if(state.hiddenLayers.has(c.layer)) return;
+    if(keep && !keep.has(c.id)) nodeEls[c.id].classList.add('dim');
+    else nodeEls[c.id].classList.remove('dim');
+  });
+  objEdges.forEach(({p,path,lg})=>{
+    const base=state.hiddenLayers.has(byId[p.from].layer)||state.hiddenLayers.has(byId[p.to].layer);
+    if(base){ lg.style.display='none'; return; }
+    let showLabel=state.showLabels;
+    if(focus){
+      const on = p.from===focus||p.to===focus;
+      path.classList.toggle('hot-edge',on);
+      path.classList.toggle('dimedge',!on);
+      path.setAttribute('marker-end', on?'url(#arrHot)':'url(#arr)');
+      if(on) showLabel=true;
+    } else {
+      path.classList.remove('hot-edge');
+      if(matches && matches.length){
+        const on=keep.has(p.from)&&keep.has(p.to);
+        path.classList.toggle('dimedge',!on);
+      } else path.classList.remove('dimedge');
+      path.setAttribute('marker-end','url(#arr)');
+    }
+    if(state.hoverEdge===p.id){
+      showLabel=true;
+      path.classList.add('hot-edge');
+      path.setAttribute('marker-end','url(#arrHot)');
+    }
+    lg.style.display=showLabel?'':'none';
+  });
+  subEdges.forEach(({from,to,path})=>{
+    if(!state.showSub||state.hiddenLayers.has(byId[from].layer)||state.hiddenLayers.has(byId[to].layer)) return;
+    if(focus){
+      const on=from===focus||to===focus;
+      path.classList.toggle('hot-sub',on);
+      path.classList.toggle('dimedge',!on);
+    } else if(matches && matches.length){
+      const on=keep.has(from)&&keep.has(to);
+      path.classList.toggle('hot-sub',false);
+      path.classList.toggle('dimedge',!on);
+    } else {
+      path.classList.remove('hot-sub','dimedge');
+    }
+  });
+}
+/* ---------- 平移 / 缩放 ---------- */
+let dragging=false,lastX=0,lastY=0,moved=false;
+svg.addEventListener('pointerdown',ev=>{
+  if(ev.target.closest('.node')) return;
+  dragging=true; moved=false; lastX=ev.clientX; lastY=ev.clientY;
+  svg.classList.add('dragging');
+  try{ svg.setPointerCapture(ev.pointerId); }catch(e){}
+});
+svg.addEventListener('pointermove',ev=>{
+  if(!dragging) return;
+  const dx=ev.clientX-lastX, dy=ev.clientY-lastY;
+  if(Math.abs(dx)+Math.abs(dy)>2) moved=true;
+  state.tx+=dx; state.ty+=dy; lastX=ev.clientX; lastY=ev.clientY;
+  applyTransform();
+});
+function endDrag(ev){
+  if(!dragging) return;
+  dragging=false; svg.classList.remove('dragging');
+  if(!moved && ev && !ev.target.closest('.edge-hit')){
+    state.selected=null; renderDetail(null); applyFocus();
+  }
+}
+svg.addEventListener('pointerup',endDrag);
+svg.addEventListener('pointercancel',()=>{ dragging=false; svg.classList.remove('dragging'); });
+svg.addEventListener('wheel',ev=>{
+  ev.preventDefault();
+  const r=svg.getBoundingClientRect();
+  const px=ev.clientX-r.left, py=ev.clientY-r.top;
+  zoomAt(px,py, ev.deltaY<0?1.12:1/1.12);
+},{passive:false});
+function zoomAt(px,py,f){
+  const nk=Math.min(2.8,Math.max(.32,state.scale*f));
+  const wx=(px-state.tx)/state.scale, wy=(py-state.ty)/state.scale;
+  state.tx=px-wx*nk; state.ty=py-wy*nk; state.scale=nk;
+  applyTransform();
+}
+function zoomCenter(f){
+  zoomAt(wrap.clientWidth/2, wrap.clientHeight/2, f);
+}
+document.getElementById('zoomIn').addEventListener('click',()=>zoomCenter(1.2));
+document.getElementById('zoomOut').addEventListener('click',()=>zoomCenter(1/1.2));
+document.getElementById('fitBtn').addEventListener('click',calcFit);
+document.getElementById('btnResetView').addEventListener('click',()=>{
+  state.selected=null; state.hover=null; state.match=null; state.hoverEdge=null;
+  document.getElementById('search').value='';
+  renderDetail(null); calcFit(); applyFocus();
+});
+/* ---------- 搜索 ---------- */
+const searchInput=document.getElementById('search');
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){ state.match=null; applyFocus(); return; }
+  const set=new Set();
+  CLASSES.forEach(c=>{
+    if(c.id.toLowerCase().includes(q)||c.zh.toLowerCase().includes(q)) set.add(c.id);
+  });
+  PROPS.forEach(p=>{
+    if(p.id.toLowerCase().includes(q)||p.zh.toLowerCase().includes(q)){ set.add(p.from); set.add(p.to); }
+  });
+  DATA_PROPS.forEach(d=>{
+    if(d.id.toLowerCase().includes(q)||d.zh.toLowerCase().includes(q)) set.add(d.domain);
+  });
+  state.match=[...set];
+  applyFocus();
+});
+document.getElementById('legendCount').textContent=`${CLASSES.length} 类 · ${PROPS.length} 对象属性 · ${CLASSES.filter(c=>c.parent).length} 继承`;
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){
+    state.selected=null; state.hoverEdge=null;
+    searchInput.value=''; state.match=null;
+    renderDetail(null); applyFocus();
+  }
+});
+/* ---------- 类层次视图 ---------- */
+function buildTree(){
+  const box=document.getElementById('view-tree');
+  const order=['agent','prod','circ','proc','market','meta'];
+  function renderNode(c){
+    const L=LAYERS[c.layer];
+    const kids=childrenOf(c.id);
+    const n=(c.attrs||[]).length;
+    let html=`<div class="tnode" data-goto="${c.id}">
+      <span class="layer-dot" style="background:${L.color}"></span>
+      <span>${c.zh}</span><span class="id">${c.id}</span>
+      ${n?`<span class="cnt">${n} 数据属性</span>`:''}
+    </div>`;
+    if(kids.length) html+=`<ul class="tree">${kids.map(k=>`<li>${renderNode(k)}</li>`).join('')}</ul>`;
+    return html;
+  }
+  let html=`<div class="panel"><h2>类层次结构（rdfs:subClassOf）</h2>
+    <p class="muted" style="margin-bottom:16px">点击任意类可跳转到图谱并聚焦该节点。共 ${CLASSES.length} 个类，其中 ${CLASSES.filter(c=>c.parent).length} 条继承关系。</p>`;
+  order.forEach(layer=>{
+    const roots=CLASSES.filter(c=>c.layer===layer&&!c.parent);
+    if(!roots.length) return;
+    html+=`<div class="tree-root"><div class="tree-root-title" style="color:${LAYERS[layer].color}">${LAYERS[layer].zh} · ${CLASSES.filter(c=>c.layer===layer).length} 类</div>`;
+    roots.forEach(r=>{
+      const kids=childrenOf(r.id);
+      html+=`<div style="margin:6px 0 4px">${renderNode(r)}${kids.length?`<ul class="tree">${kids.map(k=>`<li>${renderNode(k)}</li>`).join('')}</ul>`:''}</div>`;
+    });
+    html+=`</div>`;
+  });
+  html+=`</div>`;
+  box.innerHTML=html;
+  box.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelector('.rail-btn[data-view="graph"]').click();
+      state.selected=el.dataset.goto; renderDetail(state.selected); applyFocus();
+      setTimeout(()=>focusNodeInView(state.selected),60);
+    });
+  });
+}
+/* ---------- 属性与公理视图 ---------- */
+function buildDict(){
+  const box=document.getElementById('view-dict');
+  const clsTag=id=>`<span class="dom"><span class="layer-dot" style="background:${LAYERS[byId[id].layer].color}"></span>${byId[id].zh} <span class="mini">${id}</span></span>`;
+  const propRows=PROPS.map(p=>`<tr>
+    <td class="mono">${p.id}</td><td><b>${p.zh}</b></td>
+    <td>${clsTag(p.from)}</td><td>${clsTag(p.to)}</td></tr>`).join('');
+  const dpRows=DATA_PROPS.map(d=>`<tr>
+    <td class="mono">${d.id}</td><td>${d.zh}</td><td>${clsTag(d.domain)}</td>
+    <td class="mono">xsd:${d.range}</td><td class="mini">${d.comment||'—'}</td></tr>`).join('');
+  const axHtml=AXIOMS.map(a=>{
+    const isProp=!!PROP_BY[a.prop];
+    const opLabel=`${a.cls} ⊑ ${a.kind==='exactly'?'=':'≥'} ${a.n} ${a.prop}`;
+    return `<div class="axcard">
+      <div class="cls">${layerDot(byId[a.cls].layer)} ${byId[a.cls].zh} <span class="mini">${a.cls}</span></div>
+      <div><code>${opLabel}</code> <span class="mini">（${isProp?PROP_BY[a.prop].zh:'数据属性'}；${a.kind==='exactly'?'基数约束':'最小基数约束'}）</span></div>
+    </div>`;
+  }).join('');
+  const layerStats=Object.entries(LAYERS).map(([k,L])=>{
+    const n=CLASSES.filter(c=>c.layer===k).length;
+    return `<div class="stat"><div class="num" style="color:${L.color}">${n}</div><div class="lab">${L.zh} · 类</div></div>`;
+  }).join('');
+  box.innerHTML=`
+    <div class="panel">
+      <h2>统计概览</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">${CLASSES.length}</div><div class="lab">owl:Class 类</div></div>
+        <div class="stat"><div class="num">${PROPS.length}</div><div class="lab">owl:ObjectProperty 对象属性</div></div>
+        <div class="stat"><div class="num">${DATA_PROPS.length}</div><div class="lab">owl:DatatypeProperty 数据属性</div></div>
+        <div class="stat"><div class="num">${CLASSES.filter(c=>c.parent).length}</div><div class="lab">rdfs:subClassOf 继承关系</div></div>
+        <div class="stat"><div class="num">${AXIOMS.length}</div><div class="lab">OWL 公理约束</div></div>
+        ${layerStats}
+      </div>
+      <p class="muted">来源文件：rice-economy.owl　·　命名空间：http://ontology.example.com/rice-economy#　·　版本：0.1.0</p>
+    </div>
+    <div class="panel">
+      <h2>对象属性 ObjectProperty（${PROPS.length}）</h2>
+      <table><thead><tr><th>属性 ID</th><th>中文标签 rdfs:label</th><th>定义域 rdfs:domain</th><th>值域 rdfs:range</th></tr></thead>
+      <tbody>${propRows}</tbody></table>
+    </div>
+    <div class="panel">
+      <h2>数据属性 DatatypeProperty（${DATA_PROPS.length}）</h2>
+      <table><thead><tr><th>属性 ID</th><th>中文含义</th><th>定义域 rdfs:domain</th><th>值域 rdfs:range</th><th>备注 owl:comment</th></tr></thead>
+      <tbody>${dpRows}</tbody></table>
+      <p class="muted" style="margin-top:10px">注：数据属性在文件中未提供 rdfs:label，表中“中文含义”为便于阅读的直译标注。</p>
+    </div>
+    <div class="panel">
+      <h2>公理约束 OWL Restrictions（${AXIOMS.length}）</h2>
+      ${axHtml}
+    </div>`;
+}
+/* ---------- 初始化 ---------- */
+buildTree();
+buildDict();
+renderDetail(null);
+applyVisibility();
+requestAnimationFrame(()=>{
+  calcFit();
+  applyFocus();
+  if(state.selected) renderDetail(state.selected);
+});
+window.addEventListener('resize',()=>{ calcFit(); });
+</script>
+</body>
+</html>

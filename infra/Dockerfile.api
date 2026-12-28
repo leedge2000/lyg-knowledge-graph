@@ -1,0 +1,30 @@
+# 粮油产业多维知识图谱 · API 服务镜像
+# 内含 Semantica 源码（0.8.0 未发布到 PyPI），以支持原生解析与实体感知切块
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+COPY infra/requirements-api.txt /app/requirements-api.txt
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple \
+        -r /app/requirements-api.txt
+
+# Semantica 源码安装：PyPI 最高为 0.7.0，本地源码为 0.8.0，需保持版本一致
+COPY pyproject.toml README.md LICENSE MANIFEST.in /app/
+COPY semantica /app/semantica
+COPY integrations /app/integrations
+COPY semantica_mcp /app/semantica_mcp
+
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple \
+        . openai beautifulsoup4
+
+COPY lyg_api /app/lyg_api
+COPY ontology/vocab /app/ontology/vocab
+
+EXPOSE 8080
+
+CMD ["python", "-m", "uvicorn", "lyg_api.api:app", "--host", "0.0.0.0", "--port", "8080"]

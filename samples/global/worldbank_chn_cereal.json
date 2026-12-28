@@ -1,0 +1,135 @@
+{
+  "id": "worldbank_chn_cereal",
+  "category": "global",
+  "title": "World Bank: Cereal production index, China",
+  "source_url": "https://api.worldbank.org/v2/country/CHN/indicator/AG.PRD.FOOD.XD?format=json&per_page=20",
+  "fetched_at": "2026-11-19T09:52:18+08:00",
+  "content": "[{\"page\": 1, \"pages\": 4, \"per_page\": 20, \"total\": 66, \"sourceid\": \"2\", \"lastupdated\": \"2026-11-11\"}, [{\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2025\", \"value\": null, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2024\", \"value\": 115.23, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2023\", \"value\": 114.13, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2022\", \"value\": 111.55, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2021\", \"value\": 109.46, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2020\", \"value\": 104.82, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2019\", \"value\": 103.57, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2018\", \"value\": 103.41, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2017\", \"value\": 102.38, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2016\", \"value\": 101.06, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2015\", \"value\": 101.32, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2014\", \"value\": 97.62, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2013\", \"value\": 95.76, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2012\", \"value\": 93.75, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2011\", \"value\": 90.97, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2010\", \"value\": 87.79, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2009\", \"value\": 85.11, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2008\", \"value\": 82.67, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2007\", \"value\": 78.01, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}, {\"indicator\": {\"id\": \"AG.PRD.FOOD.XD\", \"value\": \"Food production index (2014-2016 = 100)\"}, \"country\": {\"id\": \"CN\", \"value\": \"China\"}, \"countryiso3code\": \"CHN\", \"date\": \"2006\", \"value\": 76.15, \"unit\": \"\", \"obs_status\": \"\", \"decimal\": 1}]]",
+  "char_count": 4871,
+  "raw_file": "raw/global/worldbank_chn_cereal.json",
+  "sha256": "eeaf6eb855f3eca8eef68b6d51d36b2e477799f465ec11cbde16648faba03e13",
+  "bytes": 4420,
+  "observations": [
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2025",
+      "value": null
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2024",
+      "value": 115.23
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2023",
+      "value": 114.13
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2022",
+      "value": 111.55
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2021",
+      "value": 109.46
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2020",
+      "value": 104.82
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2019",
+      "value": 103.57
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2018",
+      "value": 103.41
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2017",
+      "value": 102.38
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2016",
+      "value": 101.06
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2015",
+      "value": 101.32
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2014",
+      "value": 97.62
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2013",
+      "value": 95.76
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2012",
+      "value": 93.75
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2011",
+      "value": 90.97
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2010",
+      "value": 87.79
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2009",
+      "value": 85.11
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2008",
+      "value": 82.67
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2007",
+      "value": 78.01
+    },
+    {
+      "country": "China",
+      "indicator": "Food production index (2014-2016 = 100)",
+      "date": "2006",
+      "value": 76.15
+    }
+  ],
+  "series_note": "谷物产量指数（2014-2016=100）"
+}

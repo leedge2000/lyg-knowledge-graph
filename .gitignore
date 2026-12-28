@@ -126,3 +126,5 @@ demo_out/
 
 # Worktrees
 .worktrees/
+# External ontologies (large; re-fetch with ontology/fetch_external_ontologies.py)
+ontology/external/

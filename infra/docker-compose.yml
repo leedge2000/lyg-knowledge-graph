@@ -1,0 +1,55 @@
+# 粮油产业多维知识图谱 · 容器编排
+#
+# 用途：本机若无可用数据库时用于重建。
+# 注意：本机已存在 grain-kg-postgres / grain-kg-neo4j 容器并占用 5432、7474、7687，
+#       直接执行本文件会端口冲突。可先停止旧容器，或用环境变量改端口：
+#       LYG_PG_PORT=55432 LYG_NEO4J_HTTP_PORT=8474 LYG_NEO4J_BOLT_PORT=8687 docker compose -f infra/docker-compose.yml up -d
+#
+# 首次启动时 sql/ 下的脚本会自动执行建表；已有数据卷时不会重复执行。
+
+name: lyg
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lyg-postgres
+    environment:
+      POSTGRES_DB: lyg_kg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LYG_PG_PASSWORD:-grain_kg_local_dev}
+      TZ: Asia/Shanghai
+    ports:
+      - "${LYG_PG_PORT:-5432}:5432"
+    volumes:
+      - lyg_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lyg_kg"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: lyg-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${LYG_NEO4J_PASSWORD:-grain_kg_local_dev}
+      NEO4J_server_memory_heap_max__size: 2G
+      TZ: Asia/Shanghai
+    ports:
+      - "${LYG_NEO4J_HTTP_PORT:-7474}:7474"
+      - "${LYG_NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - lyg_neo4jdata:/data
+      - ./cypher:/var/lib/neo4j/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  lyg_pgdata:
+  lyg_neo4jdata:

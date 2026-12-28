@@ -1,0 +1,951 @@
+@prefix : <https://w3id.org/lyg/ontology/agri#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+: a owl:Ontology ;
+    rdfs:label "ChongqingAgriMonitoring" ;
+    owl:versionInfo "1.0" .
+
+:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:comment "Class representing administrativeregion entities" .
+
+:AgriInputEnterprise a owl:Class ;
+    rdfs:label "AgriInputEnterprise" ;
+    rdfs:comment "Class representing agriinputenterprise entities" .
+
+:AgriInputStore a owl:Class ;
+    rdfs:label "AgriInputStore" ;
+    rdfs:comment "Class representing agriinputstore entities" .
+
+:BigGrower a owl:Class ;
+    rdfs:label "BigGrower" ;
+    rdfs:comment "Class representing biggrower entities" .
+
+:Commodity a owl:Class ;
+    rdfs:label "Commodity" ;
+    rdfs:comment "Class representing commodity entities" .
+
+:CropSubject a owl:Class ;
+    rdfs:label "CropSubject" ;
+    rdfs:comment "Class representing cropsubject entities" .
+
+:DensityRecord a owl:Class ;
+    rdfs:label "DensityRecord" ;
+    rdfs:comment "Class representing densityrecord entities" .
+
+:DisasterEvent a owl:Class ;
+    rdfs:label "DisasterEvent" ;
+    rdfs:comment "Class representing disasterevent entities" .
+
+:EnterpriseReport a owl:Class ;
+    rdfs:label "EnterpriseReport" ;
+    rdfs:comment "Class representing enterprisereport entities" .
+
+:FertilizerRegistration a owl:Class ;
+    rdfs:label "FertilizerRegistration" ;
+    rdfs:comment "Class representing fertilizerregistration entities" .
+
+:FertilizerUseRecord a owl:Class ;
+    rdfs:label "FertilizerUseRecord" ;
+    rdfs:comment "Class representing fertilizeruserecord entities" .
+
+:GrowerCropRecord a owl:Class ;
+    rdfs:label "GrowerCropRecord" ;
+    rdfs:comment "Class representing growercroprecord entities" .
+
+:Household a owl:Class ;
+    rdfs:label "Household" ;
+    rdfs:comment "Class representing household entities" .
+
+:HouseholdCropRecord a owl:Class ;
+    rdfs:label "HouseholdCropRecord" ;
+    rdfs:comment "Class representing householdcroprecord entities" .
+
+:MonitorStation a owl:Class ;
+    rdfs:label "MonitorStation" ;
+    rdfs:comment "Class representing monitorstation entities" .
+
+:PestOccurrence a owl:Class ;
+    rdfs:label "PestOccurrence" ;
+    rdfs:comment "Class representing pestoccurrence entities" .
+
+:ReportValueRecord a owl:Class ;
+    rdfs:label "ReportValueRecord" ;
+    rdfs:comment "Class representing reportvaluerecord entities" .
+
+:SoilMoistureRecord a owl:Class ;
+    rdfs:label "SoilMoistureRecord" ;
+    rdfs:comment "Class representing soilmoisturerecord entities" .
+
+:SourceDocument a owl:Class ;
+    rdfs:label "SourceDocument" ;
+    rdfs:comment "Class representing sourcedocument entities" .
+
+:SubjectIndicatorRecord a owl:Class ;
+    rdfs:label "SubjectIndicatorRecord" ;
+    rdfs:comment "Class representing subjectindicatorrecord entities" .
+
+:YieldProject a owl:Class ;
+    rdfs:label "YieldProject" ;
+    rdfs:comment "Class representing yieldproject entities" .
+
+:aboutCommodity a owl:ObjectProperty ;
+    rdfs:label "aboutCommodity" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Commodity> .
+
+:actual a owl:DatatypeProperty ;
+    rdfs:label "actual" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:double .
+
+:actualText a owl:DatatypeProperty ;
+    rdfs:label "actualText" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:address a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:string .
+
+:amount a owl:DatatypeProperty ;
+    rdfs:label "amount" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:double .
+
+:area a owl:DatatypeProperty ;
+    rdfs:label "area" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:double .
+
+:areaControlledCum a owl:DatatypeProperty ;
+    rdfs:label "areaControlledCum" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaControlledWeek a owl:DatatypeProperty ;
+    rdfs:label "areaControlledWeek" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaCum a owl:DatatypeProperty ;
+    rdfs:label "areaCum" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaCumYoy a owl:DatatypeProperty ;
+    rdfs:label "areaCumYoy" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaCurrent a owl:DatatypeProperty ;
+    rdfs:label "areaCurrent" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaCurrentYoy a owl:DatatypeProperty ;
+    rdfs:label "areaCurrentYoy" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaNeedControl a owl:DatatypeProperty ;
+    rdfs:label "areaNeedControl" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaNeedControlYoy a owl:DatatypeProperty ;
+    rdfs:label "areaNeedControlYoy" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:areaNew a owl:DatatypeProperty ;
+    rdfs:label "areaNew" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:areaStillNeed a owl:DatatypeProperty ;
+    rdfs:label "areaStillNeed" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:double .
+
+:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongsTo" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household> .
+
+:categoryCode a owl:DatatypeProperty ;
+    rdfs:label "categoryCode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:certNo a owl:DatatypeProperty ;
+    rdfs:label "certNo" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:changeRate a owl:DatatypeProperty ;
+    rdfs:label "changeRate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord> ;
+    rdfs:range xsd:double .
+
+:changeValue a owl:DatatypeProperty ;
+    rdfs:label "changeValue" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord> ;
+    rdfs:range xsd:double .
+
+:commodityName a owl:DatatypeProperty ;
+    rdfs:label "commodityName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Commodity> ;
+    rdfs:range xsd:string .
+
+:company a owl:DatatypeProperty ;
+    rdfs:label "company" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:composition a owl:DatatypeProperty ;
+    rdfs:label "composition" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:contact a owl:DatatypeProperty ;
+    rdfs:label "contact" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:string .
+
+:controlEffect a owl:DatatypeProperty ;
+    rdfs:label "controlEffect" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:costPerMu a owl:DatatypeProperty ;
+    rdfs:label "costPerMu" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:county a owl:DatatypeProperty ;
+    rdfs:label "county" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion>,
+        <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:string .
+
+:creditCode a owl:DatatypeProperty ;
+    rdfs:label "creditCode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:string .
+
+:crop a owl:DatatypeProperty ;
+    rdfs:label "crop" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:cropGroup a owl:DatatypeProperty ;
+    rdfs:label "cropGroup" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:cropType a owl:DatatypeProperty ;
+    rdfs:label "cropType" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:density a owl:DatatypeProperty ;
+    rdfs:label "density" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:density2025 a owl:DatatypeProperty ;
+    rdfs:label "density2025" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord> ;
+    rdfs:range xsd:double .
+
+:density2026 a owl:DatatypeProperty ;
+    rdfs:label "density2026" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord> ;
+    rdfs:range xsd:double .
+
+:densityAvg a owl:DatatypeProperty ;
+    rdfs:label "densityAvg" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:densityIndex a owl:DatatypeProperty ;
+    rdfs:label "densityIndex" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:densityMax a owl:DatatypeProperty ;
+    rdfs:label "densityMax" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:depth a owl:DatatypeProperty ;
+    rdfs:label "depth" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derivedFrom" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Enterprisereport>,
+        <https://w3id.org/lyg/ontology/Fertilizerregistration>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Pestoccurrence>,
+        <https://w3id.org/lyg/ontology/Reportvaluerecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Sourcedocument> .
+
+:diff a owl:DatatypeProperty ;
+    rdfs:label "diff" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:double .
+
+:diffText a owl:DatatypeProperty ;
+    rdfs:label "diffText" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:disaster a owl:DatatypeProperty ;
+    rdfs:label "disaster" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent> ;
+    rdfs:range xsd:string .
+
+:disasterAffected a owl:DatatypeProperty ;
+    rdfs:label "disasterAffected" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:disasterDamaged a owl:DatatypeProperty ;
+    rdfs:label "disasterDamaged" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:disasterLost a owl:DatatypeProperty ;
+    rdfs:label "disasterLost" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:ecoZone1 a owl:DatatypeProperty ;
+    rdfs:label "ecoZone1" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:ecoZone2 a owl:DatatypeProperty ;
+    rdfs:label "ecoZone2" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:entId a owl:DatatypeProperty ;
+    rdfs:label "entId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:entNature a owl:DatatypeProperty ;
+    rdfs:label "entNature" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:string .
+
+:entType a owl:DatatypeProperty ;
+    rdfs:label "entType" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:enterprise a owl:DatatypeProperty ;
+    rdfs:label "enterprise" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:string .
+
+:enterpriseName a owl:DatatypeProperty ;
+    rdfs:label "enterpriseName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:extraJson a owl:DatatypeProperty ;
+    rdfs:label "extraJson" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputstore> ;
+    rdfs:range xsd:string .
+
+:fax a owl:DatatypeProperty ;
+    rdfs:label "fax" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:fileId a owl:DatatypeProperty ;
+    rdfs:label "fileId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Enterprisereport>,
+        <https://w3id.org/lyg/ontology/Fertilizerregistration>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Pestoccurrence>,
+        <https://w3id.org/lyg/ontology/Reportvaluerecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord>,
+        <https://w3id.org/lyg/ontology/Sourcedocument>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:string .
+
+:growerId a owl:DatatypeProperty ;
+    rdfs:label "growerId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Growercroprecord> ;
+    rdfs:range xsd:integer .
+
+:growerName a owl:DatatypeProperty ;
+    rdfs:label "growerName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Growercroprecord> ;
+    rdfs:range xsd:string .
+
+:growerType a owl:DatatypeProperty ;
+    rdfs:label "growerType" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower> ;
+    rdfs:range xsd:string .
+
+:handleStatus a owl:DatatypeProperty ;
+    rdfs:label "handleStatus" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:harvestDate a owl:DatatypeProperty ;
+    rdfs:label "harvestDate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:householdCnt a owl:DatatypeProperty ;
+    rdfs:label "householdCnt" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion> ;
+    rdfs:range xsd:integer .
+
+:householdId a owl:DatatypeProperty ;
+    rdfs:label "householdId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:integer .
+
+:householdName a owl:DatatypeProperty ;
+    rdfs:label "householdName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:string .
+
+:idCard a owl:DatatypeProperty ;
+    rdfs:label "idCard" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower> ;
+    rdfs:range xsd:string .
+
+:indentLevel a owl:DatatypeProperty ;
+    rdfs:label "indentLevel" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:integer .
+
+:indicator a owl:DatatypeProperty ;
+    rdfs:label "indicator" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:inputAmount a owl:DatatypeProperty ;
+    rdfs:label "inputAmount" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:double .
+
+:isChecked a owl:DatatypeProperty ;
+    rdfs:label "isChecked" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:integer .
+
+:issueDate a owl:DatatypeProperty ;
+    rdfs:label "issueDate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:date .
+
+:item a owl:DatatypeProperty ;
+    rdfs:label "item" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:landTransferArea a owl:DatatypeProperty ;
+    rdfs:label "landTransferArea" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:landTransferFee a owl:DatatypeProperty ;
+    rdfs:label "landTransferFee" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:lastYear a owl:DatatypeProperty ;
+    rdfs:label "lastYear" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:double .
+
+:lastYearText a owl:DatatypeProperty ;
+    rdfs:label "lastYearText" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:legalPerson a owl:DatatypeProperty ;
+    rdfs:label "legalPerson" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Fertilizerregistration>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:string .
+
+:levelNextWeek a owl:DatatypeProperty ;
+    rdfs:label "levelNextWeek" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:levelThisWeek a owl:DatatypeProperty ;
+    rdfs:label "levelThisWeek" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:licenseNo a owl:DatatypeProperty ;
+    rdfs:label "licenseNo" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputstore> ;
+    rdfs:range xsd:string .
+
+:locatedIn a owl:ObjectProperty ;
+    rdfs:label "locatedIn" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Administrativeregion> .
+
+:location a owl:DatatypeProperty ;
+    rdfs:label "location" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower> ;
+    rdfs:range xsd:string .
+
+:mainRegion a owl:DatatypeProperty ;
+    rdfs:label "mainRegion" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:metric a owl:DatatypeProperty ;
+    rdfs:label "metric" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:monitoredBy a owl:ObjectProperty ;
+    rdfs:label "monitoredBy" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Monitorstation> .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion>,
+        <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Commodity>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Enterprisereport>,
+        <https://w3id.org/lyg/ontology/Fertilizerregistration>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Pestoccurrence>,
+        <https://w3id.org/lyg/ontology/Reportvaluerecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord>,
+        <https://w3id.org/lyg/ontology/Sourcedocument>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:string .
+
+:nutrient a owl:DatatypeProperty ;
+    rdfs:label "nutrient" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizeruserecord> ;
+    rdfs:range xsd:string .
+
+:observedIn a owl:ObjectProperty ;
+    rdfs:label "observedIn" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Growercroprecord>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Administrativeregion> .
+
+:otherPrice a owl:DatatypeProperty ;
+    rdfs:label "otherPrice" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:otherSales a owl:DatatypeProperty ;
+    rdfs:label "otherSales" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:period a owl:DatatypeProperty ;
+    rdfs:label "period" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:periodEnd a owl:DatatypeProperty ;
+    rdfs:label "periodEnd" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:date .
+
+:periodStart a owl:DatatypeProperty ;
+    rdfs:label "periodStart" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:date .
+
+:pest a owl:DatatypeProperty ;
+    rdfs:label "pest" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Pestoccurrence> ;
+    rdfs:range xsd:string .
+
+:pestArea a owl:DatatypeProperty ;
+    rdfs:label "pestArea" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:pesticideStaff a owl:DatatypeProperty ;
+    rdfs:label "pesticideStaff" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:double .
+
+:phone a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Enterprisereport>,
+        <https://w3id.org/lyg/ontology/Fertilizerregistration>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:string .
+
+:plantingMode a owl:DatatypeProperty ;
+    rdfs:label "plantingMode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:platformId a owl:DatatypeProperty ;
+    rdfs:label "platformId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:postcode a owl:DatatypeProperty ;
+    rdfs:label "postcode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:prodAddress a owl:DatatypeProperty ;
+    rdfs:label "prodAddress" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:produceType a owl:DatatypeProperty ;
+    rdfs:label "produceType" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:string .
+
+:regCapital a owl:DatatypeProperty ;
+    rdfs:label "regCapital" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:date .
+
+:region a owl:DatatypeProperty ;
+    rdfs:label "region" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord> ;
+    rdfs:range xsd:string .
+
+:regionName a owl:DatatypeProperty ;
+    rdfs:label "regionName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion> ;
+    rdfs:range xsd:string .
+
+:remark a owl:DatatypeProperty ;
+    rdfs:label "remark" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Densityrecord>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:reportDate a owl:DatatypeProperty ;
+    rdfs:label "reportDate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:date .
+
+:reportName a owl:DatatypeProperty ;
+    rdfs:label "reportName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:reportNo a owl:DatatypeProperty ;
+    rdfs:label "reportNo" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:string .
+
+:reportedBy a owl:ObjectProperty ;
+    rdfs:label "reportedBy" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range <https://w3id.org/lyg/ontology/Agriinputenterprise> .
+
+:reserveGrain a owl:DatatypeProperty ;
+    rdfs:label "reserveGrain" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:reservePrice a owl:DatatypeProperty ;
+    rdfs:label "reservePrice" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:seedPrice a owl:DatatypeProperty ;
+    rdfs:label "seedPrice" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:seedUse a owl:DatatypeProperty ;
+    rdfs:label "seedUse" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:seedlingClass1 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass1" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:double .
+
+:seedlingClass2 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass2" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:double .
+
+:seedlingClass3 a owl:DatatypeProperty ;
+    rdfs:label "seedlingClass3" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:double .
+
+:seqNo a owl:DatatypeProperty ;
+    rdfs:label "seqNo" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:sheetName a owl:DatatypeProperty ;
+    rdfs:label "sheetName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:string .
+
+:soilMoisture a owl:DatatypeProperty ;
+    rdfs:label "soilMoisture" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:sowArea a owl:DatatypeProperty ;
+    rdfs:label "sowArea" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:double .
+
+:sowDate a owl:DatatypeProperty ;
+    rdfs:label "sowDate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject> ;
+    rdfs:range xsd:string .
+
+:staffCount a owl:DatatypeProperty ;
+    rdfs:label "staffCount" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport> ;
+    rdfs:range xsd:double .
+
+:statDate a owl:DatatypeProperty ;
+    rdfs:label "statDate" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Reportvaluerecord> ;
+    rdfs:range xsd:date .
+
+:stationAddr a owl:DatatypeProperty ;
+    rdfs:label "stationAddr" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:stationCode a owl:DatatypeProperty ;
+    rdfs:label "stationCode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:stationName a owl:DatatypeProperty ;
+    rdfs:label "stationName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Monitorstation>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:stdCode a owl:DatatypeProperty ;
+    rdfs:label "stdCode" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:subjectCnt a owl:DatatypeProperty ;
+    rdfs:label "subjectCnt" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion> ;
+    rdfs:range xsd:integer .
+
+:subjectId a owl:DatatypeProperty ;
+    rdfs:label "subjectId" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:integer .
+
+:subjectName a owl:DatatypeProperty ;
+    rdfs:label "subjectName" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:subjectType a owl:DatatypeProperty ;
+    rdfs:label "subjectType" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:string .
+
+:task a owl:DatatypeProperty ;
+    rdfs:label "task" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Yieldproject> ;
+    rdfs:range xsd:string .
+
+:totalArea a owl:DatatypeProperty ;
+    rdfs:label "totalArea" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Biggrower>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:double .
+
+:totalYield a owl:DatatypeProperty ;
+    rdfs:label "totalYield" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household> ;
+    rdfs:range xsd:double .
+
+:town a owl:DatatypeProperty ;
+    rdfs:label "town" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion>,
+        <https://w3id.org/lyg/ontology/Agriinputstore>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:string .
+
+:trend a owl:DatatypeProperty ;
+    rdfs:label "trend" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:validUntil a owl:DatatypeProperty ;
+    rdfs:label "validUntil" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Fertilizerregistration> ;
+    rdfs:range xsd:string .
+
+:value a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Disasterevent>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord>,
+        <https://w3id.org/lyg/ontology/Soilmoisturerecord> ;
+    rdfs:range xsd:string .
+
+:valueNum a owl:DatatypeProperty ;
+    rdfs:label "valueNum" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:valueText a owl:DatatypeProperty ;
+    rdfs:label "valueText" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Subjectindicatorrecord> ;
+    rdfs:range xsd:string .
+
+:village a owl:DatatypeProperty ;
+    rdfs:label "village" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Administrativeregion>,
+        <https://w3id.org/lyg/ontology/Cropsubject>,
+        <https://w3id.org/lyg/ontology/Household>,
+        <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:string .
+
+:website a owl:DatatypeProperty ;
+    rdfs:label "website" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Agriinputenterprise> ;
+    rdfs:range xsd:string .
+
+:year a owl:DatatypeProperty ;
+    rdfs:label "year" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Enterprisereport>,
+        <https://w3id.org/lyg/ontology/Fertilizeruserecord> ;
+    rdfs:range xsd:string .
+
+:yield a owl:DatatypeProperty ;
+    rdfs:label "yield" ;
+    rdfs:domain <https://w3id.org/lyg/ontology/Householdcroprecord> ;
+    rdfs:range xsd:double .
+

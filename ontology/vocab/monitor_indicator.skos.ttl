@@ -1,0 +1,18 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix monitor: <https://w3id.org/lyg/vocab/monitor-indicator/> .
+
+monitor:scheme a skos:ConceptScheme, owl:Ontology ; skos:prefLabel "农情监测指标词表"@zh ; dct:created "2026-12-25"^^xsd:date .
+monitor:sown-area a skos:Concept ; skos:prefLabel "播种面积"@zh ; skos:altLabel "种植面积"@zh ; skos:inScheme monitor:scheme .
+monitor:yield a skos:Concept ; skos:prefLabel "产量"@zh ; skos:altLabel "总产量"@zh ; skos:inScheme monitor:scheme .
+monitor:yield-per-mu a skos:Concept ; skos:prefLabel "亩均单产"@zh ; skos:altLabel "单产"@zh ; skos:inScheme monitor:scheme .
+monitor:cost-per-mu a skos:Concept ; skos:prefLabel "亩均成本"@zh ; skos:inScheme monitor:scheme .
+monitor:density a skos:Concept ; skos:prefLabel "种植密度"@zh ; skos:inScheme monitor:scheme .
+monitor:soil-moisture a skos:Concept ; skos:prefLabel "土壤相对含水量"@zh ; skos:altLabel "墒情"@zh ; skos:inScheme monitor:scheme .
+monitor:disaster-affected a skos:Concept ; skos:prefLabel "受灾面积"@zh ; skos:inScheme monitor:scheme .
+monitor:disaster-damaged a skos:Concept ; skos:prefLabel "成灾面积"@zh ; skos:inScheme monitor:scheme .
+monitor:disaster-lost a skos:Concept ; skos:prefLabel "绝收面积"@zh ; skos:inScheme monitor:scheme .
+monitor:pest-area a skos:Concept ; skos:prefLabel "病虫发生面积"@zh ; skos:inScheme monitor:scheme .
+monitor:fertilizer-use a skos:Concept ; skos:prefLabel "肥料施用量"@zh ; skos:inScheme monitor:scheme .

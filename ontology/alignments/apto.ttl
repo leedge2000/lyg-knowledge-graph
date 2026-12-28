@@ -1,0 +1,31 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-econ: <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg: <https://w3id.org/lyg/ontology#> .
+
+<https://w3id.org/lyg/alignments/apto>
+    a owl:Ontology ;
+    rdfs:label "APTO 商品分类对齐"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+<https://w3id.org/lyg/vocab/commodity/wheat> skos:exactMatch <https://w3id.org/APTO/PT0534> .
+<https://w3id.org/lyg/vocab/commodity/maize> skos:exactMatch <https://w3id.org/APTO/PT0422> .
+<https://w3id.org/lyg/vocab/commodity/rice-paddy> skos:exactMatch <https://w3id.org/APTO/PT0553> .
+<https://w3id.org/lyg/vocab/commodity/barley> skos:exactMatch <https://w3id.org/APTO/PT0532> .
+<https://w3id.org/lyg/vocab/commodity/sorghum> skos:exactMatch <https://w3id.org/APTO/PT0231> .
+<https://w3id.org/lyg/vocab/commodity/millet> skos:exactMatch <https://w3id.org/APTO/PT0497> .
+<https://w3id.org/lyg/vocab/commodity/soybean> skos:exactMatch <https://w3id.org/APTO/PT0435> .
+<https://w3id.org/lyg/vocab/commodity/rapeseed> skos:exactMatch <https://w3id.org/APTO/PT0462> .
+<https://w3id.org/lyg/vocab/commodity/sunflower-seed> skos:exactMatch <https://w3id.org/APTO/PT0463> .
+<https://w3id.org/lyg/vocab/commodity/cottonseed> skos:exactMatch <https://w3id.org/APTO/PT0460> .
+<https://w3id.org/lyg/vocab/commodity/soybean-oil> skos:exactMatch <https://w3id.org/APTO/PT0452> .
+<https://w3id.org/lyg/vocab/commodity/flour> skos:exactMatch <https://w3id.org/APTO/PT0468> .
+<https://w3id.org/lyg/vocab/commodity/starch> skos:exactMatch <https://w3id.org/APTO/PT0581> .
+<https://w3id.org/lyg/vocab/commodity/soybean-meal> skos:exactMatch <https://w3id.org/APTO/PT0073> .
+
+# 映射依据：
+# - 英文标签匹配

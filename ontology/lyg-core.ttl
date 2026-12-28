@@ -1,0 +1,194 @@
+@prefix lyg:  <https://w3id.org/lyg/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://w3id.org/lyg/ontology>
+    a owl:Ontology ;
+    rdfs:label "粮油产业多维知识图谱 顶层本体"@zh , "Grain and Oil Industry Knowledge Graph - Core Ontology"@en ;
+    rdfs:comment "顶层通用模型，定义四大子域共用的主体、地域、品种、时间、单位与数量结构。"@zh ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-19"^^xsd:date ;
+    owl:imports <https://w3id.org/lyg/ontology/policy> , <https://w3id.org/lyg/ontology/econ> ,
+        <https://w3id.org/lyg/ontology/yearbook> , <https://w3id.org/lyg/ontology/global> .
+
+# ── 顶层类 ──────────────────────────────────────────────────────────────────
+
+lyg:Organization
+    a owl:Class ;
+    rdfs:label "组织机构"@zh ;
+    rdfs:comment "企业、行业协会、政府机构、研究机构等。作为溯源代理的子类。"@zh ;
+    rdfs:subClassOf prov:Agent .
+
+lyg:Person
+    a owl:Class ;
+    rdfs:label "人员"@zh ;
+    rdfs:comment "仅在有公开信息来源时建模，用于记录政策发布人、企业负责人等。"@zh ;
+    rdfs:subClassOf prov:Agent .
+
+lyg:Region
+    a owl:Class ;
+    rdfs:label "地理区域"@zh ;
+    rdfs:comment "国家、省、市、产区。编码采用 ISO 3166 与 GB/T 2260。"@zh .
+
+lyg:Commodity
+    a owl:Class ;
+    rdfs:label "粮油品种"@zh ;
+    rdfs:comment "粮油作物及其加工品。具体概念实例由受控词表 lyg-vocab:commodity 提供。"@zh .
+
+lyg:TimePeriod
+    a owl:Class ;
+    rdfs:label "时间区间"@zh ;
+    rdfs:comment "业务时间区间，含起点、终点与粒度。年度、季度、月度、日频。"@zh ;
+    rdfs:subClassOf time:ProperInterval .
+
+lyg:UnitOfMeasure
+    a owl:Class ;
+    rdfs:label "计量单位"@zh ;
+    rdfs:comment "万吨、元每吨、公顷、蒲式耳等。保留换算到基准单位的系数。"@zh .
+
+lyg:Quantity
+    a owl:Class ;
+    rdfs:label "数量"@zh ;
+    rdfs:comment "带单位的数值对象。独立成类以避免数值与单位分离后单位丢失。"@zh .
+
+lyg:Document
+    a owl:Class ;
+    rdfs:label "源文档"@zh ;
+    rdfs:comment "任何可溯源的原始材料：政策文件、年鉴页面、公报、情报报道。"@zh .
+
+# ── 双时间轴属性 ────────────────────────────────────────────────────────────
+
+lyg:valid_from
+    a owl:DatatypeProperty ;
+    rdfs:label "业务生效时间"@zh ;
+    rdfs:comment "事实在业务世界中开始成立的时间。"@zh ;
+    rdfs:range xsd:dateTime .
+
+lyg:valid_until
+    a owl:DatatypeProperty ;
+    rdfs:label "业务失效时间"@zh ;
+    rdfs:comment "事实在业务世界中不再成立的时间。为空表示仍然有效。"@zh ;
+    rdfs:range xsd:dateTime .
+
+lyg:recorded_at
+    a owl:DatatypeProperty ;
+    rdfs:label "记录时间"@zh ;
+    rdfs:comment "该事实被系统写入的时间，用于按记录时点回溯查询。"@zh ;
+    rdfs:range xsd:dateTime .
+
+lyg:superseded_at
+    a owl:DatatypeProperty ;
+    rdfs:label "被取代时间"@zh ;
+    rdfs:comment "该版本被新版本取代的系统时间。旧版本保留，不做物理删除。"@zh ;
+    rdfs:range xsd:dateTime .
+
+lyg:version
+    a owl:DatatypeProperty ;
+    rdfs:label "版本号"@zh ;
+    rdfs:comment "同一业务主体的版本序号，每次修订递增。"@zh ;
+    rdfs:range xsd:integer .
+
+# ── 通用属性 ────────────────────────────────────────────────────────────────
+
+lyg:pref_label
+    a owl:DatatypeProperty ;
+    rdfs:label "首选名称"@zh ;
+    rdfs:range xsd:string .
+
+lyg:alt_label
+    a owl:DatatypeProperty ;
+    rdfs:label "别名"@zh ;
+    rdfs:comment "同一实体的其他表述，如品种异名、地区旧称。"@zh ;
+    rdfs:range xsd:string .
+
+lyg:external_code
+    a owl:DatatypeProperty ;
+    rdfs:label "外部编码"@zh ;
+    rdfs:comment "来自权威体系的业务主键，如 GB/T 2260 行政区划码、ISO 3166 国家码。"@zh ;
+    rdfs:range xsd:string .
+
+lyg:defined_by
+    a owl:ObjectProperty ;
+    rdfs:label "定义来源"@zh ;
+    rdfs:comment "该实体所依据的权威来源文档。"@zh ;
+    rdfs:range lyg:Document .
+
+lyg:source_quote
+    a owl:DatatypeProperty ;
+    rdfs:label "原文引用"@zh ;
+    rdfs:comment "支撑该事实的原文片段，用于回指与核验。"@zh ;
+    rdfs:range xsd:string .
+
+lyg:confidence
+    a owl:DatatypeProperty ;
+    rdfs:label "置信度"@zh ;
+    rdfs:range xsd:decimal .
+
+# ── 地域与机构关系 ──────────────────────────────────────────────────────────
+
+lyg:located_in
+    a owl:ObjectProperty ;
+    rdfs:label "位于"@zh ;
+    rdfs:domain lyg:Organization , lyg:Region ;
+    rdfs:range lyg:Region .
+
+lyg:part_of
+    a owl:ObjectProperty ;
+    rdfs:label "隶属于"@zh ;
+    rdfs:comment "用于地区层级（市属于省）与机构层级（下属单位属于上级机关）。"@zh ;
+    rdfs:domain lyg:Region , lyg:Organization ;
+    rdfs:range lyg:Region , lyg:Organization .
+
+lyg:about_commodity
+    a owl:ObjectProperty ;
+    rdfs:label "涉及品种"@zh ;
+    rdfs:range lyg:Commodity .
+
+lyg:uses_unit
+    a owl:ObjectProperty ;
+    rdfs:label "使用单位"@zh ;
+    rdfs:range lyg:UnitOfMeasure .
+
+# ── 数量结构 ────────────────────────────────────────────────────────────────
+
+lyg:numeric_value
+    a owl:DatatypeProperty ;
+    rdfs:label "数值"@zh ;
+    rdfs:domain lyg:Quantity ;
+    rdfs:range xsd:decimal .
+
+lyg:unit
+    a owl:ObjectProperty ;
+    rdfs:label "单位"@zh ;
+    rdfs:domain lyg:Quantity ;
+    rdfs:range lyg:UnitOfMeasure .
+
+lyg:qualifier
+    a owl:DatatypeProperty ;
+    rdfs:label "限定说明"@zh ;
+    rdfs:comment "如“初估”“终估”“含税价”等对数值语义的补充说明。"@zh ;
+    rdfs:domain lyg:Quantity ;
+    rdfs:range xsd:string .
+
+lyg:conversion_to_base
+    a owl:DatatypeProperty ;
+    rdfs:label "基准单位换算系数"@zh ;
+    rdfs:domain lyg:UnitOfMeasure ;
+    rdfs:range xsd:decimal .
+
+# ── 外部对齐 ────────────────────────────────────────────────────────────────
+
+lyg:aligned_with
+    a owl:ObjectProperty ;
+    rdfs:label "对齐外部概念"@zh ;
+    rdfs:comment "指向 AGROVOC、FoodOn、APTO 等外部本体中的对应概念。等价关系另用 skos:exactMatch 表达。"@zh .
+
+lyg:deprecated_replaced_by
+    a owl:ObjectProperty ;
+    rdfs:label "废弃后由替代"@zh ;
+    rdfs:comment "概念废弃时保留 URI 并指向替代概念，避免历史数据断链。"@zh .

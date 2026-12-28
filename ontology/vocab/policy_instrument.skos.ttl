@@ -1,0 +1,160 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-ctype: <https://w3id.org/lyg/vocab/clause_type/> .
+@prefix lyg-inst:  <https://w3id.org/lyg/vocab/instrument/> .
+
+lyg-vocab:policy_instrument
+    a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "政策工具与条款类型词表"@zh , "Policy Instrument Vocabulary"@en ;
+    rdfs:comment "约束政策条款的工具类型与义务类型，供 SHACL 与抽取结果的枚举校验共用。"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# ── 条款类型 ────────────────────────────────────────────────────────────────
+
+lyg-ctype:prohibition
+    a skos:Concept ;
+    skos:prefLabel "禁止"@zh , "prohibition"@en ;
+    skos:inScheme lyg-vocab:policy_instrument ;
+    skos:topConceptOf lyg-vocab:policy_instrument .
+
+lyg-ctype:requirement
+    a skos:Concept ;
+    skos:prefLabel "要求"@zh , "requirement"@en ;
+    skos:altLabel "应当"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-ctype:encouragement
+    a skos:Concept ;
+    skos:prefLabel "鼓励"@zh , "encouragement"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-ctype:authorization
+    a skos:Concept ;
+    skos:prefLabel "授权"@zh , "authorization"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-ctype:definition
+    a skos:Concept ;
+    skos:prefLabel "定义"@zh , "definition"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+# ── 政策工具 ────────────────────────────────────────────────────────────────
+
+lyg-inst:strategic-reserve
+    a skos:Concept ;
+    skos:prefLabel "收储"@zh , "strategic purchase"@en ;
+    skos:altLabel "国家收储"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:rotation
+    a skos:Concept ;
+    skos:prefLabel "轮换"@zh , "reserve rotation"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:subsidy
+    a skos:Concept ;
+    skos:prefLabel "补贴"@zh , "subsidy"@en ;
+    skos:altLabel "生产补贴"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:tariff-quota
+    a skos:Concept ;
+    skos:prefLabel "关税配额"@zh , "tariff quota"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:tariff
+    a skos:Concept ;
+    skos:prefLabel "关税"@zh , "tariff"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:quota
+    a skos:Concept ;
+    skos:prefLabel "配额"@zh , "quota"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:license
+    a skos:Concept ;
+    skos:prefLabel "许可证"@zh , "license"@en ;
+    skos:altLabel "进口许可"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:import-ban
+    a skos:Concept ;
+    skos:prefLabel "进口禁令"@zh , "import ban"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:export-ban
+    a skos:Concept ;
+    skos:prefLabel "出口禁令"@zh , "export ban"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:standard
+    a skos:Concept ;
+    skos:prefLabel "标准"@zh , "standard"@en ;
+    skos:altLabel "质量标准"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:inspection
+    a skos:Concept ;
+    skos:prefLabel "检验检疫"@zh , "inspection and quarantine"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:credit
+    a skos:Concept ;
+    skos:prefLabel "信贷支持"@zh , "credit support"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:market-intervention
+    a skos:Concept ;
+    skos:prefLabel "市场调控"@zh , "market intervention"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:warehouse-receipt
+    a skos:Concept ;
+    skos:prefLabel "仓单管理"@zh , "warehouse receipt"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:traceability
+    a skos:Concept ;
+    skos:prefLabel "追溯管理"@zh , "traceability"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:penalty
+    a skos:Concept ;
+    skos:prefLabel "行政处罚"@zh , "administrative penalty"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+lyg-inst:macro-control
+    a skos:Concept ;
+    skos:prefLabel "宏观调控"@zh , "macro-control"@en ;
+    skos:altLabel "市场调控"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:law-enforcement
+    a skos:Concept ;
+    skos:prefLabel "执法监管"@zh , "law enforcement"@en ;
+    skos:altLabel "监督检查"@zh ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:record-keeping
+    a skos:Concept ;
+    skos:prefLabel "台账管理"@zh , "record keeping"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:credit-rating
+    a skos:Concept ;
+    skos:prefLabel "信用监管"@zh , "credit supervision"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:filing
+    a skos:Concept ;
+    skos:prefLabel "备案管理"@zh , "filing"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .
+
+lyg-inst:information-reporting
+    a skos:Concept ;
+    skos:prefLabel "信息报送"@zh , "information reporting"@en ;
+    skos:inScheme lyg-vocab:policy_instrument .

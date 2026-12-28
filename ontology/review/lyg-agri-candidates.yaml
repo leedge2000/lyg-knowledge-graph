@@ -1,0 +1,3511 @@
+uri: https://w3id.org/lyg/ontology/agri#
+name: ChongqingAgriMonitoring
+version: '1.0'
+classes:
+- name: CropSubject
+  uri: https://w3id.org/lyg/ontology/agri#CropSubject
+  label: CropSubject
+  comment: Class representing cropsubject entities
+  properties:
+  - name
+  - file_id
+  - crop_group
+  - county
+  - town
+  - village
+  - subject_name
+  - credit_code
+  - legal_person
+  - phone
+  - subject_type
+  - crop_type
+  - land_transfer_area
+  - land_transfer_fee
+  - sow_area
+  - sow_date
+  - planting_mode
+  - seed_use
+  - seed_price
+  - seedling_class1
+  - seedling_class2
+  - seedling_class3
+  - density
+  - soil_moisture
+  - cost_per_mu
+  - disaster_affected
+  - disaster_damaged
+  - disaster_lost
+  - pest_area
+  - harvest_date
+  - total_yield
+  - reserve_grain
+  - reserve_price
+  - other_sales
+  - other_price
+  entity_count: 6
+  metadata:
+    inferred_from: CropSubject
+    inferred_count: 6
+  '@type': owl:Class
+  review:
+    label_zh: 粮油规模种植主体
+    confidence: 0.98
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - dim_subject
+    - fact_subject_indicator
+- name: SourceDocument
+  uri: https://w3id.org/lyg/ontology/agri#SourceDocument
+  label: SourceDocument
+  comment: Class representing sourcedocument entities
+  properties:
+  - name
+  - file_id
+  entity_count: 22
+  metadata:
+    inferred_from: SourceDocument
+    inferred_count: 22
+  '@type': owl:Class
+  review:
+    label_zh: 原始数据文件
+    confidence: 0.99
+    suggested_parent: null
+    reuse_suggestion: lyg:Document
+    source_tables:
+    - dim_file
+- name: AdministrativeRegion
+  uri: https://w3id.org/lyg/ontology/agri#AdministrativeRegion
+  label: AdministrativeRegion
+  comment: Class representing administrativeregion entities
+  properties:
+  - name
+  - region_name
+  entity_count: 16
+  metadata:
+    inferred_from: AdministrativeRegion
+    inferred_count: 16
+  '@type': owl:Class
+  review:
+    label_zh: 行政区域
+    confidence: 0.96
+    suggested_parent: null
+    reuse_suggestion: lyg:Region
+    source_tables:
+    - dim_geo
+- name: Commodity
+  uri: https://w3id.org/lyg/ontology/agri#Commodity
+  label: Commodity
+  comment: Class representing commodity entities
+  properties:
+  - name
+  - commodity_name
+  entity_count: 7
+  metadata:
+    inferred_from: Commodity
+    inferred_count: 7
+  '@type': owl:Class
+  review:
+    label_zh: 粮油作物
+    confidence: 0.95
+    suggested_parent: null
+    reuse_suggestion: lyg:Commodity
+    source_tables:
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_pest_weekly
+- name: Household
+  uri: https://w3id.org/lyg/ontology/agri#Household
+  label: Household
+  comment: Class representing household entities
+  properties:
+  - name
+  - file_id
+  - county
+  - town
+  - village
+  - household_name
+  - credit_code
+  - legal_person
+  - phone
+  - subject_type
+  - total_area
+  - total_yield
+  entity_count: 10
+  metadata:
+    inferred_from: Household
+    inferred_count: 10
+  '@type': owl:Class
+  review:
+    label_zh: 农情监测户
+    confidence: 0.98
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - dim_household
+    - fact_household_crop
+- name: BigGrower
+  uri: https://w3id.org/lyg/ontology/agri#BigGrower
+  label: BigGrower
+  comment: Class representing biggrower entities
+  properties:
+  - name
+  - file_id
+  - seq_no
+  - county
+  - grower_type
+  - grower_name
+  - location
+  - id_card
+  - phone
+  - total_area
+  entity_count: 8
+  metadata:
+    inferred_from: BigGrower
+    inferred_count: 8
+  '@type': owl:Class
+  review:
+    label_zh: 种粮大户
+    confidence: 0.98
+    suggested_parent: CropSubject
+    reuse_suggestion: null
+    source_tables:
+    - dim_big_grower
+    - fact_big_grower_crop
+- name: AgriInputEnterprise
+  uri: https://w3id.org/lyg/ontology/agri#AgriInputEnterprise
+  label: AgriInputEnterprise
+  comment: Class representing agriinputenterprise entities
+  properties:
+  - name
+  - file_id
+  - ent_id
+  - county
+  - address
+  - postcode
+  - phone
+  - fax
+  - contact
+  - ent_type
+  - website
+  - platform_id
+  entity_count: 6
+  metadata:
+    inferred_from: AgriInputEnterprise
+    inferred_count: 6
+  '@type': owl:Class
+  review:
+    label_zh: 农资生产企业
+    confidence: 0.97
+    suggested_parent: lyg:Organization
+    reuse_suggestion: null
+    source_tables:
+    - dim_pesticide_enterprise
+    - fact_pesticide_monthly
+- name: SoilMoistureRecord
+  uri: https://w3id.org/lyg/ontology/agri#SoilMoistureRecord
+  label: SoilMoistureRecord
+  comment: Class representing soilmoisturerecord entities
+  properties:
+  - name
+  - file_id
+  - period
+  - eco_zone1
+  - eco_zone2
+  - county
+  - station_code
+  - station_name
+  - station_addr
+  - depth
+  - metric
+  - value
+  - status
+  - trend
+  entity_count: 5
+  metadata:
+    inferred_from: SoilMoistureRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 土壤墒情记录
+    confidence: 0.95
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_soil_moisture
+- name: ReportValueRecord
+  uri: https://w3id.org/lyg/ontology/agri#ReportValueRecord
+  label: ReportValueRecord
+  comment: Class representing reportvaluerecord entities
+  properties:
+  - name
+  - file_id
+  - category_code
+  - report_no
+  - report_name
+  - stat_date
+  - indicator
+  - indent_level
+  - actual
+  - last_year
+  - diff
+  - actual_text
+  - last_year_text
+  - diff_text
+  entity_count: 5
+  metadata:
+    inferred_from: ReportValueRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 农情报表指标记录
+    confidence: 0.94
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_report_value
+- name: DisasterEvent
+  uri: https://w3id.org/lyg/ontology/agri#DisasterEvent
+  label: DisasterEvent
+  comment: Class representing disasterevent entities
+  properties:
+  - name
+  - file_id
+  - sheet_name
+  - period
+  - region
+  - crop
+  - disaster
+  - metric
+  - value
+  entity_count: 5
+  metadata:
+    inferred_from: DisasterEvent
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 农业灾害期次
+    confidence: 0.88
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - fact_disaster_summary
+- name: PestOccurrence
+  uri: https://w3id.org/lyg/ontology/agri#PestOccurrence
+  label: PestOccurrence
+  comment: Class representing pestoccurrence entities
+  properties:
+  - name
+  - file_id
+  - crop
+  - period_start
+  - period_end
+  - pest
+  - level_this_week
+  - level_next_week
+  - area_current
+  - area_current_yoy
+  - area_new
+  - area_cum
+  - area_cum_yoy
+  - area_need_control
+  - area_need_control_yoy
+  - area_controlled_week
+  - area_controlled_cum
+  - control_effect
+  - area_still_need
+  - density_index
+  - density_avg
+  - density_max
+  - main_region
+  entity_count: 5
+  metadata:
+    inferred_from: PestOccurrence
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 病虫发生周报
+    confidence: 0.95
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - fact_pest_weekly
+- name: AgriInputStore
+  uri: https://w3id.org/lyg/ontology/agri#AgriInputStore
+  label: AgriInputStore
+  comment: Class representing agriinputstore entities
+  properties:
+  - name
+  - file_id
+  - credit_code
+  - address
+  - contact
+  - phone
+  - license_no
+  - county
+  - town
+  - extra_json
+  entity_count: 5
+  metadata:
+    inferred_from: AgriInputStore
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 农资经营门店
+    confidence: 0.98
+    suggested_parent: lyg:Organization
+    reuse_suggestion: null
+    source_tables:
+    - fact_pesticide_store
+- name: EnterpriseReport
+  uri: https://w3id.org/lyg/ontology/agri#EnterpriseReport
+  label: EnterpriseReport
+  comment: Class representing enterprisereport entities
+  properties:
+  - name
+  - file_id
+  - year
+  - enterprise
+  - address
+  - contact
+  - phone
+  - ent_nature
+  - produce_type
+  - reg_capital
+  - input_amount
+  - staff_count
+  - pesticide_staff
+  - report_date
+  entity_count: 5
+  metadata:
+    inferred_from: EnterpriseReport
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 农资企业填报记录
+    confidence: 0.91
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_pesticide_monthly
+- name: FertilizerRegistration
+  uri: https://w3id.org/lyg/ontology/agri#FertilizerRegistration
+  label: FertilizerRegistration
+  comment: Class representing fertilizerregistration entities
+  properties:
+  - name
+  - file_id
+  - handle_status
+  - cert_no
+  - issue_date
+  - valid_until
+  - composition
+  - std_code
+  - company
+  - legal_person
+  - prod_address
+  - phone
+  entity_count: 5
+  metadata:
+    inferred_from: FertilizerRegistration
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 肥料登记记录
+    confidence: 0.97
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - fact_fertilizer_reg
+- name: FertilizerUseRecord
+  uri: https://w3id.org/lyg/ontology/agri#FertilizerUseRecord
+  label: FertilizerUseRecord
+  comment: Class representing fertilizeruserecord entities
+  properties:
+  - name
+  - file_id
+  - year
+  - region
+  - period
+  - nutrient
+  - crop
+  - value
+  entity_count: 5
+  metadata:
+    inferred_from: FertilizerUseRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 施肥监测记录
+    confidence: 0.91
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_fertilizer_use
+- name: DensityRecord
+  uri: https://w3id.org/lyg/ontology/agri#DensityRecord
+  label: DensityRecord
+  comment: Class representing densityrecord entities
+  properties:
+  - name
+  - file_id
+  - crop
+  - density_2025
+  - density_2026
+  - change_value
+  - change_rate
+  - remark
+  entity_count: 3
+  metadata:
+    inferred_from: DensityRecord
+    inferred_count: 3
+  '@type': owl:Class
+  review:
+    label_zh: 种植密度记录
+    confidence: 0.94
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_density
+- name: YieldProject
+  uri: https://w3id.org/lyg/ontology/agri#YieldProject
+  label: YieldProject
+  comment: Class representing yieldproject entities
+  properties:
+  - name
+  - file_id
+  - county
+  - task
+  - amount
+  - sheet_name
+  entity_count: 5
+  metadata:
+    inferred_from: YieldProject
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 单产提升项目
+    confidence: 0.98
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - fact_yield_project
+- name: SubjectIndicatorRecord
+  uri: https://w3id.org/lyg/ontology/agri#SubjectIndicatorRecord
+  label: SubjectIndicatorRecord
+  comment: Class representing subjectindicatorrecord entities
+  properties:
+  - name
+  - file_id
+  - subject_id
+  - subject_name
+  - crop_group
+  - seq_no
+  - indicator
+  - item
+  - unit
+  - value_text
+  - value_num
+  - is_checked
+  - remark
+  entity_count: 5
+  metadata:
+    inferred_from: SubjectIndicatorRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 规模主体监测指标记录
+    confidence: 0.94
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_subject_indicator
+- name: HouseholdCropRecord
+  uri: https://w3id.org/lyg/ontology/agri#HouseholdCropRecord
+  label: HouseholdCropRecord
+  comment: Class representing householdcroprecord entities
+  properties:
+  - name
+  - file_id
+  - household_id
+  - county
+  - town
+  - village
+  - household_name
+  - crop
+  - area
+  - yield
+  entity_count: 5
+  metadata:
+    inferred_from: HouseholdCropRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 监测户作物记录
+    confidence: 0.95
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_household_crop
+- name: GrowerCropRecord
+  uri: https://w3id.org/lyg/ontology/agri#GrowerCropRecord
+  label: GrowerCropRecord
+  comment: Class representing growercroprecord entities
+  properties:
+  - name
+  - file_id
+  - grower_id
+  - county
+  - grower_name
+  - crop
+  - area
+  entity_count: 5
+  metadata:
+    inferred_from: GrowerCropRecord
+    inferred_count: 5
+  '@type': owl:Class
+  review:
+    label_zh: 种粮大户作物记录
+    confidence: 0.95
+    suggested_parent: lyg-econ:Observation
+    reuse_suggestion: null
+    source_tables:
+    - fact_big_grower_crop
+- name: MonitorStation
+  uri: https://w3id.org/lyg/ontology/agri#MonitorStation
+  label: MonitorStation
+  comment: Class representing monitorstation entities
+  properties:
+  - name
+  - station_code
+  - station_name
+  - station_addr
+  - county
+  entity_count: 2
+  metadata:
+    inferred_from: MonitorStation
+    inferred_count: 2
+  '@type': owl:Class
+  review:
+    label_zh: 土壤墒情监测站
+    confidence: 0.96
+    suggested_parent: null
+    reuse_suggestion: null
+    source_tables:
+    - fact_soil_moisture
+properties:
+- name: derivedFrom
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#derivedFrom
+  label: derivedFrom
+  comment: Object property representing derivedFrom relationships
+  domain:
+  - BigGrower
+  - HouseholdCropRecord
+  - CropSubject
+  - GrowerCropRecord
+  - SoilMoistureRecord
+  - FertilizerUseRecord
+  - FertilizerRegistration
+  - AgriInputEnterprise
+  - DensityRecord
+  - Household
+  - DisasterEvent
+  - AgriInputStore
+  - YieldProject
+  - SubjectIndicatorRecord
+  - PestOccurrence
+  - EnterpriseReport
+  - ReportValueRecord
+  range:
+  - SourceDocument
+  metadata:
+    inferred_from: derivedFrom
+    occurrence_count: 83
+  '@type': owl:ObjectProperty
+  review:
+    source_field: derivedFrom
+    source_tables:
+    - dim_big_grower
+    - dim_household
+    - dim_pesticide_enterprise
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_fertilizer_reg
+    - fact_fertilizer_use
+    - fact_household_crop
+    - fact_pest_weekly
+    - fact_pesticide_monthly
+    - fact_pesticide_store
+    - fact_report_value
+    - fact_soil_moisture
+    - fact_subject_indicator
+    - fact_yield_project
+    confidence: 0.96
+    reuse_suggestion: null
+    technical: false
+- name: locatedIn
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#locatedIn
+  label: locatedIn
+  comment: Object property representing locatedIn relationships
+  domain:
+  - BigGrower
+  - CropSubject
+  - MonitorStation
+  - AdministrativeRegion
+  - Household
+  - AgriInputStore
+  - YieldProject
+  range:
+  - AdministrativeRegion
+  metadata:
+    inferred_from: locatedIn
+    occurrence_count: 35
+  '@type': owl:ObjectProperty
+  review:
+    source_field: locatedIn
+    source_tables:
+    - dim_big_grower
+    - dim_geo
+    - dim_household
+    - dim_subject
+    - fact_pesticide_store
+    - fact_soil_moisture
+    - fact_yield_project
+    confidence: 0.96
+    reuse_suggestion: lyg:located_in
+    technical: false
+- name: aboutCommodity
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#aboutCommodity
+  label: aboutCommodity
+  comment: Object property representing aboutCommodity relationships
+  domain:
+  - HouseholdCropRecord
+  - CropSubject
+  - GrowerCropRecord
+  - DensityRecord
+  - DisasterEvent
+  - PestOccurrence
+  range:
+  - Commodity
+  metadata:
+    inferred_from: aboutCommodity
+    occurrence_count: 28
+  '@type': owl:ObjectProperty
+  review:
+    source_field: aboutCommodity
+    source_tables:
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_household_crop
+    - fact_pest_weekly
+    confidence: 0.96
+    reuse_suggestion: lyg:about_commodity
+    technical: false
+- name: observedIn
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#observedIn
+  label: observedIn
+  comment: Object property representing observedIn relationships
+  domain:
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  - SoilMoistureRecord
+  range:
+  - AdministrativeRegion
+  metadata:
+    inferred_from: observedIn
+    occurrence_count: 15
+  '@type': owl:ObjectProperty
+  review:
+    source_field: observedIn
+    source_tables:
+    - fact_big_grower_crop
+    - fact_household_crop
+    - fact_soil_moisture
+    confidence: 0.96
+    reuse_suggestion: lyg-econ:observed_in
+    technical: false
+- name: monitoredBy
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#monitoredBy
+  label: monitoredBy
+  comment: Object property representing monitoredBy relationships
+  domain:
+  - SoilMoistureRecord
+  range:
+  - MonitorStation
+  metadata:
+    inferred_from: monitoredBy
+    occurrence_count: 5
+  '@type': owl:ObjectProperty
+  review:
+    source_field: monitoredBy
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.96
+    reuse_suggestion: null
+    technical: false
+- name: belongsTo
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#belongsTo
+  label: belongsTo
+  comment: Object property representing belongsTo relationships
+  domain:
+  - HouseholdCropRecord
+  - SubjectIndicatorRecord
+  - GrowerCropRecord
+  range:
+  - BigGrower
+  - CropSubject
+  - Household
+  metadata:
+    inferred_from: belongsTo
+    occurrence_count: 15
+  '@type': owl:ObjectProperty
+  review:
+    source_field: belongsTo
+    source_tables:
+    - fact_big_grower_crop
+    - fact_household_crop
+    - fact_subject_indicator
+    confidence: 0.96
+    reuse_suggestion: null
+    technical: false
+- name: reportedBy
+  type: object
+  uri: https://w3id.org/lyg/ontology/agri#reportedBy
+  label: reportedBy
+  comment: Object property representing reportedBy relationships
+  domain:
+  - EnterpriseReport
+  range:
+  - AgriInputEnterprise
+  metadata:
+    inferred_from: reportedBy
+    occurrence_count: 5
+  '@type': owl:ObjectProperty
+  review:
+    source_field: reportedBy
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.96
+    reuse_suggestion: null
+    technical: false
+- name: name
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#name
+  label: name
+  comment: Data property for name
+  domain:
+  - CropSubject
+  - SourceDocument
+  - AdministrativeRegion
+  - Commodity
+  - Household
+  - BigGrower
+  - AgriInputEnterprise
+  - SoilMoistureRecord
+  - ReportValueRecord
+  - DisasterEvent
+  - PestOccurrence
+  - AgriInputStore
+  - EnterpriseReport
+  - FertilizerRegistration
+  - FertilizerUseRecord
+  - DensityRecord
+  - YieldProject
+  - SubjectIndicatorRecord
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  - MonitorStation
+  range: xsd:string
+  metadata:
+    inferred_from: name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: name
+    source_tables:
+    - dim_pesticide_enterprise
+    - fact_pesticide_store
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: fileId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#fileId
+  label: fileId
+  comment: Data property for file_id
+  domain:
+  - CropSubject
+  - SourceDocument
+  - Household
+  - BigGrower
+  - AgriInputEnterprise
+  - SoilMoistureRecord
+  - ReportValueRecord
+  - DisasterEvent
+  - PestOccurrence
+  - AgriInputStore
+  - EnterpriseReport
+  - FertilizerRegistration
+  - FertilizerUseRecord
+  - DensityRecord
+  - YieldProject
+  - SubjectIndicatorRecord
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: file_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: file_id
+    source_tables:
+    - dim_big_grower
+    - dim_file
+    - dim_household
+    - dim_pesticide_enterprise
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_fertilizer_reg
+    - fact_fertilizer_use
+    - fact_household_crop
+    - fact_pest_weekly
+    - fact_pesticide_monthly
+    - fact_pesticide_store
+    - fact_report_value
+    - fact_soil_moisture
+    - fact_subject_indicator
+    - fact_yield_project
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: cropGroup
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#cropGroup
+  label: cropGroup
+  comment: Data property for crop_group
+  domain:
+  - CropSubject
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: crop_group
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: crop_group
+    source_tables:
+    - dim_subject
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: county
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#county
+  label: county
+  comment: Data property for county
+  domain:
+  - CropSubject
+  - AdministrativeRegion
+  - Household
+  - BigGrower
+  - AgriInputEnterprise
+  - SoilMoistureRecord
+  - AgriInputStore
+  - YieldProject
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  - MonitorStation
+  range: xsd:string
+  metadata:
+    inferred_from: county
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: county
+    source_tables:
+    - dim_big_grower
+    - dim_geo
+    - dim_household
+    - dim_pesticide_enterprise
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_household_crop
+    - fact_pesticide_store
+    - fact_soil_moisture
+    - fact_yield_project
+    confidence: 0.914
+    reuse_suggestion: null
+    technical: false
+- name: town
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#town
+  label: town
+  comment: Data property for town
+  domain:
+  - CropSubject
+  - AdministrativeRegion
+  - Household
+  - AgriInputStore
+  - HouseholdCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: town
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: town
+    source_tables:
+    - dim_geo
+    - dim_household
+    - dim_subject
+    - fact_household_crop
+    - fact_pesticide_store
+    confidence: 0.91
+    reuse_suggestion: null
+    technical: false
+- name: village
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#village
+  label: village
+  comment: Data property for village
+  domain:
+  - CropSubject
+  - AdministrativeRegion
+  - Household
+  - HouseholdCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: village
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: village
+    source_tables:
+    - dim_geo
+    - dim_household
+    - dim_subject
+    - fact_household_crop
+    confidence: 0.908
+    reuse_suggestion: null
+    technical: false
+- name: subjectName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#subjectName
+  label: subjectName
+  comment: Data property for subject_name
+  domain:
+  - CropSubject
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: subject_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: subject_name
+    source_tables:
+    - dim_subject
+    - fact_subject_indicator
+    confidence: 0.828
+    reuse_suggestion: null
+    technical: false
+- name: creditCode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#creditCode
+  label: creditCode
+  comment: Data property for credit_code
+  domain:
+  - CropSubject
+  - Household
+  - AgriInputStore
+  range: xsd:string
+  metadata:
+    inferred_from: credit_code
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: credit_code
+    source_tables:
+    - dim_household
+    - dim_subject
+    - fact_pesticide_store
+    confidence: 0.798
+    reuse_suggestion: null
+    technical: false
+- name: legalPerson
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#legalPerson
+  label: legalPerson
+  comment: Data property for legal_person
+  domain:
+  - CropSubject
+  - Household
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: legal_person
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: legal_person
+    source_tables:
+    - dim_household
+    - dim_subject
+    - fact_fertilizer_reg
+    confidence: 0.852
+    reuse_suggestion: null
+    technical: false
+- name: phone
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#phone
+  label: phone
+  comment: Data property for phone
+  domain:
+  - CropSubject
+  - Household
+  - BigGrower
+  - AgriInputEnterprise
+  - AgriInputStore
+  - EnterpriseReport
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: phone
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: phone
+    source_tables:
+    - dim_big_grower
+    - dim_household
+    - dim_pesticide_enterprise
+    - dim_subject
+    - fact_fertilizer_reg
+    - fact_pesticide_monthly
+    - fact_pesticide_store
+    confidence: 0.91
+    reuse_suggestion: null
+    technical: false
+- name: subjectType
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#subjectType
+  label: subjectType
+  comment: Data property for subject_type
+  domain:
+  - CropSubject
+  - Household
+  range: xsd:string
+  metadata:
+    inferred_from: subject_type
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: subject_type
+    source_tables:
+    - dim_household
+    - dim_subject
+    confidence: 0.785
+    reuse_suggestion: null
+    technical: false
+- name: cropType
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#cropType
+  label: cropType
+  comment: Data property for crop_type
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: crop_type
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: crop_type
+    source_tables:
+    - dim_subject
+    confidence: 0.906
+    reuse_suggestion: null
+    technical: false
+- name: landTransferArea
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#landTransferArea
+  label: landTransferArea
+  comment: Data property for land_transfer_area
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: land_transfer_area
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: land_transfer_area
+    source_tables:
+    - dim_subject
+    confidence: 0.852
+    reuse_suggestion: null
+    technical: false
+- name: landTransferFee
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#landTransferFee
+  label: landTransferFee
+  comment: Data property for land_transfer_fee
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: land_transfer_fee
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: land_transfer_fee
+    source_tables:
+    - dim_subject
+    confidence: 0.83
+    reuse_suggestion: null
+    technical: false
+- name: sowArea
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#sowArea
+  label: sowArea
+  comment: Data property for sow_area
+  domain:
+  - CropSubject
+  range: xsd:double
+  metadata:
+    inferred_from: sow_area
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: sow_area
+    source_tables:
+    - dim_subject
+    confidence: 0.911
+    reuse_suggestion: null
+    technical: false
+- name: sowDate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#sowDate
+  label: sowDate
+  comment: Data property for sow_date
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: sow_date
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: sow_date
+    source_tables:
+    - dim_subject
+    confidence: 0.918
+    reuse_suggestion: null
+    technical: false
+- name: plantingMode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#plantingMode
+  label: plantingMode
+  comment: Data property for planting_mode
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: planting_mode
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: planting_mode
+    source_tables:
+    - dim_subject
+    confidence: 0.783
+    reuse_suggestion: null
+    technical: false
+- name: seedUse
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seedUse
+  label: seedUse
+  comment: Data property for seed_use
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: seed_use
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seed_use
+    source_tables:
+    - dim_subject
+    confidence: 0.897
+    reuse_suggestion: null
+    technical: false
+- name: seedPrice
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seedPrice
+  label: seedPrice
+  comment: Data property for seed_price
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: seed_price
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seed_price
+    source_tables:
+    - dim_subject
+    confidence: 0.882
+    reuse_suggestion: null
+    technical: false
+- name: seedlingClass1
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seedlingClass1
+  label: seedlingClass1
+  comment: Data property for seedling_class1
+  domain:
+  - CropSubject
+  range: xsd:double
+  metadata:
+    inferred_from: seedling_class1
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seedling_class1
+    source_tables:
+    - dim_subject
+    confidence: 0.857
+    reuse_suggestion: null
+    technical: false
+- name: seedlingClass2
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seedlingClass2
+  label: seedlingClass2
+  comment: Data property for seedling_class2
+  domain:
+  - CropSubject
+  range: xsd:double
+  metadata:
+    inferred_from: seedling_class2
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seedling_class2
+    source_tables:
+    - dim_subject
+    confidence: 0.864
+    reuse_suggestion: null
+    technical: false
+- name: seedlingClass3
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seedlingClass3
+  label: seedlingClass3
+  comment: Data property for seedling_class3
+  domain:
+  - CropSubject
+  range: xsd:double
+  metadata:
+    inferred_from: seedling_class3
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seedling_class3
+    source_tables:
+    - dim_subject
+    confidence: 0.852
+    reuse_suggestion: null
+    technical: false
+- name: density
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#density
+  label: density
+  comment: Data property for density
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: density
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density
+    source_tables:
+    - dim_subject
+    confidence: 0.884
+    reuse_suggestion: null
+    technical: false
+- name: soilMoisture
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#soilMoisture
+  label: soilMoisture
+  comment: Data property for soil_moisture
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: soil_moisture
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: soil_moisture
+    source_tables:
+    - dim_subject
+    confidence: 0.893
+    reuse_suggestion: null
+    technical: false
+- name: costPerMu
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#costPerMu
+  label: costPerMu
+  comment: Data property for cost_per_mu
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: cost_per_mu
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: cost_per_mu
+    source_tables:
+    - dim_subject
+    confidence: 0.886
+    reuse_suggestion: null
+    technical: false
+- name: disasterAffected
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#disasterAffected
+  label: disasterAffected
+  comment: Data property for disaster_affected
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: disaster_affected
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: disaster_affected
+    source_tables:
+    - dim_subject
+    confidence: 0.839
+    reuse_suggestion: null
+    technical: false
+- name: disasterDamaged
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#disasterDamaged
+  label: disasterDamaged
+  comment: Data property for disaster_damaged
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: disaster_damaged
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: disaster_damaged
+    source_tables:
+    - dim_subject
+    confidence: 0.823
+    reuse_suggestion: null
+    technical: false
+- name: disasterLost
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#disasterLost
+  label: disasterLost
+  comment: Data property for disaster_lost
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: disaster_lost
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: disaster_lost
+    source_tables:
+    - dim_subject
+    confidence: 0.823
+    reuse_suggestion: null
+    technical: false
+- name: pestArea
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#pestArea
+  label: pestArea
+  comment: Data property for pest_area
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: pest_area
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: pest_area
+    source_tables:
+    - dim_subject
+    confidence: 0.846
+    reuse_suggestion: null
+    technical: false
+- name: harvestDate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#harvestDate
+  label: harvestDate
+  comment: Data property for harvest_date
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: harvest_date
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: harvest_date
+    source_tables:
+    - dim_subject
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: totalYield
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#totalYield
+  label: totalYield
+  comment: Data property for total_yield
+  domain:
+  - CropSubject
+  - Household
+  range: xsd:double
+  metadata:
+    inferred_from: total_yield
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: total_yield
+    source_tables:
+    - dim_household
+    - dim_subject
+    confidence: 0.913
+    reuse_suggestion: null
+    technical: false
+- name: reserveGrain
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#reserveGrain
+  label: reserveGrain
+  comment: Data property for reserve_grain
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: reserve_grain
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: reserve_grain
+    source_tables:
+    - dim_subject
+    confidence: 0.769
+    reuse_suggestion: null
+    technical: false
+- name: reservePrice
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#reservePrice
+  label: reservePrice
+  comment: Data property for reserve_price
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: reserve_price
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: reserve_price
+    source_tables:
+    - dim_subject
+    confidence: 0.742
+    reuse_suggestion: null
+    technical: false
+- name: otherSales
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#otherSales
+  label: otherSales
+  comment: Data property for other_sales
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: other_sales
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: other_sales
+    source_tables:
+    - dim_subject
+    confidence: 0.873
+    reuse_suggestion: null
+    technical: false
+- name: otherPrice
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#otherPrice
+  label: otherPrice
+  comment: Data property for other_price
+  domain:
+  - CropSubject
+  range: xsd:string
+  metadata:
+    inferred_from: other_price
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: other_price
+    source_tables:
+    - dim_subject
+    confidence: 0.843
+    reuse_suggestion: null
+    technical: false
+- name: regionName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#regionName
+  label: regionName
+  comment: Data property for region_name
+  domain:
+  - AdministrativeRegion
+  range: xsd:string
+  metadata:
+    inferred_from: region_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: region_name
+    source_tables:
+    - dim_geo
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: householdCnt
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#householdCnt
+  label: householdCnt
+  comment: Data property for household_cnt
+  domain:
+  - AdministrativeRegion
+  range: xsd:integer
+  metadata:
+    inferred_from: household_cnt
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: household_cnt
+    source_tables:
+    - dim_geo
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: subjectCnt
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#subjectCnt
+  label: subjectCnt
+  comment: Data property for subject_cnt
+  domain:
+  - AdministrativeRegion
+  range: xsd:integer
+  metadata:
+    inferred_from: subject_cnt
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: subject_cnt
+    source_tables:
+    - dim_geo
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: commodityName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#commodityName
+  label: commodityName
+  comment: Data property for commodity_name
+  domain:
+  - Commodity
+  range: xsd:string
+  metadata:
+    inferred_from: commodity_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: commodity_name
+    source_tables:
+    - dim_subject
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_pest_weekly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: householdName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#householdName
+  label: householdName
+  comment: Data property for household_name
+  domain:
+  - Household
+  - HouseholdCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: household_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: household_name
+    source_tables:
+    - dim_household
+    - fact_household_crop
+    confidence: 0.876
+    reuse_suggestion: null
+    technical: false
+- name: totalArea
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#totalArea
+  label: totalArea
+  comment: Data property for total_area
+  domain:
+  - Household
+  - BigGrower
+  range: xsd:double
+  metadata:
+    inferred_from: total_area
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: total_area
+    source_tables:
+    - dim_big_grower
+    - dim_household
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: seqNo
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#seqNo
+  label: seqNo
+  comment: Data property for seq_no
+  domain:
+  - BigGrower
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: seq_no
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: seq_no
+    source_tables:
+    - dim_big_grower
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: growerType
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#growerType
+  label: growerType
+  comment: Data property for grower_type
+  domain:
+  - BigGrower
+  range: xsd:string
+  metadata:
+    inferred_from: grower_type
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: grower_type
+    source_tables:
+    - dim_big_grower
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: growerName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#growerName
+  label: growerName
+  comment: Data property for grower_name
+  domain:
+  - BigGrower
+  - GrowerCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: grower_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: grower_name
+    source_tables:
+    - dim_big_grower
+    - fact_big_grower_crop
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: location
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#location
+  label: location
+  comment: Data property for location
+  domain:
+  - BigGrower
+  range: xsd:string
+  metadata:
+    inferred_from: location
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: location
+    source_tables:
+    - dim_big_grower
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: idCard
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#idCard
+  label: idCard
+  comment: Data property for id_card
+  domain:
+  - BigGrower
+  range: xsd:string
+  metadata:
+    inferred_from: id_card
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: id_card
+    source_tables:
+    - dim_big_grower
+    confidence: 0.67
+    reuse_suggestion: null
+    technical: false
+- name: entId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#entId
+  label: entId
+  comment: Data property for ent_id
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: ent_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: ent_id
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: address
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#address
+  label: address
+  comment: Data property for address
+  domain:
+  - AgriInputEnterprise
+  - AgriInputStore
+  - EnterpriseReport
+  range: xsd:string
+  metadata:
+    inferred_from: address
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: address
+    source_tables:
+    - dim_pesticide_enterprise
+    - fact_pesticide_monthly
+    - fact_pesticide_store
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: postcode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#postcode
+  label: postcode
+  comment: Data property for postcode
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: postcode
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: postcode
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: fax
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#fax
+  label: fax
+  comment: Data property for fax
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: fax
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: fax
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: contact
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#contact
+  label: contact
+  comment: Data property for contact
+  domain:
+  - AgriInputEnterprise
+  - AgriInputStore
+  - EnterpriseReport
+  range: xsd:string
+  metadata:
+    inferred_from: contact
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: contact
+    source_tables:
+    - dim_pesticide_enterprise
+    - fact_pesticide_monthly
+    - fact_pesticide_store
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: entType
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#entType
+  label: entType
+  comment: Data property for ent_type
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: ent_type
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: ent_type
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: website
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#website
+  label: website
+  comment: Data property for website
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: website
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: website
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: platformId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#platformId
+  label: platformId
+  comment: Data property for platform_id
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: platform_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: platform_id
+    source_tables:
+    - dim_pesticide_enterprise
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: enterpriseName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#enterpriseName
+  label: enterpriseName
+  comment: Data property for enterprise_name
+  domain:
+  - AgriInputEnterprise
+  range: xsd:string
+  metadata:
+    inferred_from: enterprise_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: enterprise_name
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: period
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#period
+  label: period
+  comment: Data property for period
+  domain:
+  - SoilMoistureRecord
+  - DisasterEvent
+  - FertilizerUseRecord
+  range: xsd:string
+  metadata:
+    inferred_from: period
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: period
+    source_tables:
+    - fact_disaster_summary
+    - fact_fertilizer_use
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: ecoZone1
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#ecoZone1
+  label: ecoZone1
+  comment: Data property for eco_zone1
+  domain:
+  - SoilMoistureRecord
+  range: xsd:string
+  metadata:
+    inferred_from: eco_zone1
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: eco_zone1
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: ecoZone2
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#ecoZone2
+  label: ecoZone2
+  comment: Data property for eco_zone2
+  domain:
+  - SoilMoistureRecord
+  range: xsd:string
+  metadata:
+    inferred_from: eco_zone2
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: eco_zone2
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: stationCode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#stationCode
+  label: stationCode
+  comment: Data property for station_code
+  domain:
+  - SoilMoistureRecord
+  - MonitorStation
+  range: xsd:string
+  metadata:
+    inferred_from: station_code
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: station_code
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: stationName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#stationName
+  label: stationName
+  comment: Data property for station_name
+  domain:
+  - SoilMoistureRecord
+  - MonitorStation
+  range: xsd:string
+  metadata:
+    inferred_from: station_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: station_name
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: stationAddr
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#stationAddr
+  label: stationAddr
+  comment: Data property for station_addr
+  domain:
+  - SoilMoistureRecord
+  - MonitorStation
+  range: xsd:string
+  metadata:
+    inferred_from: station_addr
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: station_addr
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: depth
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#depth
+  label: depth
+  comment: Data property for depth
+  domain:
+  - SoilMoistureRecord
+  range: xsd:string
+  metadata:
+    inferred_from: depth
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: depth
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.858
+    reuse_suggestion: null
+    technical: false
+- name: metric
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#metric
+  label: metric
+  comment: Data property for metric
+  domain:
+  - SoilMoistureRecord
+  - DisasterEvent
+  range: xsd:string
+  metadata:
+    inferred_from: metric
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: metric
+    source_tables:
+    - fact_disaster_summary
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: value
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#value
+  label: value
+  comment: Data property for value
+  domain:
+  - SoilMoistureRecord
+  - DisasterEvent
+  - FertilizerUseRecord
+  range: xsd:string
+  metadata:
+    inferred_from: value
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: value
+    source_tables:
+    - fact_disaster_summary
+    - fact_fertilizer_use
+    - fact_soil_moisture
+    confidence: 0.899
+    reuse_suggestion: null
+    technical: false
+- name: status
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#status
+  label: status
+  comment: Data property for status
+  domain:
+  - SoilMoistureRecord
+  range: xsd:string
+  metadata:
+    inferred_from: status
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: status
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: trend
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#trend
+  label: trend
+  comment: Data property for trend
+  domain:
+  - SoilMoistureRecord
+  range: xsd:string
+  metadata:
+    inferred_from: trend
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: trend
+    source_tables:
+    - fact_soil_moisture
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: categoryCode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#categoryCode
+  label: categoryCode
+  comment: Data property for category_code
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: category_code
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: category_code
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: reportNo
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#reportNo
+  label: reportNo
+  comment: Data property for report_no
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: report_no
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: report_no
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: reportName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#reportName
+  label: reportName
+  comment: Data property for report_name
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: report_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: report_name
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: statDate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#statDate
+  label: statDate
+  comment: Data property for stat_date
+  domain:
+  - ReportValueRecord
+  range: xsd:date
+  metadata:
+    inferred_from: stat_date
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: stat_date
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: indicator
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#indicator
+  label: indicator
+  comment: Data property for indicator
+  domain:
+  - ReportValueRecord
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: indicator
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: indicator
+    source_tables:
+    - fact_report_value
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: indentLevel
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#indentLevel
+  label: indentLevel
+  comment: Data property for indent_level
+  domain:
+  - ReportValueRecord
+  range: xsd:integer
+  metadata:
+    inferred_from: indent_level
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: indent_level
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: actual
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#actual
+  label: actual
+  comment: Data property for actual
+  domain:
+  - ReportValueRecord
+  range: xsd:double
+  metadata:
+    inferred_from: actual
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: actual
+    source_tables:
+    - fact_report_value
+    confidence: 0.918
+    reuse_suggestion: null
+    technical: false
+- name: lastYear
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#lastYear
+  label: lastYear
+  comment: Data property for last_year
+  domain:
+  - ReportValueRecord
+  range: xsd:double
+  metadata:
+    inferred_from: last_year
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: last_year
+    source_tables:
+    - fact_report_value
+    confidence: 0.915
+    reuse_suggestion: null
+    technical: false
+- name: diff
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#diff
+  label: diff
+  comment: Data property for diff
+  domain:
+  - ReportValueRecord
+  range: xsd:double
+  metadata:
+    inferred_from: diff
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: diff
+    source_tables:
+    - fact_report_value
+    confidence: 0.917
+    reuse_suggestion: null
+    technical: false
+- name: actualText
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#actualText
+  label: actualText
+  comment: Data property for actual_text
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: actual_text
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: actual_text
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: lastYearText
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#lastYearText
+  label: lastYearText
+  comment: Data property for last_year_text
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: last_year_text
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: last_year_text
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: diffText
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#diffText
+  label: diffText
+  comment: Data property for diff_text
+  domain:
+  - ReportValueRecord
+  range: xsd:string
+  metadata:
+    inferred_from: diff_text
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: diff_text
+    source_tables:
+    - fact_report_value
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: sheetName
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#sheetName
+  label: sheetName
+  comment: Data property for sheet_name
+  domain:
+  - DisasterEvent
+  - YieldProject
+  range: xsd:string
+  metadata:
+    inferred_from: sheet_name
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: sheet_name
+    source_tables:
+    - fact_disaster_summary
+    - fact_yield_project
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: region
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#region
+  label: region
+  comment: Data property for region
+  domain:
+  - DisasterEvent
+  - FertilizerUseRecord
+  range: xsd:string
+  metadata:
+    inferred_from: region
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: region
+    source_tables:
+    - fact_disaster_summary
+    - fact_fertilizer_use
+    confidence: 0.919
+    reuse_suggestion: null
+    technical: false
+- name: crop
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#crop
+  label: crop
+  comment: Data property for crop
+  domain:
+  - DisasterEvent
+  - PestOccurrence
+  - FertilizerUseRecord
+  - DensityRecord
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  range: xsd:string
+  metadata:
+    inferred_from: crop
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: crop
+    source_tables:
+    - fact_big_grower_crop
+    - fact_density
+    - fact_disaster_summary
+    - fact_fertilizer_use
+    - fact_household_crop
+    - fact_pest_weekly
+    confidence: 0.918
+    reuse_suggestion: null
+    technical: false
+- name: disaster
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#disaster
+  label: disaster
+  comment: Data property for disaster
+  domain:
+  - DisasterEvent
+  range: xsd:string
+  metadata:
+    inferred_from: disaster
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: disaster
+    source_tables:
+    - fact_disaster_summary
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: periodStart
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#periodStart
+  label: periodStart
+  comment: Data property for period_start
+  domain:
+  - PestOccurrence
+  range: xsd:date
+  metadata:
+    inferred_from: period_start
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: period_start
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.885
+    reuse_suggestion: null
+    technical: false
+- name: periodEnd
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#periodEnd
+  label: periodEnd
+  comment: Data property for period_end
+  domain:
+  - PestOccurrence
+  range: xsd:date
+  metadata:
+    inferred_from: period_end
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: period_end
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.885
+    reuse_suggestion: null
+    technical: false
+- name: pest
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#pest
+  label: pest
+  comment: Data property for pest
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: pest
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: pest
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: levelThisWeek
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#levelThisWeek
+  label: levelThisWeek
+  comment: Data property for level_this_week
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: level_this_week
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: level_this_week
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: levelNextWeek
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#levelNextWeek
+  label: levelNextWeek
+  comment: Data property for level_next_week
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: level_next_week
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: level_next_week
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.67
+    reuse_suggestion: null
+    technical: false
+- name: areaCurrent
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaCurrent
+  label: areaCurrent
+  comment: Data property for area_current
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_current
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_current
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.695
+    reuse_suggestion: null
+    technical: false
+- name: areaCurrentYoy
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaCurrentYoy
+  label: areaCurrentYoy
+  comment: Data property for area_current_yoy
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_current_yoy
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_current_yoy
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.696
+    reuse_suggestion: null
+    technical: false
+- name: areaNew
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaNew
+  label: areaNew
+  comment: Data property for area_new
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: area_new
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_new
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.67
+    reuse_suggestion: null
+    technical: false
+- name: areaCum
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaCum
+  label: areaCum
+  comment: Data property for area_cum
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_cum
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_cum
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.838
+    reuse_suggestion: null
+    technical: false
+- name: areaCumYoy
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaCumYoy
+  label: areaCumYoy
+  comment: Data property for area_cum_yoy
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_cum_yoy
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_cum_yoy
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.82
+    reuse_suggestion: null
+    technical: false
+- name: areaNeedControl
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaNeedControl
+  label: areaNeedControl
+  comment: Data property for area_need_control
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_need_control
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_need_control
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.803
+    reuse_suggestion: null
+    technical: false
+- name: areaNeedControlYoy
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaNeedControlYoy
+  label: areaNeedControlYoy
+  comment: Data property for area_need_control_yoy
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_need_control_yoy
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_need_control_yoy
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.692
+    reuse_suggestion: null
+    technical: false
+- name: areaControlledWeek
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaControlledWeek
+  label: areaControlledWeek
+  comment: Data property for area_controlled_week
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_controlled_week
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_controlled_week
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.802
+    reuse_suggestion: null
+    technical: false
+- name: areaControlledCum
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaControlledCum
+  label: areaControlledCum
+  comment: Data property for area_controlled_cum
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_controlled_cum
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_controlled_cum
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.85
+    reuse_suggestion: null
+    technical: false
+- name: controlEffect
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#controlEffect
+  label: controlEffect
+  comment: Data property for control_effect
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: control_effect
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: control_effect
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.811
+    reuse_suggestion: null
+    technical: false
+- name: areaStillNeed
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#areaStillNeed
+  label: areaStillNeed
+  comment: Data property for area_still_need
+  domain:
+  - PestOccurrence
+  range: xsd:double
+  metadata:
+    inferred_from: area_still_need
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area_still_need
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.811
+    reuse_suggestion: null
+    technical: false
+- name: densityIndex
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#densityIndex
+  label: densityIndex
+  comment: Data property for density_index
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: density_index
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density_index
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: densityAvg
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#densityAvg
+  label: densityAvg
+  comment: Data property for density_avg
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: density_avg
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density_avg
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.817
+    reuse_suggestion: null
+    technical: false
+- name: densityMax
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#densityMax
+  label: densityMax
+  comment: Data property for density_max
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: density_max
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density_max
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.812
+    reuse_suggestion: null
+    technical: false
+- name: mainRegion
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#mainRegion
+  label: mainRegion
+  comment: Data property for main_region
+  domain:
+  - PestOccurrence
+  range: xsd:string
+  metadata:
+    inferred_from: main_region
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: main_region
+    source_tables:
+    - fact_pest_weekly
+    confidence: 0.791
+    reuse_suggestion: null
+    technical: false
+- name: licenseNo
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#licenseNo
+  label: licenseNo
+  comment: Data property for license_no
+  domain:
+  - AgriInputStore
+  range: xsd:string
+  metadata:
+    inferred_from: license_no
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: license_no
+    source_tables:
+    - fact_pesticide_store
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: extraJson
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#extraJson
+  label: extraJson
+  comment: Data property for extra_json
+  domain:
+  - AgriInputStore
+  range: xsd:string
+  metadata:
+    inferred_from: extra_json
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: extra_json
+    source_tables:
+    - fact_pesticide_store
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: true
+- name: year
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#year
+  label: year
+  comment: Data property for year
+  domain:
+  - EnterpriseReport
+  - FertilizerUseRecord
+  range: xsd:string
+  metadata:
+    inferred_from: year
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: year
+    source_tables:
+    - fact_fertilizer_use
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: enterprise
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#enterprise
+  label: enterprise
+  comment: Data property for enterprise
+  domain:
+  - EnterpriseReport
+  range: xsd:string
+  metadata:
+    inferred_from: enterprise
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: enterprise
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: entNature
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#entNature
+  label: entNature
+  comment: Data property for ent_nature
+  domain:
+  - EnterpriseReport
+  range: xsd:string
+  metadata:
+    inferred_from: ent_nature
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: ent_nature
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: produceType
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#produceType
+  label: produceType
+  comment: Data property for produce_type
+  domain:
+  - EnterpriseReport
+  range: xsd:string
+  metadata:
+    inferred_from: produce_type
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: produce_type
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: regCapital
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#regCapital
+  label: regCapital
+  comment: Data property for reg_capital
+  domain:
+  - EnterpriseReport
+  range: xsd:date
+  metadata:
+    inferred_from: reg_capital
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: reg_capital
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: inputAmount
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#inputAmount
+  label: inputAmount
+  comment: Data property for input_amount
+  domain:
+  - EnterpriseReport
+  range: xsd:double
+  metadata:
+    inferred_from: input_amount
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: input_amount
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: staffCount
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#staffCount
+  label: staffCount
+  comment: Data property for staff_count
+  domain:
+  - EnterpriseReport
+  range: xsd:double
+  metadata:
+    inferred_from: staff_count
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: staff_count
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: pesticideStaff
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#pesticideStaff
+  label: pesticideStaff
+  comment: Data property for pesticide_staff
+  domain:
+  - EnterpriseReport
+  range: xsd:double
+  metadata:
+    inferred_from: pesticide_staff
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: pesticide_staff
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.81
+    reuse_suggestion: null
+    technical: false
+- name: reportDate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#reportDate
+  label: reportDate
+  comment: Data property for report_date
+  domain:
+  - EnterpriseReport
+  range: xsd:date
+  metadata:
+    inferred_from: report_date
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: report_date
+    source_tables:
+    - fact_pesticide_monthly
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: handleStatus
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#handleStatus
+  label: handleStatus
+  comment: Data property for handle_status
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: handle_status
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: handle_status
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: certNo
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#certNo
+  label: certNo
+  comment: Data property for cert_no
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: cert_no
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: cert_no
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: issueDate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#issueDate
+  label: issueDate
+  comment: Data property for issue_date
+  domain:
+  - FertilizerRegistration
+  range: xsd:date
+  metadata:
+    inferred_from: issue_date
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: issue_date
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: validUntil
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#validUntil
+  label: validUntil
+  comment: Data property for valid_until
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: valid_until
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: valid_until
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: composition
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#composition
+  label: composition
+  comment: Data property for composition
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: composition
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: composition
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: stdCode
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#stdCode
+  label: stdCode
+  comment: Data property for std_code
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: std_code
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: std_code
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: company
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#company
+  label: company
+  comment: Data property for company
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: company
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: company
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: prodAddress
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#prodAddress
+  label: prodAddress
+  comment: Data property for prod_address
+  domain:
+  - FertilizerRegistration
+  range: xsd:string
+  metadata:
+    inferred_from: prod_address
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: prod_address
+    source_tables:
+    - fact_fertilizer_reg
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: nutrient
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#nutrient
+  label: nutrient
+  comment: Data property for nutrient
+  domain:
+  - FertilizerUseRecord
+  range: xsd:string
+  metadata:
+    inferred_from: nutrient
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: nutrient
+    source_tables:
+    - fact_fertilizer_use
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: density2025
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#density2025
+  label: density2025
+  comment: Data property for density_2025
+  domain:
+  - DensityRecord
+  range: xsd:double
+  metadata:
+    inferred_from: density_2025
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density_2025
+    source_tables:
+    - fact_density
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: density2026
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#density2026
+  label: density2026
+  comment: Data property for density_2026
+  domain:
+  - DensityRecord
+  range: xsd:double
+  metadata:
+    inferred_from: density_2026
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: density_2026
+    source_tables:
+    - fact_density
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: changeValue
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#changeValue
+  label: changeValue
+  comment: Data property for change_value
+  domain:
+  - DensityRecord
+  range: xsd:double
+  metadata:
+    inferred_from: change_value
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: change_value
+    source_tables:
+    - fact_density
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: changeRate
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#changeRate
+  label: changeRate
+  comment: Data property for change_rate
+  domain:
+  - DensityRecord
+  range: xsd:double
+  metadata:
+    inferred_from: change_rate
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: change_rate
+    source_tables:
+    - fact_density
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: remark
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#remark
+  label: remark
+  comment: Data property for remark
+  domain:
+  - DensityRecord
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: remark
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: remark
+    source_tables:
+    - fact_density
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: task
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#task
+  label: task
+  comment: Data property for task
+  domain:
+  - YieldProject
+  range: xsd:string
+  metadata:
+    inferred_from: task
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: task
+    source_tables:
+    - fact_yield_project
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: amount
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#amount
+  label: amount
+  comment: Data property for amount
+  domain:
+  - YieldProject
+  range: xsd:double
+  metadata:
+    inferred_from: amount
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: amount
+    source_tables:
+    - fact_yield_project
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: subjectId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#subjectId
+  label: subjectId
+  comment: Data property for subject_id
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:integer
+  metadata:
+    inferred_from: subject_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: subject_id
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: item
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#item
+  label: item
+  comment: Data property for item
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: item
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: item
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: unit
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#unit
+  label: unit
+  comment: Data property for unit
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: unit
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: unit
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: valueText
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#valueText
+  label: valueText
+  comment: Data property for value_text
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: value_text
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: value_text
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: valueNum
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#valueNum
+  label: valueNum
+  comment: Data property for value_num
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:string
+  metadata:
+    inferred_from: value_num
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: value_num
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.744
+    reuse_suggestion: null
+    technical: false
+- name: isChecked
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#isChecked
+  label: isChecked
+  comment: Data property for is_checked
+  domain:
+  - SubjectIndicatorRecord
+  range: xsd:integer
+  metadata:
+    inferred_from: is_checked
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: is_checked
+    source_tables:
+    - fact_subject_indicator
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: householdId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#householdId
+  label: householdId
+  comment: Data property for household_id
+  domain:
+  - HouseholdCropRecord
+  range: xsd:integer
+  metadata:
+    inferred_from: household_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: household_id
+    source_tables:
+    - fact_household_crop
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+- name: area
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#area
+  label: area
+  comment: Data property for area
+  domain:
+  - HouseholdCropRecord
+  - GrowerCropRecord
+  range: xsd:double
+  metadata:
+    inferred_from: area
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: area
+    source_tables:
+    - fact_big_grower_crop
+    - fact_household_crop
+    confidence: 0.919
+    reuse_suggestion: null
+    technical: false
+- name: yield
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#yield
+  label: yield
+  comment: Data property for yield
+  domain:
+  - HouseholdCropRecord
+  range: xsd:double
+  metadata:
+    inferred_from: yield
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: yield
+    source_tables:
+    - fact_household_crop
+    confidence: 0.918
+    reuse_suggestion: null
+    technical: false
+- name: growerId
+  type: data
+  uri: https://w3id.org/lyg/ontology/agri#growerId
+  label: growerId
+  comment: Data property for grower_id
+  domain:
+  - GrowerCropRecord
+  range: xsd:integer
+  metadata:
+    inferred_from: grower_id
+  '@type': owl:DatatypeProperty
+  review:
+    source_field: grower_id
+    source_tables:
+    - fact_big_grower_crop
+    confidence: 0.92
+    reuse_suggestion: null
+    technical: false
+imports: []
+metadata:
+  generated_at: '2026-12-25T11:22:53.876899'
+  concept_count: 21
+  class_count: 21
+  property_count: 146
+  generation_mode: Semantica DBIngestor + OntologyGenerator
+  human_review: pending
+validation:
+  valid: true
+  consistent: true
+  satisfiable: true
+  errors: []
+  warnings: []
+quality:
+  passed: true
+  issues: []
+  stats:
+    classes: 21
+    properties: 146
+    entities: 0
+    relationships: 0
+    issues: 0
+    errors: 0
+    warnings: 0
+    infos: 0
+  metrics:
+    coverage: 1.0
+    class_coverage: 1.0
+    property_coverage: 1.0
+    validator_valid: 1.0
+  thresholds:
+    min_coverage: 0.0
+    max_errors: 0.0
+    max_warnings: null
+  threshold_failures: []

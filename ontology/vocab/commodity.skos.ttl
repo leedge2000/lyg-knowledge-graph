@@ -1,0 +1,259 @@
+@prefix lyg-vocab: <https://w3id.org/lyg/vocab/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix lyg-com:   <https://w3id.org/lyg/vocab/commodity/> .
+
+lyg-vocab:commodity
+    a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "粮油品种词表"@zh , "Grain and Oil Commodity Vocabulary"@en ;
+    rdfs:comment "粮油作物、油料、加工品与副产品的受控词表。层级采用 SKOS broader/narrower。"@zh ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# ── 一级：作物类别 ──────────────────────────────────────────────────────────
+
+lyg-com:grain
+    a skos:Concept ;
+    skos:prefLabel "粮食作物"@zh , "grain crops"@en ;
+    skos:altLabel "谷物作物"@zh , "粮食"@zh ;
+    skos:topConceptOf lyg-vocab:commodity .
+
+lyg-com:policy-grain
+    a skos:Concept ;
+    skos:prefLabel "政策性粮食"@zh , "policy grain"@en ;
+    skos:altLabel "政策粮"@zh ;
+    skos:broader lyg-com:grain .
+
+lyg-com:oilseed
+    a skos:Concept ;
+    skos:prefLabel "油料作物"@zh , "oilseed crops"@en ;
+    skos:altLabel "油料"@zh ;
+    skos:topConceptOf lyg-vocab:commodity .
+
+lyg-com:tuber
+    a skos:Concept ;
+    skos:prefLabel "薯类作物"@zh , "tuber crops"@en ;
+    skos:altLabel "薯类"@zh ;
+    skos:topConceptOf lyg-vocab:commodity .
+
+lyg-com:processed
+    a skos:Concept ;
+    skos:prefLabel "加工品"@zh , "processed products"@en ;
+    skos:altLabel "粮油加工品"@zh ;
+    skos:topConceptOf lyg-vocab:commodity .
+
+lyg-com:byproduct
+    a skos:Concept ;
+    skos:prefLabel "副产品"@zh , "by-products"@en ;
+    skos:altLabel "粕类"@zh ;
+    skos:topConceptOf lyg-vocab:commodity .
+
+# ── 谷物 ────────────────────────────────────────────────────────────────────
+
+lyg-com:wheat
+    a skos:Concept ;
+    skos:prefLabel "小麦"@zh , "wheat"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:maize
+    a skos:Concept ;
+    skos:prefLabel "玉米"@zh , "maize"@en ;
+    skos:altLabel "苞米"@zh , "corn"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:rice-paddy
+    a skos:Concept ;
+    skos:prefLabel "稻谷"@zh , "paddy rice"@en ;
+    skos:altLabel "水稻"@zh ;
+    skos:broader lyg-com:grain .
+
+lyg-com:barley
+    a skos:Concept ;
+    skos:prefLabel "大麦"@zh , "barley"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:sorghum
+    a skos:Concept ;
+    skos:prefLabel "高粱"@zh , "sorghum"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:oat
+    a skos:Concept ;
+    skos:prefLabel "燕麦"@zh , "oats"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:buckwheat
+    a skos:Concept ;
+    skos:prefLabel "荞麦"@zh , "buckwheat"@en ;
+    skos:broader lyg-com:grain .
+
+lyg-com:millet
+    a skos:Concept ;
+    skos:prefLabel "谷子"@zh , "millet"@en ;
+    skos:broader lyg-com:grain .
+
+# ── 油料 ────────────────────────────────────────────────────────────────────
+
+lyg-com:soybean
+    a skos:Concept ;
+    skos:prefLabel "大豆"@zh , "soybean"@en ;
+    skos:altLabel "黄豆"@zh ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:rapeseed
+    a skos:Concept ;
+    skos:prefLabel "油菜籽"@zh , "rapeseed"@en ;
+    skos:altLabel "菜籽"@zh ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:groundnut
+    a skos:Concept ;
+    skos:prefLabel "花生"@zh , "groundnut"@en ;
+    skos:altLabel "花生仁"@zh , "peanut"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:sunflower-seed
+    a skos:Concept ;
+    skos:prefLabel "葵花籽"@zh , "sunflower seed"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:cottonseed
+    a skos:Concept ;
+    skos:prefLabel "棉籽"@zh , "cottonseed"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:sesame
+    a skos:Concept ;
+    skos:prefLabel "芝麻"@zh , "sesame"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:linseed
+    a skos:Concept ;
+    skos:prefLabel "亚麻籽"@zh , "linseed"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:palm
+    a skos:Concept ;
+    skos:prefLabel "棕榈果"@zh , "oil palm fruit"@en ;
+    skos:broader lyg-com:oilseed .
+
+lyg-com:camellia-seed
+    a skos:Concept ;
+    skos:prefLabel "油茶籽"@zh , "camellia seed"@en ;
+    skos:broader lyg-com:oilseed .
+
+# ── 薯类 ────────────────────────────────────────────────────────────────────
+
+lyg-com:potato
+    a skos:Concept ;
+    skos:prefLabel "马铃薯"@zh , "potato"@en ;
+    skos:altLabel "土豆"@zh ;
+    skos:broader lyg-com:tuber .
+
+lyg-com:sweet-potato
+    a skos:Concept ;
+    skos:prefLabel "甘薯"@zh , "sweet potato"@en ;
+    skos:altLabel "红薯"@zh ;
+    skos:broader lyg-com:tuber .
+
+# ── 食用油 ──────────────────────────────────────────────────────────────────
+
+lyg-com:vegetable-oil
+    a skos:Concept ;
+    skos:prefLabel "植物油"@zh , "vegetable oil"@en ;
+    skos:altLabel "食用油"@zh ;
+    skos:broader lyg-com:processed .
+
+lyg-com:soybean-oil
+    a skos:Concept ;
+    skos:prefLabel "豆油"@zh , "soybean oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:rapeseed-oil
+    a skos:Concept ;
+    skos:prefLabel "菜籽油"@zh , "rapeseed oil"@en ;
+    skos:altLabel "菜油"@zh ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:groundnut-oil
+    a skos:Concept ;
+    skos:prefLabel "花生油"@zh , "groundnut oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:palm-oil
+    a skos:Concept ;
+    skos:prefLabel "棕榈油"@zh , "palm oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:sunflower-oil
+    a skos:Concept ;
+    skos:prefLabel "葵花籽油"@zh , "sunflower oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:cottonseed-oil
+    a skos:Concept ;
+    skos:prefLabel "棉籽油"@zh , "cottonseed oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:sesame-oil
+    a skos:Concept ;
+    skos:prefLabel "芝麻油"@zh , "sesame oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+lyg-com:camellia-oil
+    a skos:Concept ;
+    skos:prefLabel "茶籽油"@zh , "camellia oil"@en ;
+    skos:broader lyg-com:vegetable-oil .
+
+# ── 其他加工品 ──────────────────────────────────────────────────────────────
+
+lyg-com:flour
+    a skos:Concept ;
+    skos:prefLabel "面粉"@zh , "flour"@en ;
+    skos:broader lyg-com:processed .
+
+lyg-com:milled-rice
+    a skos:Concept ;
+    skos:prefLabel "大米"@zh , "milled rice"@en ;
+    skos:altLabel "稻米"@zh ;
+    skos:broader lyg-com:processed .
+
+lyg-com:starch
+    a skos:Concept ;
+    skos:prefLabel "淀粉"@zh , "starch"@en ;
+    skos:broader lyg-com:processed .
+
+lyg-com:feed
+    a skos:Concept ;
+    skos:prefLabel "饲料"@zh , "feed"@en ;
+    skos:broader lyg-com:processed .
+
+# ── 粕类副产品 ──────────────────────────────────────────────────────────────
+
+lyg-com:soybean-meal
+    a skos:Concept ;
+    skos:prefLabel "豆粕"@zh , "soybean meal"@en ;
+    skos:broader lyg-com:byproduct .
+
+lyg-com:rapeseed-meal
+    a skos:Concept ;
+    skos:prefLabel "菜籽粕"@zh , "rapeseed meal"@en ;
+    skos:altLabel "菜粕"@zh ;
+    skos:broader lyg-com:byproduct .
+
+lyg-com:groundnut-meal
+    a skos:Concept ;
+    skos:prefLabel "花生粕"@zh , "groundnut meal"@en ;
+    skos:broader lyg-com:byproduct .
+
+lyg-com:cottonseed-meal
+    a skos:Concept ;
+    skos:prefLabel "棉籽粕"@zh , "cottonseed meal"@en ;
+    skos:broader lyg-com:byproduct .
+
+lyg-com:sunflower-meal
+    a skos:Concept ;
+    skos:prefLabel "葵花粕"@zh , "sunflower meal"@en ;
+    skos:broader lyg-com:byproduct .

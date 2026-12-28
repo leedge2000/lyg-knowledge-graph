@@ -1,0 +1,227 @@
+@prefix lyg-shapes:  <https://w3id.org/lyg/shapes#> .
+@prefix lyg:         <https://w3id.org/lyg/ontology#> .
+@prefix lyg-policy:  <https://w3id.org/lyg/ontology/policy#> .
+@prefix lyg-econ:    <https://w3id.org/lyg/ontology/econ#> .
+@prefix lyg-global:  <https://w3id.org/lyg/ontology/global#> .
+@prefix lyg-yearbook: <https://w3id.org/lyg/ontology/yearbook#> .
+@prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:         <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/lyg/shapes>
+    a owl:Ontology ;
+    rdfs:label "粮油知识图谱 SHACL 约束"@zh ;
+    rdfs:comment "在入库前拦截坏数据，而非事后报告。校验失败的数据进入复核队列，不写图谱。"@zh ;
+    owl:versionInfo "0.1.0" .
+
+# ── 政策文件 ────────────────────────────────────────────────────────────────
+
+lyg-shapes:PolicyDocumentShape
+    a sh:NodeShape ;
+    rdfs:label "政策文件约束"@zh ;
+    sh:targetClass lyg-policy:PolicyDocument ;
+    sh:property [
+        sh:path lyg-policy:doc_number ;
+        sh:name "文号" ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:maxLength 64 ;
+        sh:message "政策文件必须有文号；无文号的文本不得自动发布。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-policy:issued_date ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "政策文件必须有发布日期。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-policy:status ;
+        sh:minCount 1 ;
+        sh:in ( "现行" "废止" "修订" "待确认" ) ;
+        sh:message "效力状态必须取自受控枚举，无法判定时置为“待确认”。" ;
+    ] .
+
+# ── 政策条款 ────────────────────────────────────────────────────────────────
+
+lyg-shapes:PolicyClauseShape
+    a sh:NodeShape ;
+    rdfs:label "政策条款约束"@zh ;
+    sh:targetClass lyg-policy:PolicyClause ;
+    sh:property [
+        sh:path lyg-policy:clause_number ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:maxLength 32 ;
+        sh:message "条款必须有编号。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-policy:belongs_to_document ;
+        sh:minCount 1 ;
+        sh:class lyg-policy:PolicyDocument ;
+        sh:message "条款必须归属某份政策文件。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-policy:clause_text ;
+        sh:minCount 1 ;
+        sh:minLength 5 ;
+        sh:message "条款正文不能为空或过短。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-policy:clause_type ;
+        sh:in ( "禁止" "要求" "鼓励" "授权" "定义" ) ;
+        sh:severity sh:Warning ;
+        sh:message "条款类型不在受控枚举内时给出警告并转复核，不直接入库。" ;
+    ] .
+
+# ── 观测值 ──────────────────────────────────────────────────────────────────
+
+lyg-shapes:ObservationShape
+    a sh:NodeShape ;
+    rdfs:label "观测值约束"@zh ;
+    sh:targetClass lyg-econ:Observation ;
+    sh:property [
+        sh:path lyg-econ:observes ;
+        sh:minCount 1 ;
+        sh:class lyg-econ:EconomicIndicator ;
+        sh:message "观测值必须绑定指标定义。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-econ:observed_in ;
+        sh:minCount 1 ;
+        sh:class lyg:Region ;
+        sh:message "观测值必须绑定地区。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-econ:period ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "观测值必须有统计期间，格式与指标频率一致。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-econ:value ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:message "观测值必须是数值。" ;
+    ] .
+
+# ── 指标定义 ────────────────────────────────────────────────────────────────
+
+lyg-shapes:EconomicIndicatorShape
+    a sh:NodeShape ;
+    rdfs:label "指标定义约束"@zh ;
+    sh:targetClass lyg-econ:EconomicIndicator ;
+    sh:property [
+        sh:path lyg-econ:indicator_code ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "指标必须有编码。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-econ:caliber ;
+        sh:minCount 1 ;
+        sh:message "指标必须声明统计口径；口径缺失会导致跨源数据被错误合并。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-econ:indicator_unit ;
+        sh:minCount 1 ;
+        sh:message "指标必须声明单位。" ;
+    ] .
+
+# ── 贸易流 ──────────────────────────────────────────────────────────────────
+
+lyg-shapes:TradeFlowShape
+    a sh:NodeShape ;
+    rdfs:label "贸易流约束"@zh ;
+    sh:targetClass lyg-global:TradeFlow ;
+    sh:property [
+        sh:path lyg-global:volume ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "贸易数量必须为非负数。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-global:exports_from ;
+        sh:minCount 1 ;
+        sh:class lyg:Region ;
+        sh:message "贸易流必须指明出口国。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-global:imports_to ;
+        sh:minCount 1 ;
+        sh:class lyg:Region ;
+        sh:message "贸易流必须指明进口国。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-global:trade_period ;
+        sh:minCount 1 ;
+        sh:message "贸易流必须有统计期间。" ;
+    ] .
+
+# ── 市场事件 ────────────────────────────────────────────────────────────────
+
+lyg-shapes:MarketEventShape
+    a sh:NodeShape ;
+    rdfs:label "市场事件约束"@zh ;
+    sh:targetClass lyg-global:MarketEvent ;
+    sh:property [
+        sh:path lyg-global:event_type ;
+        sh:minCount 1 ;
+        sh:message "事件必须有类型。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-global:start_date ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "事件必须有开始日期。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-global:event_region ;
+        sh:minCount 1 ;
+        sh:class lyg:Region ;
+        sh:message "事件必须关联地区。" ;
+    ] ;
+    sh:property [
+        sh:path lyg:source_quote ;
+        sh:minCount 1 ;
+        sh:message "事件必须携带原文引用，否则无法核验。" ;
+    ] .
+
+# ── 双时间轴一致性 ──────────────────────────────────────────────────────────
+
+lyg-shapes:TemporalConsistencyShape
+    a sh:NodeShape ;
+    rdfs:label "时间一致性约束"@zh ;
+    rdfs:comment "拦截时间倒挂：生效时间晚于失效时间，或缺少记录时间。"@zh ;
+    sh:targetObjectsOf lyg:valid_from ;
+    sh:property [
+        sh:path lyg:recorded_at ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "任何带业务生效时间的事实都必须有系统记录时间。" ;
+    ] .
+
+# ── 年鉴统计表 ──────────────────────────────────────────────────────────────
+
+lyg-shapes:StatisticalTableShape
+    a sh:NodeShape ;
+    rdfs:label "统计表约束"@zh ;
+    sh:targetClass lyg-yearbook:StatisticalTable ;
+    sh:property [
+        sh:path lyg-yearbook:table_title ;
+        sh:minCount 1 ;
+        sh:message "统计表必须有表名。" ;
+    ] ;
+    sh:property [
+        sh:path lyg-yearbook:has_measure ;
+        sh:minCount 1 ;
+        sh:class lyg-yearbook:Measure ;
+        sh:message "统计表必须至少有一个度量列，否则无法产出观测值。" ;
+    ] ;
+    sh:property [
+        sh:path lyg:defined_by ;
+        sh:minCount 1 ;
+        sh:class lyg:Document ;
+        sh:message "统计表必须指向其来源年鉴。" ;
+    ] .

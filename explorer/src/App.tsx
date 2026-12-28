@@ -5,8 +5,10 @@ import {
   BrainCircuit,
   Database,
   FileSearch,
+  FileText,
   GitBranchPlus,
   GitMerge,
+  LineChart,
   Network,
   Radar,
   Route,
@@ -14,6 +16,7 @@ import {
   Search,
   Settings2,
   ShieldCheck,
+  Upload,
   type LucideIcon,
 } from 'lucide-react';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -35,8 +38,12 @@ const EntityResolutionTab = lazy(() => import('./workspaces/EnrichWorkspace/Enti
 const KGOverviewTab = lazy(() => import('./workspaces/ManageWorkspace/KGOverviewTab').then((module) => ({ default: module.KGOverviewTab })));
 const OntologySummaryTab = lazy(() => import('./workspaces/ManageWorkspace/OntologySummaryTab').then((module) => ({ default: module.OntologySummaryTab })));
 const OntologyWorkspace = lazy(() => import('./workspaces/OntologyWorkspace').then((module) => ({ default: module.OntologyWorkspace })));
+const PolicyWorkspace = lazy(() => import('./workspaces/PolicyWorkspace').then((module) => ({ default: module.PolicyWorkspace })));
+const IndicatorWorkspace = lazy(() => import('./workspaces/IndicatorWorkspace').then((module) => ({ default: module.IndicatorWorkspace })));
+const IngestWorkspace = lazy(() => import('./workspaces/IngestWorkspace').then((module) => ({ default: module.IngestWorkspace })));
+const ResolutionWorkspace = lazy(() => import('./workspaces/ResolutionWorkspace').then((module) => ({ default: module.ResolutionWorkspace })));
 
-type WorkspaceId = 'welcome' | 'explore' | 'analyze' | 'decisions' | 'enrich' | 'manage' | 'ontology-hub';
+type WorkspaceId = 'welcome' | 'explore' | 'policy' | 'indicators' | 'ingest' | 'resolution' | 'analyze' | 'decisions' | 'enrich' | 'manage' | 'ontology-hub';
 type AnalyzeView = 'sparql' | 'reasoning';
 type EnrichView = 'import' | 'merge' | 'registry' | 'resolve';
 type ManageView = 'lineage' | 'kg-overview' | 'ontology';
@@ -89,6 +96,10 @@ const PREVIEW_DOTS = Array.from({ length: 42 }, (_, i) => ({
 
 const navItems: NavItem[] = [
   { id: 'explore', label: 'Knowledge Explorer', hint: 'Graph and vocabulary browsing', icon: Database },
+  { id: 'ingest', label: '文档接入', hint: '上传、解析、入库与任务进度', icon: Upload },
+  { id: 'resolution', label: '实体消歧', hint: '重复实体识别与合并审核', icon: GitMerge },
+  { id: 'policy', label: '政策法规', hint: '政策文件与条款浏览', icon: FileText },
+  { id: 'indicators', label: '指标数据', hint: '农业经济指标时间序列', icon: LineChart },
   { id: 'analyze', label: 'Analyze', hint: 'Query and inspect the dataset', icon: FileSearch },
   { id: 'decisions', label: 'Decisions', hint: 'Decision chains and precedent review', icon: Scale },
   { id: 'enrich', label: 'Enrich', hint: 'Import, export, and merge workflows', icon: GitBranchPlus },
@@ -1869,6 +1880,70 @@ export default function App() {
                   onDirtyChange={setExploreDraftDirty}
                 />
               ) : exploreView === 'memories' ? <MemoryWorkspace onDirtyChange={setExploreDraftDirty} /> : <VocabularyWorkspace />}
+            </Suspense>
+          </ErrorBoundary>
+        </WorkspaceShell>
+      );
+    }
+
+    if (activeWorkspace === 'ingest') {
+      return (
+        <WorkspaceShell
+          title="文档接入"
+          subtitle="上传文档，自动完成解析、切分、抽取与入库。"
+          kicker="Document Ingest"
+        >
+          <ErrorBoundary key="ingest">
+            <Suspense fallback={<WorkspaceFallback />}>
+              <IngestWorkspace />
+            </Suspense>
+          </ErrorBoundary>
+        </WorkspaceShell>
+      );
+    }
+
+    if (activeWorkspace === 'resolution') {
+      return (
+        <WorkspaceShell
+          title="实体消歧"
+          subtitle="识别同类型重复实体，人工确认后合并，操作全程可审计。"
+          kicker="Entity Resolution"
+        >
+          <ErrorBoundary key="resolution">
+            <Suspense fallback={<WorkspaceFallback />}>
+              <ResolutionWorkspace />
+            </Suspense>
+          </ErrorBoundary>
+        </WorkspaceShell>
+      );
+    }
+
+    if (activeWorkspace === 'policy') {
+      return (
+        <WorkspaceShell
+          title="政策法规"
+          subtitle="政策文件与条款浏览，点击文件查看条款与类型标注。"
+          kicker="Grain Policy Library"
+        >
+          <ErrorBoundary key="policy">
+            <Suspense fallback={<WorkspaceFallback />}>
+              <PolicyWorkspace />
+            </Suspense>
+          </ErrorBoundary>
+        </WorkspaceShell>
+      );
+    }
+
+    if (activeWorkspace === 'indicators') {
+      return (
+        <WorkspaceShell
+          title="指标数据"
+          subtitle="农业经济指标时间序列，按来源口径独立展示。"
+          kicker="Economic Indicators"
+        >
+          <ErrorBoundary key="indicators">
+            <Suspense fallback={<WorkspaceFallback />}>
+              <IndicatorWorkspace />
             </Suspense>
           </ErrorBoundary>
         </WorkspaceShell>
