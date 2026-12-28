@@ -867,9 +867,9 @@ colorlog==6.12.0 \
     --hash=sha256:2a7924c1dadf18b22a0eb8b06d1c7b01d5341707ec1641eb6fcc4fde0c3e8e5f \
     --hash=sha256:30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e
     # via rapidocr
-colourmap==1.2.1 \
-    --hash=sha256:4dac30026b072fc210fa23ddaf17b48fbf5c75b947425e9ab10b514afdcef39f \
-    --hash=sha256:86b614f458b301145e52f5aaf6f270911021eeb6170a42ce3354b2c5b70e3cf1
+colourmap==1.2.3 \
+    --hash=sha256:342d83be30175440f0d6f7b585aed3b2b9d035ed4f887db1b984d9dbc3bc5ea3 \
+    --hash=sha256:3732dedfe86902b7a1b25eb56c63f74b4f683e1c6341f5f6888bc7342ba50b99
     # via
     #   d3blocks
     #   d3graph
