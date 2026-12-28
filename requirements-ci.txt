@@ -1796,9 +1796,9 @@ google-auth==2.57.0 \
     #   google-cloud-core
     #   google-cloud-storage
     #   google-genai
-google-cloud-core==2.7.0 \
-    --hash=sha256:874aaf89765db87a9b911b7a2ca7c5068554868eed9e75c7766affe342a2913d \
-    --hash=sha256:c18a250904cfdda021eb3ae8b8238c9f9ca272a4cbbfb5cba946b3fe3022eed1
+google-cloud-core==2.9.2 \
+    --hash=sha256:d4e66eff6820044cf239ee5782eaa3f21f39833fab8061c2ac811141efbbd23a \
+    --hash=sha256:e89f2fc35ceae247803940c17fec20ee447a270f4f945a1d44c708c392adf49b
     # via google-cloud-storage
 google-cloud-storage==2.19.0 \
     --hash=sha256:aeb971b5c29cf8ab98445082cbfe7b161a1f48ed275822f59ed3f1524ea54fba \
