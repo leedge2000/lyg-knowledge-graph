@@ -7404,9 +7404,9 @@ wcwidth==0.8.3 \
     # via
     #   prettytable
     #   prompt-toolkit
-weasel==1.0.0 \
-    --hash=sha256:7b129b44c90cc543b760532974ca1e4eb30dad2aa2026f57bdce66354ae610fc \
-    --hash=sha256:89518acee027f49d743126c3502d35e6dd14f5768be5c37c9af47c171b6005cc
+weasel==1.1.0 \
+    --hash=sha256:032e1df5a2d017689bbf1bc8e39cb33b521ea6eabf1f4c324ed02fcd961da884 \
+    --hash=sha256:9d7a05e976956a2506e9b0c7615187b0591f7922153070a98e8bb25272892639
     # via spacy
 weaviate-client==4.16.2 \
     --hash=sha256:c236adca30d18667943544ad89fcd9157947af95dfc6de4a8ecf9e7619f1c979 \
