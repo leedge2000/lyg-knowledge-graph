@@ -1305,9 +1305,9 @@ dill==0.4.1 \
     --hash=sha256:1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d \
     --hash=sha256:423092df4182177d4d8ba8290c8a5b640c66ab35ec7da59ccfa00f6fa3eea5fa
     # via multiprocess
-distfit==2.0.2 \
-    --hash=sha256:26123275de1da9df8d967a9c9e7224fa1212fb29ccfabe2a6b67ade9195ede0d \
-    --hash=sha256:2a180ead9d03f17616bd205032a0953af32c480be5b137170fd6b6efff25f892
+distfit==2.0.3 \
+    --hash=sha256:d0c0a8ff9757fcfcb4fc4d594fd948f0f4ca40d2c0a326b043e1c14ae8dab192 \
+    --hash=sha256:f273a1d5528087e7e8f3eebb7a235e6691a7d1ab1c025d1c906f7a9c8346344d
     # via d3graph
 distlib==0.4.3 \
     --hash=sha256:4b0ce306c966eb73bc3a7b6abad017c556dadd92c44701562cd528ac7fde4d5b \
