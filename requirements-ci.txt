@@ -2112,9 +2112,9 @@ iniconfig==2.3.0 \
     --hash=sha256:c76315c77db068650d49c5b56314774a7804df16fee4402c1f19d6d15d8c4730 \
     --hash=sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12
     # via pytest
-instructor==1.16.0 \
-    --hash=sha256:313ac2ef4f13a4828889a24d65ad3ed63d794506759bd3412c4b71eda197db33 \
-    --hash=sha256:5176def4060e17650e70851e1461fe649e0470de80ce782f245ae444d53b6429
+instructor==1.18.0 \
+    --hash=sha256:3e45e2ea7ab39b23655d22e80fe76140aa57898eff99779f0460a947ee305a29 \
+    --hash=sha256:6940682f49441e1d842132164ede9bec3bf5e03a7fbf6ecf15ac8322bf6cffa5
     # via semantica (pyproject.toml)
 interface-meta==2.0.1 \
     --hash=sha256:902bd9a95a12f195f15753a1080075d4eca7a2cb934fac7ac03c9e362b50796a \
